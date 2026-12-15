@@ -260,14 +260,20 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
   <div class="stats" id="stats"></div>
  </section>
  <section class="ctrl">
-  <div class="card"><div class="hd"><h2>建设</h2><div class="spd mode" role="group" aria-label="购买数量"><button id="m1" class="on">×1</button><button id="m10">×10</button><button id="m50">×50</button><button id="mms" title="补到下一个里程碑">→里程碑</button><button id="mx">最大</button></div></div><div class="blds" id="blds"></div><p class="note" style="margin:8px 0 0">研发力 = 算力、数据、人才的平均值 × 均衡度，三样越平均越好，建一座就能看到研发力涨多少。「最大」只买到不让每秒净收入变负为止。</p></div>
+  <div class="card"><div class="hd"><h2>建设</h2><div class="spd mode" role="group" aria-label="购买数量"><button id="m1" class="on">×1</button><button id="m10">×10</button><button id="m50">×50</button><button id="mms" title="补到下一个里程碑">→里程碑</button><button id="mx">最大</button></div></div><div class="blds" id="blds"></div>
+  <div id="experimentInfo" class="note" style="margin-top:10px;color:var(--ink)"></div>
+  <div id="orderBox" hidden>
+    <p class="note" id="orderState"></p>
+    <div class="spd" style="flex-wrap:wrap"><button id="toTrial">转内部试用</button><button id="toPaid">恢复接单</button></div>
+    <p class="note">每年可调一组 10 条。试用期间释放服务算力，停收这组订单与订阅款，维护费照付。</p>
+  </div><p class="note" style="margin:8px 0 0">研发力 = 算力、数据、人才的平均值 × 均衡度，三样越平均越好，建一座就能看到研发力涨多少。「最大」只买到不让每秒净收入变负为止。</p></div>
   <div class="card"><h2>本轮信息</h2><div id="runinfo"></div></div>
   <div class="card"><h2>技术路线</h2><div class="tags" id="tags"></div><p class="note" style="margin:8px 0 0">同一路线选满 3 张，研发速度再 +10%。结局由你选得最多的路线决定。</p></div>
   <div class="card"><h2>大事记</h2><ol class="log" id="log"></ol></div>
  </section>
 </div>
 <button id="back" class="backbtn" hidden>↩ 回到选择</button><div class="ov on" id="ov"><div class="dlg" id="dlg"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.r128.min.js"></script>
 <script>( function () {
 
 	class GLTFLoader extends THREE.Loader {
