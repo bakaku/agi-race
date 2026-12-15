@@ -1,10 +1,10 @@
 # 《AGI 竞速》
 
 一款 AI 实验室经营类 Roguelite 原型，霓虹赛博朋克风格，带 3D 等距园区。你要和三家国际对手竞速，抢先实现 AGI。一章 3 关，约 5 分钟；局外有科技树长线成长，还有每日挑战。
-目前由 ewen 主导，Claude 和 ChatGPT 联合设计。
+目前由 ewen 主导，Claude、Codex（ChatGPT）和 Gemini 联合设计。请从[联合评审入口](docs/discussions.md)查看本轮问题和实验版本。
 
 - **在线试玩（免登录）**：https://bakaku.github.io/agi-race/
-- **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动）。在第一轮联合试玩讨论之前，核心玩法和数值都冻结在这一版。
+- **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动）。第一轮玩法实验在[独立分支](https://github.com/bakaku/agi-race/tree/experiment/round1-contracts)进行，尚未合入线上版。
 
 ## 文档
 | 文档 | 内容 |
