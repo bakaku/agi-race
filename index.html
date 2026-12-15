@@ -250,6 +250,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .mg canvas{display:block;border-radius:10px;touch-action:none;cursor:crosshair}
 .mgft{margin-top:8px;font-size:13px;color:var(--mute);text-align:center}
 .logsum{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;background:#07060f;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--mute)}
+.trialbox{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.trialbox .tb-h{font-size:14px}.trialbox .lk{color:#ffd84a}.trialbox .tb-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.trialbox button{display:grid;text-align:left;font-size:13px;min-height:40px;padding:4px 10px}.trialbox small{color:var(--mute);font-size:11px}
+.vtag{position:fixed;right:6px;bottom:4px;font-size:11px;color:var(--mute);opacity:.7;z-index:30;pointer-events:none}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>
@@ -3948,7 +3950,7 @@ const TRIG={
  hype2:{year:s=>{s.p+=.5}},
  // ---- 规则卡用到的触发 ----
  mega:{build:(s,k)=>{if(k==='gpu'&&s.b.gpu%5===0){s.b.prod++;s.b.lab++}}},
- ossrel:{release:s=>{s.rv.forEach(r=>r.at+=18);s.p+=.5}},
+ ossrel:{release:s=>{if((s._relCap||0)<2){s._relCap=(s._relCap||0)+1;s.rv.forEach(r=>r.at+=18)}s.p+=.5}},
  redteam:{release:s=>{s.risk=Math.max(0,s.risk-5);if(s.risk<25)s.p+=1}},
  launch:{release:s=>{s.money+=8*stats(s).inc}},
  launch2:{release:s=>{s.money+=4*stats(s).inc}}
@@ -4000,13 +4002,13 @@ const CARDS=[
  {id:'r3',tier:1,tag:'eff',rule:1,name:'增量训练',fl:'在上一版权重上继续训练，随时都能发个小版本。',txt:'发布加成最低 +30%（刚发布完马上再发也有 +30%）；研发力 +6%',f:s=>{s.m.relMin=Math.max(s.m.relMin||1,1.3);s.m.prog*=1.06}},
  {id:'r6',tier:1,tag:'open',rule:1,name:'社区复现',fl:'对手一发论文，开源社区三天内就复现出来。',txt:'别家实验室每次发布模型，你都获得它这次进度的 15% 作为训练量',f:s=>{s.m.copy=(s.m.copy||0)+.15}},
  {id:'r7',tier:1,tag:'safe',rule:1,name:'稳健发布节奏',fl:'不跟风，不抢发，按自己的节奏来。',txt:'别家发布模型不再砍掉你的发布加成；风险 -12，研发力 +5%',f:s=>{s.m.steady=1;s.risk-=12;s.m.prog*=1.05}},
- {id:'r9',tier:1,tag:'biz',kw:'release',rule:1,name:'发布会经济',fl:'每场发布会都是一次带货直播。',txt:'发布时：额外获得 8 秒的产品收入',f:s=>addTrig(s,'release','launch')},
+ {id:'r9',tier:1,tag:'biz',kw:'release',rule:1,name:'发布会经济',fl:'每场发布会都是一次带货直播。',txt:'发布时：每份合同额外获得 8 秒的产品收入',f:s=>addTrig(s,'release','launch')},
  {id:'r1',tier:2,tag:'scale',kw:'build',rule:1,name:'超大集群',fl:'万卡集群一上线，顺手就能开一条推理业务。',txt:'建造时：算力集群每到 5 的倍数（5、10、15…），免费获得 1 条产品线和 1 所研究院',f:s=>addTrig(s,'build','mega')},
  {id:'r4',tier:2,tag:'eff',rule:1,name:'数据飞轮',fl:'用户越多，反馈数据越多，模型越好，用户更多。',txt:'每条产品线让数据产出 +1.5%（最多 +45%）',f:s=>{s.m.flyw=1}},
- {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：所有对手下次发布推迟 6 秒；研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
- {id:'r8',tier:2,tag:'safe',kw:'release',rule:1,name:'红队测试',fl:'上线前先请专业团队来“攻击”自己的模型。',txt:'发布时：风险 -5；如果此时风险低于 25，研发进度再 +1',f:s=>addTrig(s,'release','redteam')},
+ {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：每份合同让所有对手下次发布推迟 6 秒（一次发布最多推迟 12 秒），研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
+ {id:'r8',tier:2,tag:'safe',kw:'release',rule:1,name:'红队测试',fl:'上线前先请专业团队来“攻击”自己的模型。',txt:'发布时：每份合同风险 -5；如果此时风险低于 25，研发进度再 +1',f:s=>addTrig(s,'release','redteam')},
  {id:'r10',tier:2,tag:'biz',rule:1,name:'饥饿营销',fl:'先放出候补名单，吊足胃口再发布。',txt:'发布加成蓄满的时间 -25%，满额加成再 +10%',f:s=>{s.m.holdT=(s.m.holdT||1)*.75;s.m.relMax=(s.m.relMax||0)+.1}},
- {id:'k5',tier:2,tag:'eff',key:1,name:'★ 发布会之王',txt:'你所有“发布时”效果触发两次；发布时：获得 4 秒的产品收入',f:s=>{s.m.dRel=2;addTrig(s,'release','launch2')}},
+ {id:'k5',tier:2,tag:'eff',key:1,name:'★ 发布会之王',txt:'你所有“发布时”效果触发两次；发布时：每份合同获得 4 秒的产品收入',f:s=>{s.m.dRel=2;addTrig(s,'release','launch2')}},
  {id:'r2',tier:3,tag:'scale',rule:1,name:'激进训练',fl:'安全团队的报告？先放一放。',txt:'风险每有 1 点，研发力 +0.6%（最多 +45%）',f:s=>{s.m.riskPow=1}}
 ];
 function runTrig(s,kind,...a){const t=(s.trig&&s.trig[kind])||[];const n=kind==='year'?(s.m.dYear||1):kind==='build'?(s.m.dBuild||1):kind==='release'?(s.m.dRel||1):(s.m.dEvent||1);if(!t.length)return;const m0=s.money,p0=s.p,r0=s.risk;for(let r=0;r<n;r++)t.forEach(id=>TRIG[id][kind](s,...a));s.fx=s.fx||[];s.fx.push({kind,n,dm:s.money-m0,dp:s.p-p0,dr:s.risk-r0,cnt:t.length});if(s.fx.length>20)s.fx.shift()}
@@ -4185,7 +4187,7 @@ function dailySetup(key){let x=hashStr('agi-daily-'+key);const r=()=>(x=x*16807%
  const chs=CHAPTERS.filter(c=>c.ready>=2),ch=chs[Math.floor(r()*chs.length)];const fd=FOUNDERS[Math.floor(r()*FOUNDERS.length)].id;
  const pool=PERKS.map(p=>p.id).filter(id=>id!=='p10'),perks=[];while(perks.length<2)perks.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
  const mod=pickMod(2,r());const rivals=pickRivals(r);return {key,ch:ch.id,founder:fd,perks,mod,rivals,seed:Math.floor(r()*2147483640)+1,gi:2,diff:1,level:1}}
-function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch,gi:d.gi,diff:d.diff,founder:d.founder,perks:d.perks,mod:d.mod,rivals:d.rivals},extra||{}))}
+function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch,gi:d.gi,diff:d.diff,founder:d.founder,perks:d.perks,mod:d.mod,rivals:d.rivals,locked:UNLOCKS.flatMap(u=>u.cards)},extra||{}))}
 // 成绩：公开进度 ×10 + 抢先节点 ×200；赢了再 +1000，并且越早实现 AGI 越高（比第 10 年早 1 秒 +3）
 function dailyScore(s){const win=!!(s.over&&s.over.why==='win'),nodes=(s.nodes||[]).filter(x=>x==='me').length;const p={prog:Math.round(Math.min(100,s.p)*10),nodes:nodes*200,win:win?1000:0,speed:win?Math.max(0,Math.round((600-s.t)*3)):0};p.total=p.prog+p.nodes+p.win+p.speed;return p}
 function newGame(seed,opt){
@@ -4196,6 +4198,7 @@ function newGame(seed,opt){
   const md=MODS.find(x=>x.id===opt.mod)||MODS[0];md.f(s);s.mod=md.id;if(opt.mod2){const m2=MODS.find(x=>x.id===opt.mod2);if(m2){m2.f(s);s.mod2=m2.id}}if(opt.boss){s.boss=1;s.rv[0].base*=1.06;s.rv[0].name+='（霸主）'}
   if(ch)ch.f(s);
   if(opt.tech)applyTech(s,opt.tech);
+  if(opt.variant==='B')s.vB=1;
   if(s.m.evGap)s.nextEvent=22;
   return s;
 }
@@ -4214,9 +4217,16 @@ const MSTEP=[10,20,30,50,75,100,150,200,250,300,400,500];
 function msMul(n){let m=1;for(const x of MSTEP)if(n>=x)m*=2;return m}
 function nextMs(n){for(const x of MSTEP)if(n<x)return x;return null}
 const RK=+(ENV.RK||3e-5),BALK=+(ENV.BALK||1.5);
+// v0.2 可逆接单：产品线每 10 条一组，可以把若干组切到「内部试用」：不赚钱，也不占算力。切换后锁到下次年度评审
+const TRIAL_GROUP=10;
+function trialGroups(s){return Math.min(s.trial||0,Math.floor(s.b.prod/TRIAL_GROUP))}
+function activeProd(s){return s.b.prod-TRIAL_GROUP*trialGroups(s)}
+function trialLocked(s){return s.t<(s.trialLock||0)}
+function setTrial(s,n){if(s.over||trialLocked(s))return false;n=Math.max(0,Math.min(Math.floor(s.b.prod/TRIAL_GROUP),n|0));if(n===(s.trial||0))return false;s.trial=n;s.trialLock=s.nextYear;s.trialSw=(s.trialSw||0)+1;return true}
+function trialPreview(s,n){const t0=s.trial;s.trial=n;const a=stats(s);s.trial=t0;return a}
 function stats(s){
-  const mg=msMul(s.b.gpu),md=msMul(s.b.data),ml=msMul(s.b.lab),mp=msMul(s.b.prod);
-  const C=Math.max(0,s.b.gpu*10*mg*s.m.gpu-s.b.prod*3*Math.sqrt(mp)*(s.m.serve||1)), D=(s.b.data*8*md+2)*s.m.data*(s.m.flyw?1+Math.min(.45,.015*s.b.prod):1), T=(s.b.lab*6*ml+1)*s.m.lab;
+  const mg=msMul(s.b.gpu),md=msMul(s.b.data),ml=msMul(s.b.lab),mp=msMul(s.b.prod),act=activeProd(s);
+  const C=Math.max(0,s.b.gpu*10*mg*s.m.gpu-act*3*Math.sqrt(mp)*(s.m.serve||1)), D=(s.b.data*8*md+2)*s.m.data*(s.m.flyw?1+Math.min(.45,.015*s.b.prod):1), T=(s.b.lab*6*ml+1)*s.m.lab;
   // 研发力 = 三项的平均值 × 均衡度 × 各种加成。建一座就涨一截，卡上写 +20% 研发力就是真的 +20%
   const nC=C,nD=D*1.25,nT=T*5/3,avg=(nC+nD+nT)/3,geo=Math.cbrt(Math.max(.01,nC)*Math.max(.01,nD)*Math.max(.01,nT));
   const bal=avg>0?Math.min(1,geo/avg):1;
@@ -4225,11 +4235,11 @@ function stats(s){
   for(const k in s.tags)if(s.tags[k]>=3)pm*=1.1;
   const power=avg*Math.pow(bal,BALK)*pm;
   const rate=power*RK;
-  const trust=riskTrust(s);const inc=(1.1*s.b.prod*mp*s.m.inc+.45)*trust+s.m.flat;
+  const trust=riskTrust(s);const inc=(1.1*act*mp*s.m.inc+.45)*trust+s.m.flat;
   // 维护费：同类建筑每过一个数量里程碑，这类的单座维护费 -15%（量大从优）
   const ud=n=>Math.pow(.85,MSTEP.filter(x=>n>=x).length);
   const up=(s.b.gpu*.32*s.m.upgpu*ud(s.b.gpu)+s.b.data*.13*ud(s.b.data)+s.b.lab*.22*ud(s.b.lab)+s.b.prod*.08*ud(s.b.prod))*s.m.up*.72;
-  const riskRate=(.007*s.b.gpu*(s.m.gpuRisk||1)+.003*s.b.prod)*s.m.risk-.004*s.b.lab;
+  const riskRate=(.007*s.b.gpu*(s.m.gpuRisk||1)+.003*act)*s.m.risk-.004*s.b.lab;
   return {C,D,T,power,bal,rate,inc,up,net:inc-up,riskRate,trust,incChance:incidentChance(s)};
 }
 // 风险分档：越高，产品收入越低，并有概率发生事故
@@ -4254,19 +4264,29 @@ function draw3(s,avoid){const y=Math.max(1,Math.round(s.t/YEAR_SEC));const w=tie
 // ===== 发布模型 =====
 // 研发先变成“训练量”，你按「发布」才会变成公开进度。攒得越久加成越高（最多 +50%），
 // 但任何一家对手发布模型，你攒的加成会被砍掉一半。发布还会带来一笔产品收入（距上次发布每过 1 秒 = 0.2 秒收入，最多算 60 秒）。
+const CONTRACT=+(ENV.CONTRACT||8);
 const REL={max:+(ENV.RMAX||.5),hold:+(ENV.RHOLD||24),inc:+(ENV.RINC||.2),rival:1.3,zone:.7,cut:+(ENV.RCUT||.5)};
 function relBonus(s){return Math.max(s.m.relMin||1,1+(REL.max+(s.m.relMax||0))*Math.min(1,(s.hold||0)/(REL.hold*(s.m.holdT||1))))}
 function relFull(s){return (s.hold||0)>=REL.hold*(s.m.holdT||1)}
 function news(s,x){s.news=s.news||[];x.t=s.t;s.news.push(x);if(s.news.length>30)s.news.shift()}
 function release(s,auto){if(s.over||(s.choice&&!auto)||!(s.pend>0))return 0;const b=relBonus(s),g=s.pend*b;s.p+=g;s.pend=0;s.hold=0;
- const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto});checkNodes(s);
+ const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;
+ // v0.2：「发布时」效果按合同份数结算：每发布 CONTRACT 点进度算 1 份，余数留到下次（拆开发不会多拿）
+ s.relAcc=(s.relAcc||0)+g;const k=Math.floor(s.relAcc/CONTRACT+1e-9);s.relAcc-=k*CONTRACT;s._relCap=0;for(let i=0;i<k;i++)runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto,k,acc:s.relAcc});checkNodes(s);
  if(s.p>=100){s.p=100;end(s,'win')}return g}
 // 抢先节点：谁的公开进度先到，谁拿奖励
 const NODES=[{at:25,name:'首个多模态模型',txt:'获得 25 秒的产品收入'},{at:50,name:'首个自主智能体',txt:'本关研发力 +10%'},{at:75,name:'首个自我改进系统',txt:'所有对手攒的训练量清零，风险 -10'}];
 const NODE_RIVAL='抢到的对手本关研发速度 +6%';
-function checkNodes(s){NODES.forEach((n,i)=>{if(s.nodes[i]!==null&&s.nodes[i]!==undefined)return;
- if(s.p>=n.at){s.nodes[i]='me';if(i===0)s.money+=25*stats(s).inc;else if(i===1)s.m.prog*=1.1;else{s.rv.forEach(r=>r.pend=0);s.risk=Math.max(0,s.risk-10)}news(s,{type:'node',i,me:1});return}
- const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodes[i]=r;s.rv[r].boost=(s.rv[r].boost||1)*1.06;news(s,{type:'node',i,me:0,r})}})}
+// 节点奖励（f=1 全额，0.5 半额）
+function nodeReward(s,i,f){if(i===0)s.money+=25*f*stats(s).inc;else if(i===1)s.m.prog*=1+.1*f;else{s.rv.forEach(r=>r.pend*=1-f);s.risk=Math.max(0,s.risk-10*f)}}
+// B 组「同节点竞争」：对手先到后 NODE_FOLLOW 游戏秒内你跟进，拿半额奖励（同一时刻双方各半）；你先到后对手跟进，对手拿半额加速
+const NODE_FOLLOW=11.4;
+function checkNodes(s){s.nodeT=s.nodeT||[];s.nodeF=s.nodeF||[];NODES.forEach((n,i)=>{
+ if(s.nodes[i]!==null&&s.nodes[i]!==undefined){if(!s.vB||s.nodeF[i])return;const dt=s.t-s.nodeT[i];if(dt>NODE_FOLLOW)return;
+  if(s.nodes[i]!=='me'&&s.p>=n.at){s.nodeF[i]='me';nodeReward(s,i,.5);news(s,{type:'node',i,me:1,follow:1,same:dt<=0})}
+  else if(s.nodes[i]==='me'){const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodeF[i]=r;s.rv[r].boost=(s.rv[r].boost||1)*1.03;news(s,{type:'node',i,me:0,r,follow:1})}}return}
+ if(s.p>=n.at){s.nodes[i]='me';s.nodeT[i]=s.t;nodeReward(s,i,s.vB&&s.rv.some(x=>x.p>=n.at)?.5:1);news(s,{type:'node',i,me:1});return}
+ const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodes[i]=r;s.nodeT[i]=s.t;s.rv[r].boost=(s.rv[r].boost||1)*1.06;news(s,{type:'node',i,me:0,r})}})}
 function rivalCycle(s,r,first){r.cyc=30+rnd(s)*20;r.el=first?rnd(s)*r.cyc*.5:0;r.at=(REL.zone+(1-REL.zone)*rnd(s))*r.cyc}
 // 对手是否进入“即将发布”区（界面会闪烁提醒）
 function rivalZone(r){return r.cyc>0&&r.el>=REL.zone*r.cyc}
@@ -4275,7 +4295,7 @@ function step(s,dt){
   const st=stats(s);
   s.t+=dt; s.pend=(s.pend||0)+st.rate*dt; s.hold=(s.hold||0)+dt; s.money+=st.net*dt; s.risk=Math.max(0,s.risk+st.riskRate*dt);
   s.rv.forEach((r,ix)=>{if(!r.cyc)rivalCycle(s,r,1);r.pend=(r.pend||0)+rivalRate(s,r)*dt;r.el+=dt;
-   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady});checkNodes(s)}});
+   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);if(!s.m.steady&&!s.vB)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady});checkNodes(s)}});
   if(s.money<0)s.broke+=dt;else s.broke=0;
   s.nextRisk=(s.nextRisk??10)-dt;if(s.nextRisk<=0){s.nextRisk=10;if(rnd(s)<incidentChance(s)){const it=INCIDENTS[Math.floor(rnd(s)*INCIDENTS.length)];it.f(s);s.incidents=(s.incidents||[]);s.incidents.push(it.name);s.lastIncident={name:it.name,txt:it.txt,t:s.t}}}
   // 训练量已经够实现 AGI：自动发布
@@ -4478,6 +4498,8 @@ const GSPD=3.8;let pausedFrom=1;let lastInc=null,S=null,speed=1,started=false,lo
 let meta={run:null,seen:{},best:0,bestEndless:0,diffOpen:1,patents:0,tech:{},chClear:{},daily:{}};
 try{const m=JSON.parse(localStorage.getItem('agi-race-v3')||'null');if(m)meta=Object.assign(meta,m);const old=JSON.parse(localStorage.getItem('agi-race-endings')||'null');if(old)Object.assign(meta.seen,old)}catch(e){}
 const saveMeta=()=>{try{localStorage.setItem('agi-race-v3',JSON.stringify(meta))}catch(e){}};
+const VARIANT=(()=>{try{return new URLSearchParams(location.search).get('v')==='B'?'B':'A'}catch(e){return 'A'}})();
+const TRIAL_UI=(()=>{try{return new URLSearchParams(location.search).get('trial')==='1'}catch(e){return false}})();// 可逆接单：实验 002 判定为劣势选项，默认隐藏，?trial=1 打开
 let setup={endless:false,ch:'surface',founder:'f0',diff:0};
 if(!meta.tech)meta.tech={};if(!meta.chClear)meta.chClear={};if(!meta.daily)meta.daily={};if(!meta.patents)meta.patents=0;
 const big=n=>{const v=Math.abs(n)*1e6;const u=v>=1e12?[1e12,'万亿']:v>=1e8?[1e8,'亿']:[1e4,'万'];const x=v/u[0];return x.toFixed(x<10?2:x<100?1:0)+u[1]};
@@ -4514,19 +4536,26 @@ let coinAcc=0,coinStep=0;
 function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'打开音效':'关闭音效')}}
 function relUI(){const c=$('crunch');if(!c||!S)return;const on=started&&!S.over&&!S.choice&&speed>0&&S.pend>.01;c.disabled=!on;const b=relBonus(S),full=relFull(S);
  c.classList.toggle('full',on&&full);const mx=REL.max+(S.m.relMax||0);
- c.innerHTML=`<b>🚀 发布模型</b><span>进度 +${(S.pend*b).toFixed(1)} · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}</span>`;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
+ const hasRT=(S.trig.release||[]).length,ck=Math.floor(((S.relAcc||0)+S.pend*b)/CONTRACT+1e-9);c.innerHTML=`<b>🚀 发布模型</b><span>进度 +${(S.pend*b).toFixed(1)} · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}${hasRT?' · 合同 '+ck+' 份':''}</span>`;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
 function note(t,cls,ms){const d=document.createElement('div');d.className='toast '+(cls||'');d.innerHTML=t;$('toasts').appendChild(d);while($('toasts').children.length>5)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),ms||2900)}
 function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.splice(0);ns.forEach(x=>{PL.ev(x.type==='rel'?'release':x.type==='rrel'?'rival_release':x.type,{...x,r:x.r!=null?S.rv[x.r].name:undefined});
- if(x.type==='rel'){SFX.rel();note(`<b>🚀 ${x.auto?'训练完成，自动发布':'发布新模型'}！</b> 进度 +${x.g.toFixed(1)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog('发布新模型：进度 +'+x.g.toFixed(1));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
+ if(x.type==='rel'){SFX.rel();note(`<b>🚀 ${x.auto?'训练完成，自动发布':'发布新模型'}！</b>${(S.trig.release||[]).length?` 合同 ${x.k} 份（余 ${x.acc.toFixed(1)}/${CONTRACT}）`:''} 进度 +${x.g.toFixed(1)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog('发布新模型：进度 +'+x.g.toFixed(1));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
  else if(x.type==='tide'){note(`🌊 潮汐发电：+${fmt(x.cash)}`,'',1600);SFX.coin(6);moneyPulse()}
  else if(x.type==='rrel'){const r=S.rv[x.r];SFX.rrel();note(`📢 <span class="rv">${esc(r.name)} 发布新模型，进度 +${x.g.toFixed(1)}</span>${x.steady?'':'；你的发布加成被砍半'}`,'rvt',2000);addLog(r.name+' 发布新模型')}
+ else if(x.type==='node'&&x.follow){const n=NODES[x.i];if(x.me){SFX.coin(8);note(`<b>🏁 跟进「${n.name}」：拿到一半奖励</b>`,'combo',2600);addLog('跟进「'+n.name+'」')}else note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 跟进「${n.name}」，研发速度 +3%</span>`,'rvt',2400)}
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
 $('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${{gpu:'▦',data:'◉',lab:'✦',prod:'¥'}[k]}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
-function blds(){for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
+function trialUI(){let el=$('trialbox');if(!el){el=document.createElement('div');el.id='trialbox';el.className='trialbox';$('blds').after(el);
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S||b.disabled)return;const n=(S.trial||0)+(+b.dataset.td);if(setTrial(S,n)){PL.ev('trial',{groups:S.trial,prod:S.b.prod});addLog('产品线分组：'+S.trial+' 组转内部试用');SFX.build('prod',1);render()}})}
+ const G=Math.floor(S.b.prod/TRIAL_GROUP);if(G<1||!TRIAL_UI){el.hidden=true;return}el.hidden=false;const tg=trialGroups(S),lk=trialLocked(S),cur=stats(S);
+ const pv=n=>{if(n<0||n>G)return '';const a=trialPreview(S,n);return `净收入 ${fmtR(a.net)} · 研发力 ${fmtP(a.power)}`};
+ const key=[G,tg,lk,Math.round(cur.net*10),Math.round(cur.power)].join('|');if(el.dataset.k===key)return;el.dataset.k=key;
+ el.innerHTML=`<div class="tb-h"><b>📦 产品线分组</b> 每 ${TRIAL_GROUP} 条一组 · 接单 <b>${G-tg}</b> 组 · 内部试用 <b>${tg}</b> 组${lk?` · <span class="lk">🔒 锁到 ${START_YEAR+Math.floor(S.trialLock/YEAR_SEC)} 年度评审</span>`:''}</div><div class="tb-r"><button class="ghost sm" data-td="1" ${lk||tg>=G?'disabled':''}>+1 组转试用<small>${pv(tg+1)}</small></button><button class="ghost sm" data-td="-1" ${lk||tg<=0?'disabled':''}>+1 组回接单<small>${pv(tg-1)}</small></button></div><p class="note">内部试用：这组不赚钱，也不占算力（还给研发）。切换后锁到下一次年度评审。</p>`}
+function blds(){trialUI();for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
   el.querySelector('.nm').textContent=BLD[k].name+' ×'+S.b[k];el.querySelector('.c').textContent=fmt(c);
   const up={gpu:.32*S.m.upgpu,data:.13,lab:.22,prod:.08}[k]*S.m.up*n;const warn=k!=='prod'&&stats(S).net-up<0;el.classList.toggle('warn',warn);el.querySelector('.d').textContent=(warn?'⚠ 建完会入不敷出 · ':'')+(mode===1?'':'一次 '+n+' '+BLD[k].unit+' · ')+BLD[k].desc+(msMul(S.b[k])>1?' · 产出 ×'+msMul(S.b[k]):'')+' · 维护 '+fmtR(up).slice(1);const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`再建 ${nm-S.b[k]} ${BLD[k].unit}（到 ${nm}）：产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
 $('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled)return;e.preventDefault();doBuy(b)});
@@ -4673,7 +4702,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID='2026-12-15';
+const BUILD_ID='v0.2-2026-12-15';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
  newSess(){this.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),build:BUILD_ID,started:new Date().toISOString(),ua:navigator.userAgent,screen:innerWidth+'x'+innerHeight,meta0:{patents:meta.patents,tech:{...meta.tech},chClear:{...meta.chClear}},levels:[]};return this.sess},
@@ -4734,11 +4763,11 @@ function techDlg(){dlg(`<h2>🔬 科技树</h2><p>局外永久成长：每关结
 function helpDlg(from){helpFrom=from;meta.seenHelp=1;saveMeta();const T=(h,b)=>`<div class="gd"><h3>${h}</h3>${b}</div>`;
  dlg(`<h2>玩法说明</h2><p>成就和结局保持神秘，其他规则都在这里。</p>`+
  T('目标','你和三家对手同时研发 AGI。谁的<b>公开进度</b>先到 100% 谁赢这一关。一章 '+CH_RUN+' 关，每关约 1.5 分钟，输一关这一局结束。')+
- T('四种建筑',`<ul><li><b>算力集群</b>：产出算力。维护费最高，还会慢慢推高风险。</li><li><b>数据工厂</b>：产出数据。</li><li><b>研究院</b>：产出人才，还会慢慢降低风险。</li><li><b>产品线</b>：赚钱，每条占用 3 点算力。</li></ul><p><b>研发力</b> = 算力、数据、人才三项的平均值 × <b>均衡度</b> × 各种加成。三项越平均，均衡度越接近 100%；只堆一样，均衡度会掉得很厉害。每建一座研究类建筑，按钮上会飘出它让研发力涨了多少。卡上写“研发力 +20%”，就是真的 +20%。</p>`)+
+ T('四种建筑',`${TRIAL_UI?'':'<!--'}<p><b>产品线分组</b>：产品线每 10 条算一组，可以把几组切到「内部试用」，这几组不赚钱，但也不占算力。切换之后要锁到下一次年度评审（下一张战略卡）才能再改。</p>${TRIAL_UI?'':'-->'}<ul><li><b>算力集群</b>：产出算力。维护费最高，还会慢慢推高风险。</li><li><b>数据工厂</b>：产出数据。</li><li><b>研究院</b>：产出人才，还会慢慢降低风险。</li><li><b>产品线</b>：赚钱，每条占用 3 点算力。</li></ul><p><b>研发力</b> = 算力、数据、人才三项的平均值 × <b>均衡度</b> × 各种加成。三项越平均，均衡度越接近 100%；只堆一样，均衡度会掉得很厉害。每建一座研究类建筑，按钮上会飘出它让研发力涨了多少。卡上写“研发力 +20%”，就是真的 +20%。</p>`)+
  T('钱和批量建造',`<p>建筑越建越贵。可以用 ×1 / ×10 / ×50 / →里程碑 / 最大 批量购买。同类建筑数量达到 <b>10、20、30、50、75、100…</b> 时，这类建筑的产出<b>翻倍</b>（里程碑）。</p><p>每秒净收入 = 产品收入 − 维护费。同类建筑每过一个数量里程碑，这类建筑的单座维护费 −15%。「最大」只买到不让每秒净收入变成负数为止，放心点。净收入为负、钱花光后撑不过几秒就会<b>破产出局</b>。金额单位：¥1 = 100 万元。</p>`)+
  T('风险',`<p>风险 0–100。超过 25 开始可能发生事故，超过 50 产品收入下降。到 100 会<b>失控</b>：资金 −25%，研发进度 −6，风险回落到 60。研究院、安全路线的卡能压低风险。</p>`)+
- T('🚀 发布模型',`<p>研发力先变成<b>训练量</b>（进度条后面的虚影），按「🚀 发布模型」（或空格键）才会变成公开进度。</p><ul><li><b>发布加成</b>：距上次发布越久，加成越高，约 8 秒攒满 +50%。</li><li><b>对手发布</b>会把你攒的加成<b>砍掉一半</b>。对手的进度条下面有一条蓄力线，进入最后 30% 会闪「即将发布」，它会在这段里的随机时刻发布。</li><li>发布还会带来一笔产品收入（距上次发布越久越多，最多算 60 秒）。</li><li>训练量够实现 AGI 时会自动发布。</li></ul>`)+T('🏁 抢先节点',`<p>公开进度 25%、50%、75% 各有一个节点，谁先到谁拿奖励：</p><ul>${NODES.map(n=>`<li><b>${n.at}% ${n.name}</b>：你先到则${n.txt}。</li>`).join('')}</ul><p>被对手抢到，${NODE_RIVAL}。</p>`)+
- T('年度战略卡',`<p>每过一年（约 20 秒）从 3 张卡里选 1 张，也可以跳过换一笔钱。</p><ul><li><b>T1 / T2 / T3</b>：卡的档次。T1 前两年出现，T2 第 3 年起，T3 第 5 年起，越后面越强。</li><li><b>路线</b>（规模、效率、开源、安全、商业）：卡的流派。同一路线选满 <b>3 张</b>，研发速度再 +10%，可以同时凑几条路线。</li><li><b>关键词</b>：「每年」每年初触发；「建造时」每建一座对应建筑触发；「融资」立即拿一笔钱，金额随公司规模变大；「事件后」每次处理完突发事件触发；「发布时」每次发布模型触发。</li><li><b>规则卡</b>：不是简单加百分比，而是改变玩法，比如对手发布时你也能拿到训练量、发布时打断对手。</li><li>卡上的<b>绿字</b>是选它之后立刻的实际变化。</li><li><b>★ 核心卡</b>：让某一类关键词效果触发两次，和同关键词的卡搭配最强。</li><li>卡上没写主语的效果作用于你，<span class="rv">红字</span>作用于对手。</li></ul>`)+
+ T('🚀 发布模型',`<p>研发力先变成<b>训练量</b>（进度条后面的虚影），按「🚀 发布模型」（或空格键）才会变成公开进度。</p><ul><li><b>发布加成</b>：距上次发布越久，加成越高，约 8 秒攒满 +50%。</li><li><b>对手发布</b>会把你攒的加成<b>砍掉一半</b>${VARIANT==='B'?'（<b>B 组测试版：不砍半</b>）':''}。对手的进度条下面有一条蓄力线，进入最后 30% 会闪「即将发布」，它会在这段里的随机时刻发布。</li><li>发布还会带来一笔产品收入（距上次发布越久越多，最多算 60 秒）。</li><li>训练量够实现 AGI 时会自动发布。</li><li><b>合同</b>：「发布时」卡牌的效果按合同份数结算。每发布 '+CONTRACT+' 点进度算 1 份合同，不满 1 份的余数留到下一次。所以把一次发布拆成很多次小发布，不会多拿。</li></ul>`)+T('🏁 抢先节点',`<p>公开进度 25%、50%、75% 各有一个节点，谁先到谁拿奖励：</p><ul>${NODES.map(n=>`<li><b>${n.at}% ${n.name}</b>：你先到则${n.txt}。</li>`).join('')}</ul><p>被对手抢到，${NODE_RIVAL}。</p>${VARIANT==='B'?'<p><b>B 组测试版</b>：对手先到某个节点后约 3 秒内，你跟进到达也能拿一半奖励；同一时刻一起到达，各拿一半。你先到后对手跟进，对手研发速度 +3%。</p>':''}`)+
+ T('年度战略卡',`<p>每过一年（约 20 秒）从 3 张卡里选 1 张，也可以跳过换一笔钱。</p><ul><li><b>T1 / T2 / T3</b>：卡的档次。T1 前两年出现，T2 第 3 年起，T3 第 5 年起，越后面越强。</li><li><b>路线</b>（规模、效率、开源、安全、商业）：卡的流派。同一路线选满 <b>3 张</b>，研发速度再 +10%，可以同时凑几条路线。</li><li><b>关键词</b>：「每年」每年初触发；「建造时」每建一座对应建筑触发；「融资」立即拿一笔钱，金额随公司规模变大；「事件后」每次处理完突发事件触发；「发布时」每次发布模型时按合同份数触发（每 '+CONTRACT+' 点发布进度 1 份）。</li><li><b>规则卡</b>：不是简单加百分比，而是改变玩法，比如对手发布时你也能拿到训练量、发布时打断对手。</li><li>卡上的<b>绿字</b>是选它之后立刻的实际变化。</li><li><b>★ 核心卡</b>：让某一类关键词效果触发两次，和同关键词的卡搭配最强。</li><li>卡上没写主语的效果作用于你，<span class="rv">红字</span>作用于对手。</li></ul>`)+
  T('突发事件','每隔一段时间弹出一个事件。有麻烦，也有<b>好消息</b>；有的选项是<b>赌一把</b>，成功概率直接写在选项上。很多事件改编自真实的 AI 算力产业链，比如磷化铟、HBM、先进封装、液冷、变压器。')+T('章节',`<p>按科技发展的顺序，算力基地从地面走向太空：${CHAPTERS.map(c=>c.icon+' '+c.name).join(' → ')}。通关一章（任意难度）开放下一章，章节越往后对手越快。</p><p>每章有自己的<b>章节规则</b>（比如深海：海水免费散热、建筑更贵、潮汐定时发电）和专属突发事件。第 3–5 章目前是草稿。无尽模式沿用老路线：地球 → 北极圈 → 近地轨道 → 月球 → 火星 → 小行星带。</p>`)+
  T('📜 专利和🔬科技树',`<p>每关结束都能拿到<b>专利</b>：过一关 6 + 3×章节序号，每个抢先节点 +2，首次通关一章再 +30 + 10×章节序号（再次通关 +8），难度越高拿得越多（每档 +25%）。输了也照拿已经打出来的部分。</p><p>专利在主菜单的「科技树」换成<b>永久科技</b>：研发力、开局资金、收入、风险、发布加成、开局建筑、换一批战略卡、天赋 4 选 1。科技在章节和无尽模式里生效。</p>`)+
  T('📅 每日挑战',`<p>每天一套固定开局：所有人同一个章节、创始人、天赋、特殊规则和对手，卡牌、事件的随机顺序也一样。只打 1 关，按成绩排名，可以反复刷分。成绩 = 公开进度 ×10 + 抢先节点每个 200 + 赢了再 1000 + 速度奖励（比第 10 年早 1 秒 +3）。科技不生效。每天首次挑战专利 +10，首次获胜再 +25。</p>`)+
@@ -4763,7 +4792,7 @@ function intro(){syncRunLen();if(!meta.seenHelp&&!R()){helpDlg('intro');return}c
  <p style="color:var(--ink);margin-top:10px">创始人</p><div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>
  <p style="color:var(--ink);margin-top:10px">难度</p><div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">${dn}（通关上一难度解锁）</button>`).join('')}</div>
  <div class="row"><button class="big" id="newrun">${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}<p class="note">原型版本，数值仍在调整。第 3–5 章是草稿，规则和事件还会改。</p>`)}
-function start(){syncRunLen();const r=R();if(!r.rivals){r.rivals=pickRivals();saveMeta()}let _opt;if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});PL.startLevel(r,_opt,S.seed);S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
+function start(){syncRunLen();const r=R();if(!r.rivals){r.rivals=pickRivals();saveMeta()}let _opt;if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d,{variant:VARIANT});_opt={daily:d,variant:VARIANT}}else S=newGame(undefined,_opt={variant:VARIANT,level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});PL.startLevel(r,_opt,S.seed);S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
 const KWN={year:'每年',build:'建造时',event:'事件后'},KEYN={year:'★复利效应',build:'★流水线',event:'★话题制造机'};
 function fxText(f){const parts=[];if(Math.abs(f.dm)>=.5)parts.push((f.dm>0?'+':'')+fmt(f.dm));if(Math.abs(f.dp)>=.05)parts.push('进度 +'+f.dp.toFixed(1)+'%');if(Math.abs(f.dr)>=.5)parts.push('风险 '+f.dr.toFixed(0));return parts.join(' ')}
 function drainFx(){if(!S||!S.fx||!S.fx.length)return null;const out=S.fx.splice(0);return out}
@@ -4805,6 +4834,7 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   relUI();
   if(S.lastIncident&&S.lastIncident.t!==lastInc){lastInc=S.lastIncident.t;PL.ev('incident',{name:S.lastIncident.name,risk:+S.risk.toFixed(1)});toast('风险事故：'+S.lastIncident.name+'，'+S.lastIncident.txt,1);SFX.bad();addLog('风险事故：'+S.lastIncident.name);S3&&S3.burst()}}}
 if(window.__AGI_DEBUG__)window.__agi={get S(){return S},set S(v){S=v},showChoice,showEnd,render,playMG,R:()=>meta.run,meta:()=>meta};// 仅测试脚本使用
+{const v=document.createElement('div');v.className='vtag';v.textContent=BUILD_ID+(VARIANT==='B'?' · B 组':'');document.body.appendChild(v)}
 if(!S3)$('stage').textContent='3D 画面加载失败，游戏仍可正常进行';
 window.claude?.hot?.snapshot?.(()=>S&&!S.over?{S:JSON.parse(JSON.stringify(S)),log,marks}:{});
 const boot=d=>{if(d&&d.S){S=d.S;S.level=S.level||1;log=d.log||[];marks=d.marks||{};started=true;render();if(S.choice)showChoice();else closeDlg()}else{S=newGame();render();intro()}setInterval(()=>loop(performance.now()),50)};

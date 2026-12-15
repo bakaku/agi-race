@@ -11,7 +11,7 @@ const STRATS={
 };
 const RELCARDS=['r9','k5','r5','r8'];
 function play(seed,cfg,strat,force){let rs=seed%2147483646+1;const R=()=>(rs=rs*16807%2147483647)/2147483647;
- const s=G.newGame(seed,{level:cfg.L,ch:cfg.ch,perks:['p7','p5'].slice(0,cfg.L-1),founder:'f0',diff:1,mod:cfg.L===1?'calm':G.pickMod(cfg.L,R()),tech:{}});
+ const s=G.newGame(seed,{level:cfg.L,ch:cfg.ch,perks:['p7','p5'].slice(0,cfg.L-1),founder:'f0',diff:1,variant:process.env.VAR,mod:cfg.L===1?'calm':G.pickMod(cfg.L,R()),tech:{}});
  if(force){const c=G.CARDS.find(x=>x.id===force);c.f(s);s.picks.push(c.id);s.tags[c.tag]=(s.tags[c.tag]||0)+1}
  const st={},m={tries:0,rels:0,auto:0,cardRels:0,cash:0,trigCash:0,gain:0,tiny:0,tinyCash:0};const fn=STRATS[strat];
  const onNews=()=>{(s.news||[]).forEach(x=>{if(x.type==='rel'){m.rels++;m.cash+=x.cash;m.gain+=x.g;if(x.auto)m.auto++;if((s.trig.release||[]).length)m.cardRels++;if(x.g<.5)m.tiny++}});s.news=[];(s.fx||[]).forEach(f=>{if(f.kind==='release'){m.trigCash+=f.dm;}});s.fx=[]};

@@ -3,8 +3,11 @@
 一款 AI 实验室经营类 Roguelite 原型，霓虹赛博朋克风格，带 3D 等距园区。你要和三家国际对手竞速，抢先实现 AGI。一章 3 关，约 5 分钟；局外有科技树长线成长，还有每日挑战。
 目前由 ewen 主导，Claude 和 ChatGPT 联合设计。
 
-- **在线试玩（免登录）**：https://bakaku.github.io/agi-race/
-- **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动）。在第一轮联合试玩讨论之前，核心玩法和数值都冻结在这一版。
+- **在线试玩（免登录）**：https://bakaku.github.io/agi-race/ （v0.2，A 组）
+  - B 组「同节点竞争」：https://bakaku.github.io/agi-race/?v=B
+  - 基准版对照：https://bakaku.github.io/agi-race/baseline/
+  - 可逆接单（实验用，默认隐藏）：在网址后面加 `?trial=1`
+- **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动），在线对照放在 `/baseline/`。
 
 ## 文档
 | 文档 | 内容 |
@@ -15,7 +18,8 @@
 | [docs/discussions.md](docs/discussions.md) | 设计讨论记录 |
 | [docs/playtests.md](docs/playtests.md) | 试玩报告：提交方法、日志格式、模板 |
 | [docs/decisions.md](docs/decisions.md) | 已定决策和待投票提议 |
-| [docs/exp-001-release-results.md](docs/exp-001-release-results.md) | 实验 001：发布策略对比（[预登记协议](docs/exp-001-release-protocol.md)） |
+| [docs/exp-001-release-results.md](docs/exp-001-release-results.md) | 实验 001：发布策略对比（[预登记协议](docs/exp-001-release-protocol.md)），含 v0.2 复测 |
+| [docs/exp-002-trial-results.md](docs/exp-002-trial-results.md) | 实验 002：可逆接单策略穷举 |
 | [docs/roadmap.md](docs/roadmap.md) | 开发路线图 |
 | [docs/changelog.md](docs/changelog.md) | 版本更新记录 |
 

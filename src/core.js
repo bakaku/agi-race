@@ -47,7 +47,7 @@ const TRIG={
  hype2:{year:s=>{s.p+=.5}},
  // ---- 规则卡用到的触发 ----
  mega:{build:(s,k)=>{if(k==='gpu'&&s.b.gpu%5===0){s.b.prod++;s.b.lab++}}},
- ossrel:{release:s=>{s.rv.forEach(r=>r.at+=18);s.p+=.5}},
+ ossrel:{release:s=>{if((s._relCap||0)<2){s._relCap=(s._relCap||0)+1;s.rv.forEach(r=>r.at+=18)}s.p+=.5}},
  redteam:{release:s=>{s.risk=Math.max(0,s.risk-5);if(s.risk<25)s.p+=1}},
  launch:{release:s=>{s.money+=8*stats(s).inc}},
  launch2:{release:s=>{s.money+=4*stats(s).inc}}
@@ -99,13 +99,13 @@ const CARDS=[
  {id:'r3',tier:1,tag:'eff',rule:1,name:'增量训练',fl:'在上一版权重上继续训练，随时都能发个小版本。',txt:'发布加成最低 +30%（刚发布完马上再发也有 +30%）；研发力 +6%',f:s=>{s.m.relMin=Math.max(s.m.relMin||1,1.3);s.m.prog*=1.06}},
  {id:'r6',tier:1,tag:'open',rule:1,name:'社区复现',fl:'对手一发论文，开源社区三天内就复现出来。',txt:'别家实验室每次发布模型，你都获得它这次进度的 15% 作为训练量',f:s=>{s.m.copy=(s.m.copy||0)+.15}},
  {id:'r7',tier:1,tag:'safe',rule:1,name:'稳健发布节奏',fl:'不跟风，不抢发，按自己的节奏来。',txt:'别家发布模型不再砍掉你的发布加成；风险 -12，研发力 +5%',f:s=>{s.m.steady=1;s.risk-=12;s.m.prog*=1.05}},
- {id:'r9',tier:1,tag:'biz',kw:'release',rule:1,name:'发布会经济',fl:'每场发布会都是一次带货直播。',txt:'发布时：额外获得 8 秒的产品收入',f:s=>addTrig(s,'release','launch')},
+ {id:'r9',tier:1,tag:'biz',kw:'release',rule:1,name:'发布会经济',fl:'每场发布会都是一次带货直播。',txt:'发布时：每份合同额外获得 8 秒的产品收入',f:s=>addTrig(s,'release','launch')},
  {id:'r1',tier:2,tag:'scale',kw:'build',rule:1,name:'超大集群',fl:'万卡集群一上线，顺手就能开一条推理业务。',txt:'建造时：算力集群每到 5 的倍数（5、10、15…），免费获得 1 条产品线和 1 所研究院',f:s=>addTrig(s,'build','mega')},
  {id:'r4',tier:2,tag:'eff',rule:1,name:'数据飞轮',fl:'用户越多，反馈数据越多，模型越好，用户更多。',txt:'每条产品线让数据产出 +1.5%（最多 +45%）',f:s=>{s.m.flyw=1}},
- {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：所有对手下次发布推迟 6 秒；研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
- {id:'r8',tier:2,tag:'safe',kw:'release',rule:1,name:'红队测试',fl:'上线前先请专业团队来“攻击”自己的模型。',txt:'发布时：风险 -5；如果此时风险低于 25，研发进度再 +1',f:s=>addTrig(s,'release','redteam')},
+ {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：每份合同让所有对手下次发布推迟 6 秒（一次发布最多推迟 12 秒），研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
+ {id:'r8',tier:2,tag:'safe',kw:'release',rule:1,name:'红队测试',fl:'上线前先请专业团队来“攻击”自己的模型。',txt:'发布时：每份合同风险 -5；如果此时风险低于 25，研发进度再 +1',f:s=>addTrig(s,'release','redteam')},
  {id:'r10',tier:2,tag:'biz',rule:1,name:'饥饿营销',fl:'先放出候补名单，吊足胃口再发布。',txt:'发布加成蓄满的时间 -25%，满额加成再 +10%',f:s=>{s.m.holdT=(s.m.holdT||1)*.75;s.m.relMax=(s.m.relMax||0)+.1}},
- {id:'k5',tier:2,tag:'eff',key:1,name:'★ 发布会之王',txt:'你所有“发布时”效果触发两次；发布时：获得 4 秒的产品收入',f:s=>{s.m.dRel=2;addTrig(s,'release','launch2')}},
+ {id:'k5',tier:2,tag:'eff',key:1,name:'★ 发布会之王',txt:'你所有“发布时”效果触发两次；发布时：每份合同获得 4 秒的产品收入',f:s=>{s.m.dRel=2;addTrig(s,'release','launch2')}},
  {id:'r2',tier:3,tag:'scale',rule:1,name:'激进训练',fl:'安全团队的报告？先放一放。',txt:'风险每有 1 点，研发力 +0.6%（最多 +45%）',f:s=>{s.m.riskPow=1}}
 ];
 function runTrig(s,kind,...a){const t=(s.trig&&s.trig[kind])||[];const n=kind==='year'?(s.m.dYear||1):kind==='build'?(s.m.dBuild||1):kind==='release'?(s.m.dRel||1):(s.m.dEvent||1);if(!t.length)return;const m0=s.money,p0=s.p,r0=s.risk;for(let r=0;r<n;r++)t.forEach(id=>TRIG[id][kind](s,...a));s.fx=s.fx||[];s.fx.push({kind,n,dm:s.money-m0,dp:s.p-p0,dr:s.risk-r0,cnt:t.length});if(s.fx.length>20)s.fx.shift()}
@@ -284,7 +284,7 @@ function dailySetup(key){let x=hashStr('agi-daily-'+key);const r=()=>(x=x*16807%
  const chs=CHAPTERS.filter(c=>c.ready>=2),ch=chs[Math.floor(r()*chs.length)];const fd=FOUNDERS[Math.floor(r()*FOUNDERS.length)].id;
  const pool=PERKS.map(p=>p.id).filter(id=>id!=='p10'),perks=[];while(perks.length<2)perks.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
  const mod=pickMod(2,r());const rivals=pickRivals(r);return {key,ch:ch.id,founder:fd,perks,mod,rivals,seed:Math.floor(r()*2147483640)+1,gi:2,diff:1,level:1}}
-function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch,gi:d.gi,diff:d.diff,founder:d.founder,perks:d.perks,mod:d.mod,rivals:d.rivals},extra||{}))}
+function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch,gi:d.gi,diff:d.diff,founder:d.founder,perks:d.perks,mod:d.mod,rivals:d.rivals,locked:UNLOCKS.flatMap(u=>u.cards)},extra||{}))}
 // 成绩：公开进度 ×10 + 抢先节点 ×200；赢了再 +1000，并且越早实现 AGI 越高（比第 10 年早 1 秒 +3）
 function dailyScore(s){const win=!!(s.over&&s.over.why==='win'),nodes=(s.nodes||[]).filter(x=>x==='me').length;const p={prog:Math.round(Math.min(100,s.p)*10),nodes:nodes*200,win:win?1000:0,speed:win?Math.max(0,Math.round((600-s.t)*3)):0};p.total=p.prog+p.nodes+p.win+p.speed;return p}
 function newGame(seed,opt){
@@ -295,6 +295,7 @@ function newGame(seed,opt){
   const md=MODS.find(x=>x.id===opt.mod)||MODS[0];md.f(s);s.mod=md.id;if(opt.mod2){const m2=MODS.find(x=>x.id===opt.mod2);if(m2){m2.f(s);s.mod2=m2.id}}if(opt.boss){s.boss=1;s.rv[0].base*=1.06;s.rv[0].name+='（霸主）'}
   if(ch)ch.f(s);
   if(opt.tech)applyTech(s,opt.tech);
+  if(opt.variant==='B')s.vB=1;
   if(s.m.evGap)s.nextEvent=22;
   return s;
 }
@@ -313,9 +314,16 @@ const MSTEP=[10,20,30,50,75,100,150,200,250,300,400,500];
 function msMul(n){let m=1;for(const x of MSTEP)if(n>=x)m*=2;return m}
 function nextMs(n){for(const x of MSTEP)if(n<x)return x;return null}
 const RK=+(ENV.RK||3e-5),BALK=+(ENV.BALK||1.5);
+// v0.2 可逆接单：产品线每 10 条一组，可以把若干组切到「内部试用」：不赚钱，也不占算力。切换后锁到下次年度评审
+const TRIAL_GROUP=10;
+function trialGroups(s){return Math.min(s.trial||0,Math.floor(s.b.prod/TRIAL_GROUP))}
+function activeProd(s){return s.b.prod-TRIAL_GROUP*trialGroups(s)}
+function trialLocked(s){return s.t<(s.trialLock||0)}
+function setTrial(s,n){if(s.over||trialLocked(s))return false;n=Math.max(0,Math.min(Math.floor(s.b.prod/TRIAL_GROUP),n|0));if(n===(s.trial||0))return false;s.trial=n;s.trialLock=s.nextYear;s.trialSw=(s.trialSw||0)+1;return true}
+function trialPreview(s,n){const t0=s.trial;s.trial=n;const a=stats(s);s.trial=t0;return a}
 function stats(s){
-  const mg=msMul(s.b.gpu),md=msMul(s.b.data),ml=msMul(s.b.lab),mp=msMul(s.b.prod);
-  const C=Math.max(0,s.b.gpu*10*mg*s.m.gpu-s.b.prod*3*Math.sqrt(mp)*(s.m.serve||1)), D=(s.b.data*8*md+2)*s.m.data*(s.m.flyw?1+Math.min(.45,.015*s.b.prod):1), T=(s.b.lab*6*ml+1)*s.m.lab;
+  const mg=msMul(s.b.gpu),md=msMul(s.b.data),ml=msMul(s.b.lab),mp=msMul(s.b.prod),act=activeProd(s);
+  const C=Math.max(0,s.b.gpu*10*mg*s.m.gpu-act*3*Math.sqrt(mp)*(s.m.serve||1)), D=(s.b.data*8*md+2)*s.m.data*(s.m.flyw?1+Math.min(.45,.015*s.b.prod):1), T=(s.b.lab*6*ml+1)*s.m.lab;
   // 研发力 = 三项的平均值 × 均衡度 × 各种加成。建一座就涨一截，卡上写 +20% 研发力就是真的 +20%
   const nC=C,nD=D*1.25,nT=T*5/3,avg=(nC+nD+nT)/3,geo=Math.cbrt(Math.max(.01,nC)*Math.max(.01,nD)*Math.max(.01,nT));
   const bal=avg>0?Math.min(1,geo/avg):1;
@@ -324,11 +332,11 @@ function stats(s){
   for(const k in s.tags)if(s.tags[k]>=3)pm*=1.1;
   const power=avg*Math.pow(bal,BALK)*pm;
   const rate=power*RK;
-  const trust=riskTrust(s);const inc=(1.1*s.b.prod*mp*s.m.inc+.45)*trust+s.m.flat;
+  const trust=riskTrust(s);const inc=(1.1*act*mp*s.m.inc+.45)*trust+s.m.flat;
   // 维护费：同类建筑每过一个数量里程碑，这类的单座维护费 -15%（量大从优）
   const ud=n=>Math.pow(.85,MSTEP.filter(x=>n>=x).length);
   const up=(s.b.gpu*.32*s.m.upgpu*ud(s.b.gpu)+s.b.data*.13*ud(s.b.data)+s.b.lab*.22*ud(s.b.lab)+s.b.prod*.08*ud(s.b.prod))*s.m.up*.72;
-  const riskRate=(.007*s.b.gpu*(s.m.gpuRisk||1)+.003*s.b.prod)*s.m.risk-.004*s.b.lab;
+  const riskRate=(.007*s.b.gpu*(s.m.gpuRisk||1)+.003*act)*s.m.risk-.004*s.b.lab;
   return {C,D,T,power,bal,rate,inc,up,net:inc-up,riskRate,trust,incChance:incidentChance(s)};
 }
 // 风险分档：越高，产品收入越低，并有概率发生事故
@@ -353,19 +361,29 @@ function draw3(s,avoid){const y=Math.max(1,Math.round(s.t/YEAR_SEC));const w=tie
 // ===== 发布模型 =====
 // 研发先变成“训练量”，你按「发布」才会变成公开进度。攒得越久加成越高（最多 +50%），
 // 但任何一家对手发布模型，你攒的加成会被砍掉一半。发布还会带来一笔产品收入（距上次发布每过 1 秒 = 0.2 秒收入，最多算 60 秒）。
+const CONTRACT=+(ENV.CONTRACT||8);
 const REL={max:+(ENV.RMAX||.5),hold:+(ENV.RHOLD||24),inc:+(ENV.RINC||.2),rival:1.3,zone:.7,cut:+(ENV.RCUT||.5)};
 function relBonus(s){return Math.max(s.m.relMin||1,1+(REL.max+(s.m.relMax||0))*Math.min(1,(s.hold||0)/(REL.hold*(s.m.holdT||1))))}
 function relFull(s){return (s.hold||0)>=REL.hold*(s.m.holdT||1)}
 function news(s,x){s.news=s.news||[];x.t=s.t;s.news.push(x);if(s.news.length>30)s.news.shift()}
 function release(s,auto){if(s.over||(s.choice&&!auto)||!(s.pend>0))return 0;const b=relBonus(s),g=s.pend*b;s.p+=g;s.pend=0;s.hold=0;
- const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto});checkNodes(s);
+ const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;
+ // v0.2：「发布时」效果按合同份数结算：每发布 CONTRACT 点进度算 1 份，余数留到下次（拆开发不会多拿）
+ s.relAcc=(s.relAcc||0)+g;const k=Math.floor(s.relAcc/CONTRACT+1e-9);s.relAcc-=k*CONTRACT;s._relCap=0;for(let i=0;i<k;i++)runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto,k,acc:s.relAcc});checkNodes(s);
  if(s.p>=100){s.p=100;end(s,'win')}return g}
 // 抢先节点：谁的公开进度先到，谁拿奖励
 const NODES=[{at:25,name:'首个多模态模型',txt:'获得 25 秒的产品收入'},{at:50,name:'首个自主智能体',txt:'本关研发力 +10%'},{at:75,name:'首个自我改进系统',txt:'所有对手攒的训练量清零，风险 -10'}];
 const NODE_RIVAL='抢到的对手本关研发速度 +6%';
-function checkNodes(s){NODES.forEach((n,i)=>{if(s.nodes[i]!==null&&s.nodes[i]!==undefined)return;
- if(s.p>=n.at){s.nodes[i]='me';if(i===0)s.money+=25*stats(s).inc;else if(i===1)s.m.prog*=1.1;else{s.rv.forEach(r=>r.pend=0);s.risk=Math.max(0,s.risk-10)}news(s,{type:'node',i,me:1});return}
- const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodes[i]=r;s.rv[r].boost=(s.rv[r].boost||1)*1.06;news(s,{type:'node',i,me:0,r})}})}
+// 节点奖励（f=1 全额，0.5 半额）
+function nodeReward(s,i,f){if(i===0)s.money+=25*f*stats(s).inc;else if(i===1)s.m.prog*=1+.1*f;else{s.rv.forEach(r=>r.pend*=1-f);s.risk=Math.max(0,s.risk-10*f)}}
+// B 组「同节点竞争」：对手先到后 NODE_FOLLOW 游戏秒内你跟进，拿半额奖励（同一时刻双方各半）；你先到后对手跟进，对手拿半额加速
+const NODE_FOLLOW=11.4;
+function checkNodes(s){s.nodeT=s.nodeT||[];s.nodeF=s.nodeF||[];NODES.forEach((n,i)=>{
+ if(s.nodes[i]!==null&&s.nodes[i]!==undefined){if(!s.vB||s.nodeF[i])return;const dt=s.t-s.nodeT[i];if(dt>NODE_FOLLOW)return;
+  if(s.nodes[i]!=='me'&&s.p>=n.at){s.nodeF[i]='me';nodeReward(s,i,.5);news(s,{type:'node',i,me:1,follow:1,same:dt<=0})}
+  else if(s.nodes[i]==='me'){const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodeF[i]=r;s.rv[r].boost=(s.rv[r].boost||1)*1.03;news(s,{type:'node',i,me:0,r,follow:1})}}return}
+ if(s.p>=n.at){s.nodes[i]='me';s.nodeT[i]=s.t;nodeReward(s,i,s.vB&&s.rv.some(x=>x.p>=n.at)?.5:1);news(s,{type:'node',i,me:1});return}
+ const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodes[i]=r;s.nodeT[i]=s.t;s.rv[r].boost=(s.rv[r].boost||1)*1.06;news(s,{type:'node',i,me:0,r})}})}
 function rivalCycle(s,r,first){r.cyc=30+rnd(s)*20;r.el=first?rnd(s)*r.cyc*.5:0;r.at=(REL.zone+(1-REL.zone)*rnd(s))*r.cyc}
 // 对手是否进入“即将发布”区（界面会闪烁提醒）
 function rivalZone(r){return r.cyc>0&&r.el>=REL.zone*r.cyc}
@@ -374,7 +392,7 @@ function step(s,dt){
   const st=stats(s);
   s.t+=dt; s.pend=(s.pend||0)+st.rate*dt; s.hold=(s.hold||0)+dt; s.money+=st.net*dt; s.risk=Math.max(0,s.risk+st.riskRate*dt);
   s.rv.forEach((r,ix)=>{if(!r.cyc)rivalCycle(s,r,1);r.pend=(r.pend||0)+rivalRate(s,r)*dt;r.el+=dt;
-   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady});checkNodes(s)}});
+   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);if(!s.m.steady&&!s.vB)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady});checkNodes(s)}});
   if(s.money<0)s.broke+=dt;else s.broke=0;
   s.nextRisk=(s.nextRisk??10)-dt;if(s.nextRisk<=0){s.nextRisk=10;if(rnd(s)<incidentChance(s)){const it=INCIDENTS[Math.floor(rnd(s)*INCIDENTS.length)];it.f(s);s.incidents=(s.incidents||[]);s.incidents.push(it.name);s.lastIncident={name:it.name,txt:it.txt,t:s.t}}}
   // 训练量已经够实现 AGI：自动发布
@@ -418,4 +436,4 @@ function end(s,why){
   const e=ENDINGS[key];
   s.over={why,key,title:e[0],txt:e[1].replace('{r}',lead(s).name),year:START_YEAR+Math.floor(s.t/YEAR_SEC),q:Math.floor((s.t%YEAR_SEC)/15)+1};
 }
-if(typeof module!=='undefined')module.exports={CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
+if(typeof module!=='undefined')module.exports={CONTRACT,setTrial,trialPreview,trialGroups,activeProd,trialLocked,TRIAL_GROUP,UNLOCKS,dailyGame,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
