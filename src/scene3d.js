@@ -4,7 +4,7 @@ const S3=(()=>{
  const T=THREE,box=document.getElementById('scene3d');
  let W=box.clientWidth||400,H=box.clientHeight||300;
  let r;try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
- r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,H);r.setClearColor(0x000000,0);box.appendChild(r.domElement);
+ r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,H);r.setClearColor(0x000000,0);r.domElement.setAttribute('aria-hidden','true');box.appendChild(r.domElement);
  const sc=new T.Scene();sc.fog=new T.Fog(0x05040d,50,110);
  let zoom=13,zoomT=13;const cam=new T.OrthographicCamera(-1,1,1,-1,1,300);
  let ang=Math.PI/4;function place(){cam.position.set(Math.cos(ang)*60,45,Math.sin(ang)*60);cam.lookAt(0,3,0)}place();

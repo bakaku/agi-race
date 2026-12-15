@@ -45,7 +45,8 @@ let coinAcc=0,coinStep=0;
 function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'打开音效':'关闭音效')}}
 function relUI(){const c=$('crunch');if(!c||!S)return;const on=started&&!S.over&&!S.choice&&speed>0&&S.pend>.01;c.disabled=!on;const b=relBonus(S),full=relFull(S);
  c.classList.toggle('full',on&&full);const mx=REL.max+(S.m.relMax||0);
- c.innerHTML=`<b>🚀 发布模型</b><span>进度 +${(S.pend*b).toFixed(1)} · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}</span>`;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
+ // 只改文字、不重建子节点：每 50ms 重写 innerHTML 会让按下和松开落在不同节点上，浏览器就不触发 click（2026-12-15.1 修正）
+ if(!c._sp){c.innerHTML='<b>🚀 发布模型</b><span></span>';c._sp=c.querySelector('span')}const tx=`进度 +${(S.pend*b).toFixed(1)} · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}`;if(c._sp.textContent!==tx)c._sp.textContent=tx;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
 function note(t,cls,ms){const d=document.createElement('div');d.className='toast '+(cls||'');d.innerHTML=t;$('toasts').appendChild(d);while($('toasts').children.length>5)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),ms||2900)}
 function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.splice(0);ns.forEach(x=>{PL.ev(x.type==='rel'?'release':x.type==='rrel'?'rival_release':x.type,{...x,r:x.r!=null?S.rv[x.r].name:undefined});
  if(x.type==='rel'){SFX.rel();note(`<b>🚀 ${x.auto?'训练完成，自动发布':'发布新模型'}！</b> 进度 +${x.g.toFixed(1)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog('发布新模型：进度 +'+x.g.toFixed(1));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
@@ -204,7 +205,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID='2026-12-15';
+const BUILD_ID='2026-12-15.1';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
  newSess(){this.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),build:BUILD_ID,started:new Date().toISOString(),ua:navigator.userAgent,screen:innerWidth+'x'+innerHeight,meta0:{patents:meta.patents,tech:{...meta.tech},chClear:{...meta.chClear}},levels:[]};return this.sess},

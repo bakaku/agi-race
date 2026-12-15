@@ -274,7 +274,7 @@ const TECH=[
 function techCost(id,l){const t=TECH.find(x=>x.id===id);return l<t.max?t.cost[l]:null}
 function applyTech(s,tl){TECH.forEach(t=>{const l=Math.min(t.max,(tl||{})[t.id]||0);if(l)t.f(s,l)})}
 // 专利收入：过一关 6 + 3×章节序号，抢先节点每个 +2；首次通关一章 +30 + 10×章节序号，再次通关 +8；难度越高 ×(1 + 0.25×难度)
-function patentGain(o){const c=chOf(o.ch);let g=0;if(o.win)g+=6+3*c.n;g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
+function patentGain(o){const c=chOf(o.ch);let g=o.win?6+3*c.n:1;/* 输局保底 1（2026-12-15.1 修正：原来 0 节点输局拿 0，和「专利照拿」矛盾） */g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
 function reroll(s){if(!s.choice||s.choice.kind!=='pick'||!(s.rerolls>0))return false;s.rerolls--;const old=s.choice.cards;s.choice.cards=draw3(s,old);return true}
 
 // ===== 每日挑战：同一天所有人同一个种子（同一章节、创始人、天赋、规则、对手、卡牌和事件序列），只打 1 关 =====
