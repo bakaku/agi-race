@@ -47,7 +47,8 @@ const TRIG={
  hype2:{year:s=>{s.p+=.5}},
  // ---- 规则卡用到的触发 ----
  mega:{build:(s,k)=>{if(k==='gpu'&&s.b.gpu%5===0){s.b.prod++;s.b.lab++}}},
- ossrel:{release:s=>{if((s._relCap||0)<2){s._relCap=(s._relCap||0)+1;s.rv.forEach(r=>r.at+=18)}s.p+=.5}},
+ // 推迟上限按对手共享：每家对手在它下次发布前累计最多被推迟 36（=2 份），拆开发也绕不过
+ ossrel:{release:s=>{s.rv.forEach(r=>{const d=Math.min(18,36-(r.delayed||0));if(d>0){r.at+=d;r.delayed=(r.delayed||0)+d}});s.p+=.5}},
  redteam:{release:s=>{s.risk=Math.max(0,s.risk-5);if(s.risk<25)s.p+=1}},
  launch:{release:s=>{s.money+=8*stats(s).inc}},
  launch2:{release:s=>{s.money+=4*stats(s).inc}}
@@ -102,7 +103,7 @@ const CARDS=[
  {id:'r9',tier:1,tag:'biz',kw:'release',rule:1,name:'发布会经济',fl:'每场发布会都是一次带货直播。',txt:'发布时：每份合同额外获得 8 秒的产品收入',f:s=>addTrig(s,'release','launch')},
  {id:'r1',tier:2,tag:'scale',kw:'build',rule:1,name:'超大集群',fl:'万卡集群一上线，顺手就能开一条推理业务。',txt:'建造时：算力集群每到 5 的倍数（5、10、15…），免费获得 1 条产品线和 1 所研究院',f:s=>addTrig(s,'build','mega')},
  {id:'r4',tier:2,tag:'eff',rule:1,name:'数据飞轮',fl:'用户越多，反馈数据越多，模型越好，用户更多。',txt:'每条产品线让数据产出 +1.5%（最多 +45%）',f:s=>{s.m.flyw=1}},
- {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：每份合同让所有对手下次发布推迟 6 秒（一次发布最多推迟 12 秒），研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
+ {id:'r5',tier:2,tag:'open',kw:'release',rule:1,name:'开源发布',fl:'权重一放出来，对手的发布会就没人看了。',txt:'发布时：每份合同让所有对手下次发布推迟 6 秒（每家对手在它下次发布前累计最多被推迟 12 秒），研发进度 +0.5',f:s=>addTrig(s,'release','ossrel')},
  {id:'r8',tier:2,tag:'safe',kw:'release',rule:1,name:'红队测试',fl:'上线前先请专业团队来“攻击”自己的模型。',txt:'发布时：每份合同风险 -5；如果此时风险低于 25，研发进度再 +1',f:s=>addTrig(s,'release','redteam')},
  {id:'r10',tier:2,tag:'biz',rule:1,name:'饥饿营销',fl:'先放出候补名单，吊足胃口再发布。',txt:'发布加成蓄满的时间 -25%，满额加成再 +10%',f:s=>{s.m.holdT=(s.m.holdT||1)*.75;s.m.relMax=(s.m.relMax||0)+.1}},
  {id:'k5',tier:2,tag:'eff',key:1,name:'★ 发布会之王',txt:'你所有“发布时”效果触发两次；发布时：每份合同获得 4 秒的产品收入',f:s=>{s.m.dRel=2;addTrig(s,'release','launch2')}},
@@ -369,7 +370,7 @@ function news(s,x){s.news=s.news||[];x.t=s.t;s.news.push(x);if(s.news.length>30)
 function release(s,auto){if(s.over||(s.choice&&!auto)||!(s.pend>0))return 0;const b=relBonus(s),g=s.pend*b;s.p+=g;s.pend=0;s.hold=0;
  const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;
  // v0.2：「发布时」效果按合同份数结算：每发布 CONTRACT 点进度算 1 份，余数留到下次（拆开发不会多拿）
- s.relAcc=(s.relAcc||0)+g;const k=Math.floor(s.relAcc/CONTRACT+1e-9);s.relAcc-=k*CONTRACT;s._relCap=0;for(let i=0;i<k;i++)runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto,k,acc:s.relAcc});checkNodes(s);
+ s.relAcc=(s.relAcc||0)+g;const k=Math.floor(s.relAcc/CONTRACT+1e-9);s.relAcc-=k*CONTRACT;for(let i=0;i<k;i++)runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto,k,acc:s.relAcc});checkNodes(s);
  if(s.p>=100){s.p=100;end(s,'win')}return g}
 // 抢先节点：谁的公开进度先到，谁拿奖励
 const NODES=[{at:25,name:'首个多模态模型',txt:'获得 25 秒的产品收入'},{at:50,name:'首个自主智能体',txt:'本关研发力 +10%'},{at:75,name:'首个自我改进系统',txt:'所有对手攒的训练量清零，风险 -10'}];
@@ -384,7 +385,7 @@ function checkNodes(s){s.nodeT=s.nodeT||[];s.nodeF=s.nodeF||[];NODES.forEach((n,
   else if(s.nodes[i]==='me'){const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodeF[i]=r;s.rv[r].boost=(s.rv[r].boost||1)*1.03;news(s,{type:'node',i,me:0,r,follow:1})}}return}
  if(s.p>=n.at){s.nodes[i]='me';s.nodeT[i]=s.t;nodeReward(s,i,s.vB&&s.rv.some(x=>x.p>=n.at)?.5:1);news(s,{type:'node',i,me:1});return}
  const r=s.rv.findIndex(x=>x.p>=n.at);if(r>=0){s.nodes[i]=r;s.nodeT[i]=s.t;s.rv[r].boost=(s.rv[r].boost||1)*1.06;news(s,{type:'node',i,me:0,r})}})}
-function rivalCycle(s,r,first){r.cyc=30+rnd(s)*20;r.el=first?rnd(s)*r.cyc*.5:0;r.at=(REL.zone+(1-REL.zone)*rnd(s))*r.cyc}
+function rivalCycle(s,r,first){r.delayed=0;r.cyc=30+rnd(s)*20;r.el=first?rnd(s)*r.cyc*.5:0;r.at=(REL.zone+(1-REL.zone)*rnd(s))*r.cyc}
 // 对手是否进入“即将发布”区（界面会闪烁提醒）
 function rivalZone(r){return r.cyc>0&&r.el>=REL.zone*r.cyc}
 function step(s,dt){
