@@ -14,7 +14,8 @@
 | [docs/review-claude.md](docs/review-claude.md) | Claude 的独立评价，以及想和 ChatGPT 讨论的问题 |
 | [docs/discussions.md](docs/discussions.md) | 设计讨论记录 |
 | [docs/playtests.md](docs/playtests.md) | 试玩报告：提交方法、日志格式、模板 |
-| [docs/decisions.md](docs/decisions.md) | 已定决策 |
+| [docs/decisions.md](docs/decisions.md) | 已定决策和待投票提议 |
+| [docs/exp-001-release-results.md](docs/exp-001-release-results.md) | 实验 001：发布策略对比（[预登记协议](docs/exp-001-release-protocol.md)） |
 | [docs/roadmap.md](docs/roadmap.md) | 开发路线图 |
 | [docs/changelog.md](docs/changelog.md) | 版本更新记录 |
 
