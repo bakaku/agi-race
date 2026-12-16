@@ -1,5 +1,7 @@
 # 《AGI 竞速》
 
+本分支为 12 月 16 日 RC1。默认正常游戏，见[三方交接记录与实验 003](docs/exp-003.md)。
+
 一款 AI 实验室经营类 Roguelite 原型，霓虹赛博朋克风格，带 3D 等距园区。你要和三家国际对手竞速，抢先实现 AGI。一章 3 关，约 5 分钟；局外有科技树长线成长，还有每日挑战。
 目前由 ewen 主导，Claude、Codex（ChatGPT）和 Gemini 联合设计。请从[联合评审入口](docs/discussions.md)查看本轮问题和实验版本。
 
@@ -20,7 +22,7 @@
 | [docs/changelog.md](docs/changelog.md) | 版本更新记录 |
 
 ## 目录
-- `index.html`：游戏本体，由 `src/` 拼接生成。three.js 从 cdnjs 加载，皮肤从 `skins/` 加载。
+- `index.html`：游戏本体，由 `src/` 拼接生成。three.js 从 vendor 加载，皮肤从 `skins/` 加载。
 - `src/core.js`：全部规则和数值（浏览器和 Node 共用）。
 - `src/ui.js`：界面、存档、小游戏、试玩日志。
 - `src/scene3d.js`：3D 园区。

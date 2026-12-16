@@ -5,10 +5,14 @@ const TAGCOL={scale:'#0091ff',eff:'#12a66a',open:'#e06a00',safe:'#7a4dff',biz:'#
 const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke','risk'];
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
+const params003=new URLSearchParams(location.search);
+const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
+const seed003=Warning003.seeds[params003.get('pair')==='2'?1:0];
+let probe=null,blocked003=null;
 const GSPD=3.8;let pausedFrom=1;let lastInc=null,S=null,speed=1,started=false,log=[],acc=0,last=performance.now(),mode=1,marks={};
 let meta={run:null,seen:{},best:0,bestEndless:0,diffOpen:1,patents:0,tech:{},chClear:{},daily:{}};
-try{const m=JSON.parse(localStorage.getItem('agi-race-v3')||'null');if(m)meta=Object.assign(meta,m);const old=JSON.parse(localStorage.getItem('agi-race-endings')||'null');if(old)Object.assign(meta.seen,old)}catch(e){}
-const saveMeta=()=>{try{localStorage.setItem('agi-race-v3',JSON.stringify(meta))}catch(e){}};
+if(!study)try{const m=JSON.parse(localStorage.getItem('agi-race-v3')||'null');if(m)meta=Object.assign(meta,m);const old=JSON.parse(localStorage.getItem('agi-race-endings')||'null');if(old)Object.assign(meta.seen,old)}catch(e){}
+const saveMeta=()=>{if(study)return;try{localStorage.setItem('agi-race-v3',JSON.stringify(meta))}catch(e){}};
 let setup={endless:false,ch:'surface',founder:'f0',diff:0};
 if(!meta.tech)meta.tech={};if(!meta.chClear)meta.chClear={};if(!meta.daily)meta.daily={};if(!meta.patents)meta.patents=0;
 const big=n=>{const v=Math.abs(n)*1e6;const u=v>=1e12?[1e12,'万亿']:v>=1e8?[1e8,'亿']:[1e4,'万'];const x=v/u[0];return x.toFixed(x<10?2:x<100?1:0)+u[1]};
@@ -43,24 +47,57 @@ if(!meta.sfxOff)meta.sfxOff={};
 Object.keys(SFX).forEach(k=>{const f=SFX[k];SFX[k]=(...a)=>{if(!meta.sfxOff[k])f(...a)};SFX['_'+k]=f});
 let coinAcc=0,coinStep=0;
 function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'打开音效':'关闭音效')}}
+// Progress is floored so a near miss never looks like a captured node.
+function racePct(p){
+ if(p<=0)return '0';
+ if(p>=100)return '100';
+ if(p<.1)return '<0.1';
+ return String(Math.floor(p*10)/10)
+}
+function gainText(n){return n>0&&n<.1?'<0.1':n.toFixed(1)}
 function relUI(){const c=$('crunch');if(!c||!S)return;const on=started&&!S.over&&!S.choice&&speed>0&&S.pend>.01;c.disabled=!on;const b=relBonus(S),full=relFull(S);
  c.classList.toggle('full',on&&full);const mx=REL.max+(S.m.relMax||0);
  // 只改文字、不重建子节点：每 50ms 重写 innerHTML 会让按下和松开落在不同节点上，浏览器就不触发 click（2026-12-15.1 修正）
- if(!c._sp){c.innerHTML='<b>🚀 发布模型</b><span></span>';c._sp=c.querySelector('span')}const tx=`进度 +${(S.pend*b).toFixed(1)} · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}`;if(c._sp.textContent!==tx)c._sp.textContent=tx;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
+ if(!c._sp){c.innerHTML='<b>🚀 发布模型</b><span></span>';c._sp=c.querySelector('span')}const projected=S.p+S.pend*b;
+ const target=NODES.find((n,i)=>S.nodes[i]==null&&projected>=n.at);
+ const tx=S.pend<=.01?'训练中 · 等待训练量':`+${gainText(S.pend*b)} → ${racePct(projected)}% · 加成 +${((b-1)*100).toFixed(0)}%${full?'（满）':''}`;
+ const title=projected>=100?'🚀 冲线':target?'🚀 抢 '+target.at+'% 节点':'🚀 发布模型';
+ if(c.firstChild.textContent!==title)c.firstChild.textContent=title;
+ c.setAttribute('aria-label',title+' '+tx);
+ c.title='预计公开进度，未计卡牌额外效果';
+ c.classList.toggle('readyNode',!!target&&on);
+ if(c._sp.textContent!==tx)c._sp.textContent=tx;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
 function note(t,cls,ms){const d=document.createElement('div');d.className='toast '+(cls||'');d.innerHTML=t;$('toasts').appendChild(d);while($('toasts').children.length>5)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),ms||2900)}
 function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.splice(0);ns.forEach(x=>{PL.ev(x.type==='rel'?'release':x.type==='rrel'?'rival_release':x.type,{...x,r:x.r!=null?S.rv[x.r].name:undefined});
- if(x.type==='rel'){SFX.rel();note(`<b>🚀 ${x.auto?'训练完成，自动发布':'发布新模型'}！</b> 进度 +${x.g.toFixed(1)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog('发布新模型：进度 +'+x.g.toFixed(1));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
+ if(x.type==='rel'){SFX.rel();note(`<b>🚀 ${x.auto?'训练完成，自动发布':'发布新模型'}！</b> 进度 +${gainText(x.g)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog('发布新模型：进度 +'+gainText(x.g));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
  else if(x.type==='tide'){note(`🌊 潮汐发电：+${fmt(x.cash)}`,'',1600);SFX.coin(6);moneyPulse()}
- else if(x.type==='rrel'){const r=S.rv[x.r];SFX.rrel();note(`📢 <span class="rv">${esc(r.name)} 发布新模型，进度 +${x.g.toFixed(1)}</span>${x.steady?'':'；你的发布加成被砍半'}`,'rvt',2000);addLog(r.name+' 发布新模型')}
+ else if(x.type==='rrel'){const r=S.rv[x.r];SFX.rrel();note(`📢 <span class="rv">${esc(r.name)} 发布新模型，进度 +${gainText(x.g)}</span>${x.steady?'':'；你的发布加成被砍半'}`,'rvt',2000);addLog(r.name+' 发布新模型')}
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${{gpu:'▦',data:'◉',lab:'✦',prod:'¥'}[k]}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${{gpu:'▦',data:'◉',lab:'✦',prod:'¥'}[k]}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
-function blds(){for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
+// Isolate on-build effects, including free buildings and maintenance milestones.
+function afterPurchase(s,k,n){
+ const copy={...s,b:{...s.b},m:{...s.m},fx:[],choice:null,over:null,money:Infinity};
+ buyN(copy,k,n);
+ return stats(copy)
+}
+function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
   el.querySelector('.nm').textContent=BLD[k].name+' ×'+S.b[k];el.querySelector('.c').textContent=fmt(c);
-  const up={gpu:.32*S.m.upgpu,data:.13,lab:.22,prod:.08}[k]*S.m.up*n;const warn=k!=='prod'&&stats(S).net-up<0;el.classList.toggle('warn',warn);el.querySelector('.d').textContent=(warn?'⚠ 建完会入不敷出 · ':'')+(mode===1?'':'一次 '+n+' '+BLD[k].unit+' · ')+BLD[k].desc+(msMul(S.b[k])>1?' · 产出 ×'+msMul(S.b[k]):'')+' · 维护 '+fmtR(up).slice(1);const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`再建 ${nm-S.b[k]} ${BLD[k].unit}（到 ${nm}）：产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
+  const next=afterPurchase(S,k,n),zero=k==='prod'&&next.C===0;
+  const warn=next.net<0||zero;
+  el.classList.toggle('warn',warn);
+  const desc=el.querySelector('.d');
+  const delta={gpu:'算力',data:'数据',lab:'人才',prod:'算力'}[k];
+  const stat={gpu:'C',data:'D',lab:'T',prod:'C'}[k];
+  const change=next[stat]-current[stat];
+  desc.textContent='买 '+n+' '+BLD[k].unit+' · '+(k==='prod'?'可用':'')+delta+' '+(change>0?'+':'')+change.toFixed(0)+(k==='lab'?' · 降风险':'');
+  el.title='单座基础效果 · '+BLD[k].desc;
+  const forecast=el.querySelector('.forecast');
+  forecast.textContent=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'建后研发 '+fmtP(next.power)+' · 净收 '+fmtR(next.net);
+  const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`再建 ${nm-S.b[k]} ${BLD[k].unit}（到 ${nm}）：产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
 $('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled)return;e.preventDefault();doBuy(b)});
 $('blds').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
 function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=buyN(S,k,howMany(k));if(!n)return;const bf=drainFx()||[];let bm=0,bp=0,br=0,dbl=false;bf.forEach(f=>{bm+=f.dm;bp+=f.dp;br+=f.dr;dbl=dbl||f.n>1});
@@ -76,8 +113,8 @@ function milestones(){const st=stats(S);
  const tot=S.b.gpu+S.b.data+S.b.lab+S.b.prod;[10,25,50,80].forEach(x=>{if(tot>=x&&!marks['b'+x]){marks['b'+x]=1;toast('园区规模达到 '+x+' 座建筑')}});
  STAGES.forEach(([p,nm],i)=>{if(i&&S.p>=p&&!marks['s'+i]){marks['s'+i]=1;toast('AGI 核心进化：'+nm);addLog('AGI 核心进化为「'+nm+'」')}})}
 function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p);
- const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${S.p>=100?100:Math.min(99,Math.floor(S.p))}%</span></div>`;
- const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${r.p>=100?100:Math.min(99,Math.floor(r.p))}%</span></div>`}).join('');
+ const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${racePct(S.p)}%</span></div>`;
+ const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${racePct(r.p)}%</span></div>`}).join('');
  const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span class="${o==='me'?'me':o!=null?'lost':''}">${n.at}% ${n.name}：${o==='me'?'你拿下了':o!=null?esc(S.rv[o].name)+' 抢到':'先到先得 · '+n.txt}</span>`}).join('')}</div>`;
  $('lanes').innerHTML=me+rv+nd}
 function drawStats(){const st=stats(S);const rk=Math.min(100,S.risk);
@@ -124,6 +161,14 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.d!==undefined){setup.diff=+b.dataset.d;intro();return}
  if(b.dataset.m!==undefined){setup.endless=b.dataset.m==='1';intro();return}
  const id=b.id;
+ if(study&&id==='go003'){
+   meta.run={mode:'ch',...Warning003.options(),endless:false};
+   PL.newSess();start();return
+ }
+ if(study&&['quit','tomenu','again003'].includes(id)){
+   if(probe&&!S.over){probe.abort(S);PL.save()}
+   location.reload();return
+ }
  if(b.dataset.skin!==undefined){applySkin(b.dataset.skin);return}
  if(id==='skinok'){$('dlg').dataset.v='';if(started&&S&&!S.over&&S.choice){showChoice()}else if(started&&S&&!S.over){closeDlg();if(skinPrev)setSpd(skinPrev)}else{closeDlg();if(!started)intro()}return}
  if(id==='peek'){closeDlg();$('back').hidden=false;return}
@@ -205,17 +250,18 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID='2026-12-15.1';
+const BUILD_ID=study?'003.2':'2026-12-16-rc1';
+const logStore=study?'agi-study-003':'agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
  newSess(){this.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),build:BUILD_ID,started:new Date().toISOString(),ua:navigator.userAgent,screen:innerWidth+'x'+innerHeight,meta0:{patents:meta.patents,tech:{...meta.tech},chClear:{...meta.chClear}},levels:[]};return this.sess},
  lv:null,t0:0,
- startLevel(r,opt,seed){if(!this.sess)this.newSess();this.t0=performance.now();this.lv={mode:r.mode||'legacy',ch:r.ch||null,level:r.level,dailyKey:r.key||null,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2||null,perks:[...r.perks],rivals:(r.rivals||[]).map(i=>RIVAL_POOL[i].name),tech:r.mode==='daily'?{}:{...meta.tech},seed,newGameOpt:opt,events:[],result:null};this.sess.levels.push(this.lv);this.ev('level_start',{snap:this.snap()});this.lastSnap=0},
+ startLevel(r,opt,seed){if(!this.sess)this.newSess();this.t0=performance.now();this.lv={mode:r.mode||'legacy',ch:r.ch||null,level:r.level,dailyKey:r.key||null,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2||null,perks:[...r.perks],rivals:(r.rivals||[]).map(i=>RIVAL_POOL[i].name),tech:r.mode==='daily'?{}:{...meta.tech},seed,newGameOpt:JSON.parse(JSON.stringify(opt)),events:[],result:null};this.sess.levels.push(this.lv);this.ev('level_start',{snap:this.snap()});this.lastSnap=0},
  ev(type,d){if(!this.lv||!S)return;const e={...(d||{}),type,t:+S.t.toFixed(2),rt:Math.round(performance.now()-this.t0)};this.lv.events.push(e);if(this.lv.events.length>4000)this.lv.events.splice(1,1)},
  tick(){if(!this.lv||!S)return;if(S.t-this.lastSnap>=10){this.lastSnap=S.t;this.ev('snapshot',{snap:this.snap()})}},
  end(extra){if(!this.lv||!S||this.lv.result)return;const o=S.over||{};this.lv.result={why:o.why,ending:o.key,title:o.title,t:+S.t.toFixed(2),rels:S.rels||0,nodes:S.nodes,picks:[...S.picks],incidents:S.incidents||[],crises:S.crises||0,skips:S.skips||0,snap:this.snap(),...(extra||{})};this.ev('level_end',{why:o.why});this.save()},
- save(){try{const all=JSON.parse(localStorage.getItem('agi-race-playlog')||'[]').filter(x=>x.id!==this.sess.id);all.push(this.sess);let txt=JSON.stringify(all.slice(-10));while(txt.length>1.5e6&&all.length>1){all.shift();txt=JSON.stringify(all.slice(-10))}localStorage.setItem('agi-race-playlog',txt)}catch(e){}},
- all(){let a=[];try{a=JSON.parse(localStorage.getItem('agi-race-playlog')||'[]')}catch(e){}if(this.sess&&!a.find(x=>x.id===this.sess.id))a.push(this.sess);return a},
+ save(){if(!this.sess)return;try{const all=JSON.parse(localStorage.getItem(logStore)||'[]').filter(x=>x.id!==this.sess.id);all.push(this.sess);let txt=JSON.stringify(all.slice(-10));while(txt.length>1.5e6&&all.length>1){all.shift();txt=JSON.stringify(all.slice(-10))}localStorage.setItem(logStore,txt)}catch(e){}},
+ all(){let a=[];try{a=JSON.parse(localStorage.getItem(logStore)||'[]')}catch(e){}if(this.sess&&!a.find(x=>x.id===this.sess.id))a.push(this.sess);return a},
  summary(a){return a.map(x=>x.started.slice(0,16)+' · '+x.levels.length+' 关 · '+x.levels.map(l=>(l.ch||l.mode)+'L'+l.level+':'+(l.result?l.result.why:'进行中')).join(' ')).join('\n')}};
 function exportLog(){PL.save();const a=PL.all(),data={format:'agi-race-playlog/1',build:BUILD_ID,exported:new Date().toISOString(),note:'每关一条 levels[]；events 里 t=游戏秒，rt=真实毫秒。seed+newGameOpt 可在 Node 用 core.js 的 newGame(seed,opt) 复现开局。',sessions:a};const txt=JSON.stringify(data,null,1);
  let ok=false;try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),el=document.createElement('a');el.href=u;el.download='agi-race-playlog-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok=true}catch(e){}
@@ -237,11 +283,16 @@ function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
-function showEnd(){if(S._endShown)return;S._endShown=1;try{PL.end(S._daily!=null?{dailyScore:dailyScore(S)}:{})}catch(e){}syncRunLen();const o=S.over,r=R();const ub=UNLOCKS.filter(u=>u.test(metaStats())).map(u=>u.id);meta.seen[o.key]=1;meta.maxRels=Math.max(meta.maxRels||0,S.rels||0);if(S.nodes&&S.nodes.every(x=>x==='me'))meta.allNodes=1;const win=o.why==='win';let btns='',head='';
+function showEnd(){if(S._endShown)return;S._endShown=1;
+ if(study){
+   probe.tick(S);PL.end();paint003();
+   dlg('<h2>'+ (S.over.why==='win'?'抢先完成 AGI':'本局结束')+'</h2><p>你在哪一次改变了发布计划？当时看见了什么？请先告诉观察员，再导出日志。</p><div class="row"><button class="big" id="logb">导出试玩日志</button><button class="ghost" id="again003">重新开始</button></div>');return
+ }
+ try{PL.end(S._daily!=null?{dailyScore:dailyScore(S)}:{})}catch(e){}syncRunLen();const o=S.over,r=R();const ub=UNLOCKS.filter(u=>u.test(metaStats())).map(u=>u.id);meta.seen[o.key]=1;meta.maxRels=Math.max(meta.maxRels||0,S.rels||0);if(S.nodes&&S.nodes.every(x=>x==='me'))meta.allNodes=1;const win=o.why==='win';let btns='',head='';
  const nodes=(S.nodes||[]).filter(x=>x==='me').length;
  if(r.mode==='daily'){const sc=dailyScore(S),dk=r.key,rec=meta.daily[dk]=meta.daily[dk]||{best:0,tries:0};rec.tries++;const isBest=sc.total>rec.best;rec.best=Math.max(rec.best,sc.total);let pg=0;if(!rec.r1){rec.r1=1;pg+=10}if(win&&!rec.r2){rec.r2=1;pg+=25}meta.patents+=pg;
   const ks=Object.keys(meta.daily).sort();ks.slice(0,-30).forEach(k=>delete meta.daily[k]);LB.submit(dk,sc.total,{founder:r.founder,win});meta.run=null;saveMeta();
-  dlg(`<p>📅 每日挑战 · ${dk} · 第 ${rec.tries} 次挑战</p><h2 class="end-t">${win?o.title:'没能抢先'}</h2><p style="color:var(--ink)">${esc(o.txt)}</p><div class="score"><b>${sc.total}</b><span>${isBest?'🎉 今日新纪录！':'今日最佳 '+rec.best}</span></div><ul class="sb"><li>公开进度 ${Math.min(100,S.p).toFixed(0)}% × 10 = ${sc.prog}</li><li>抢先节点 ${nodes} × 200 = ${sc.nodes}</li><li>实现 AGI ${sc.win}</li><li>速度奖励 ${sc.speed}</li></ul>${pg?`<p style="color:#3dff9a">📜 今日挑战奖励：专利 +${pg}（每天首次挑战 +10，首次获胜 +25）</p>`:'<p class="note">今天的专利奖励已经领过了，可以继续刷分。</p>'}${dailyHist()}<div class="row"><button class="big" id="dailyagain">再挑战一次</button><button class="ghost" id="home">回主菜单</button><button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>`);return}
+  dlg(`<p>📅 每日挑战 · ${dk} · 第 ${rec.tries} 次挑战</p><h2 class="end-t">${win?o.title:'没能抢先'}</h2><p style="color:var(--ink)">${esc(o.txt)}</p><div class="score"><b>${sc.total}</b><span>${isBest?'🎉 今日新纪录！':'今日最佳 '+rec.best}</span></div><ul class="sb"><li>公开进度 ${(sc.prog/10).toFixed(1)}% × 10 = ${sc.prog}</li><li>抢先节点 ${nodes} × 200 = ${sc.nodes}</li><li>实现 AGI ${sc.win}</li><li>速度奖励 ${sc.speed}</li></ul>${pg?`<p style="color:#3dff9a">📜 今日挑战奖励：专利 +${pg}（每天首次挑战 +10，首次获胜 +25）</p>`:'<p class="note">今天的专利奖励已经领过了，可以继续刷分。</p>'}${dailyHist()}<div class="row"><button class="big" id="dailyagain">再挑战一次</button><button class="ghost" id="home">回主菜单</button><button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>`);return}
  let pg=0;
  if(win){if(S.boss)r.bonusPerk=1;r.level++;if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);else meta.best=Math.max(meta.best,r.level-1);
   const clearCh=r.mode==='ch'&&r.level>CH_RUN;let first=false;if(clearCh){first=!(r.ch in meta.chClear);meta.chClear[r.ch]=Math.max(meta.chClear[r.ch]??-1,r.diff)}
@@ -253,7 +304,7 @@ function showEnd(){if(S._endShown)return;S._endShown=1;try{PL.end(S._daily!=null
  meta.patents+=pg;if(meta.run)meta.run.earned=(meta.run.earned||0)+pg;
  saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p style="color:#3dff9a;font-size:16px">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
  if(pg)head+=`<p class="pat">📜 专利 +${pg}（现有 ${meta.patents}）${canTech()?' · 有科技可以升级了':''}</p>`;
- dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><h2 class="end-t">${o.title}</h2><p style="color:var(--ink);font-size:17px">${esc(o.txt)}</p>${head}<p>你的进度 ${S.p.toFixed(0)}%，最强对手 ${esc(lead(S).name)} ${lead(S).p.toFixed(0)}%。本关发布模型 ${S.rels||0} 次，抢先节点 ${nodes}/3。</p><div class="row">${btns}<button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}`)}
+ dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><h2 class="end-t">${o.title}</h2><p style="color:var(--ink);font-size:17px">${esc(o.txt)}</p>${head}<p>你的进度 ${racePct(S.p)}%，最强对手 ${esc(lead(S).name)} ${racePct(lead(S).p)}%。本关发布模型 ${S.rels||0} 次，抢先节点 ${nodes}/3。</p><div class="row">${btns}<button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}`)}
 // ===== 排行榜接口（预留）：现在只存本机。接微信云开发或自建服务时，替换 submit / top 的实现即可 =====
 const LB={submit(key,score,info){try{const k='agi-race-lb-'+key,a=JSON.parse(localStorage.getItem(k)||'[]');a.push({score,t:Date.now(),...info});a.sort((x,y)=>y.score-x.score);localStorage.setItem(k,JSON.stringify(a.slice(0,10)))}catch(e){}return Promise.resolve({rank:null})},
  top(key){try{return Promise.resolve(JSON.parse(localStorage.getItem('agi-race-lb-'+key)||'[]'))}catch(e){return Promise.resolve([])}}};
@@ -280,7 +331,7 @@ function helpDlg(from){helpFrom=from;meta.seenHelp=1;saveMeta();const T=(h,b)=>`
  T('操作','🚀 发布模型（空格键），❚❚ / ▶ 暂停或继续，1× / 2× 调速度，🎨 换园区皮肤，🔊 音效设置，☰ 菜单。弹窗里点「先看看局面」可以临时收起弹窗。')+
  `<div class="row"><button class="big" id="helpok">知道了</button></div>`)}
 let helpFrom=null;
-function intro(){syncRunLen();if(!meta.seenHelp&&!R()){helpDlg('intro');return}const r=R();
+function intro(){if(study)return welcome003();syncRunLen();if(!meta.seenHelp&&!R()){helpDlg('intro');return}const r=R();
  if(r){dlg(`<h2>AGI 竞速</h2><p style="color:var(--ink)">你有一局进行中：${runTag(r)}，第 ${r.level} 关「${lvName(r.level)}」，${FOUNDERS.find(x=>x.id===r.founder).name}，难度${DIFFS[r.diff]}。</p>${r.mode==='daily'?'':perkHtml()}<div class="row"><button class="big" id="cont">继续</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="quit">放弃这一局</button></div>${collHtml()}`);return}
  const seg=(on,attr,val,label)=>`<button class="${on?'big':'ghost'}" data-${attr}="${val}">${label}</button>`;const ms=metaStats();
  if(!setup.endless&&!chOpen(setup.ch,ms))setup.ch='surface';
@@ -295,16 +346,16 @@ function intro(){syncRunLen();if(!meta.seenHelp&&!R()){helpDlg('intro');return}c
  <p style="color:var(--ink);margin-top:10px">创始人</p><div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>
  <p style="color:var(--ink);margin-top:10px">难度</p><div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">${dn}（通关上一难度解锁）</button>`).join('')}</div>
  <div class="row"><button class="big" id="newrun">${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}<p class="note">原型版本，数值仍在调整。第 3–5 章是草稿，规则和事件还会改。</p>`)}
-function start(){syncRunLen();const r=R();if(!r.rivals){r.rivals=pickRivals();saveMeta()}let _opt;if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});PL.startLevel(r,_opt,S.seed);S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
-const KWN={year:'每年',build:'建造时',event:'事件后'},KEYN={year:'★复利效应',build:'★流水线',event:'★话题制造机'};
+function start(){syncRunLen();const r=R();if(!r.rivals){r.rivals=pickRivals();saveMeta()}let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});PL.startLevel(r,_opt,S.seed);if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
+const KWN={release:'发布时',year:'每年',build:'建造时',event:'事件后'},KEYN={release:'★发布会之王',year:'★复利效应',build:'★流水线',event:'★话题制造机'};
 function fxText(f){const parts=[];if(Math.abs(f.dm)>=.5)parts.push((f.dm>0?'+':'')+fmt(f.dm));if(Math.abs(f.dp)>=.05)parts.push('进度 +'+f.dp.toFixed(1)+'%');if(Math.abs(f.dr)>=.5)parts.push('风险 '+f.dr.toFixed(0));return parts.join(' ')}
 function drainFx(){if(!S||!S.fx||!S.fx.length)return null;const out=S.fx.splice(0);return out}
 function comboToast(f){const txt=fxText(f);if(!txt)return;const d=document.createElement('div');d.className='toast combo'+(f.n>1?' dbl':'');d.innerHTML=(f.n>1?`<b>${KEYN[f.kind]} ×2</b> `:'')+`「${KWN[f.kind]}」×${f.cnt} 触发：${txt}`;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3200);f.n>1?SFX.combo():SFX.coin(8)}
 function moneyPulse(){const m=$('money');m.classList.remove('pulse');void m.offsetWidth;m.classList.add('pulse')}
 let lastRun=1;
-function setSpd(v){speed=v;if(v)lastRun=v;['sp1','sp2'].forEach((id,i)=>$(id).classList.toggle('on',i+1===v));const p=$('sp0');p.textContent=v?'❚❚':'▶';p.setAttribute('aria-label',v?'暂停':'继续');p.classList.toggle('on',!v)}
+function setSpd(v){if(study&&v>1)v=1;speed=v;if(v)lastRun=v;['sp1','sp2'].forEach((id,i)=>$(id).classList.toggle('on',i+1===v));const p=$('sp0');p.textContent=v?'❚❚':'▶';p.setAttribute('aria-label',v?'暂停':'继续');p.classList.toggle('on',!v)}
 $('sp0').addEventListener('click',()=>setSpd(speed?0:lastRun));['sp1','sp2'].forEach((id,i)=>$(id).addEventListener('click',()=>setSpd(i+1)));
-function doRelease(){if(!speed||!S||S.over||S.choice||!started)return;const g=release(S);if(!g)return;handleNews();(drainFx()||[]).forEach(comboToast);if(S.over){render();SFX.win();showEnd();lockDlg();return}relUI();render()}
+function doRelease(){if(!speed||!S||S.over||S.choice||!started)return;const g=release(S);if(!g)return;if(probe)probe.release();handleNews();(drainFx()||[]).forEach(comboToast);if(S.over){render();SFX.win();showEnd();lockDlg();return}relUI();render()}
 $('crunch').addEventListener('click',doRelease);
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('ov').classList.contains('on')&&!(e.target.closest&&e.target.closest('button,input'))){e.preventDefault();doRelease()}});
 $('mute').addEventListener('click',()=>{skinPrev=started&&S&&!S.over&&!S.choice?(speed||1):null;if(skinPrev)setSpd(0);sndDlg()});setMute(muted);
@@ -327,8 +378,9 @@ $('menu').addEventListener('click',()=>{if(!started||!S||S.over||S.choice)return
  dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(started&&S&&S.over&&!S._endShown){try{showEnd()}catch(e){console.error(e)}}
- if(started&&S&&!S.over&&!S.choice&&speed>0){acc+=dt;
-  const m0=S.money;for(let k=0;k<speed;k++)step(S,dt*GSPD);PL.tick();
+ if(study&&probe)paint003();
+ if(started&&S&&!S.over&&!S.choice&&speed>0&&(!study||(!document.hidden&&!$('ov').classList.contains('on')))){acc+=dt;
+  const m0=S.money;for(let k=0;k<speed;k++)step(S,study?Warning003.dt:dt*GSPD);if(probe){probe.tick(S);paint003()}PL.tick();
   handleNews();const fxs=drainFx();if(fxs)fxs.forEach(comboToast);
   const gained=S.money-m0;if(gained>0){coinAcc+=gained;const st=stats(S);const chunk=Math.max(3,st.inc*1.5);if(coinAcc>=chunk){coinAcc=0;coinStep=Math.min(12,Math.floor(Math.log2(1+st.inc)*2.5));SFX.inc(coinStep);moneyPulse()}}
   if(S.over){render();(S.over.why==='win'?SFX.win:SFX.lose)();showEnd();lockDlg()}else if(S.choice){render();(S.choice.kind==='event'?SFX.alert:SFX.pick)();showChoice();lockDlg()}
@@ -339,6 +391,39 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
 if(window.__AGI_DEBUG__)window.__agi={get S(){return S},set S(v){S=v},showChoice,showEnd,render,playMG,R:()=>meta.run,meta:()=>meta};// 仅测试脚本使用
 if(!S3)$('stage').textContent='3D 画面加载失败，游戏仍可正常进行';
 window.claude?.hot?.snapshot?.(()=>S&&!S.over?{S:JSON.parse(JSON.stringify(S)),log,marks}:{});
+function welcome003(){
+ document.body.classList.add('study003');
+ if(!$('signal003')){
+   const bar=document.createElement('div');bar.id='signal003';
+   bar.innerHTML='<b>AGI / 003</b><span>发布观察</span>';
+   document.body.prepend(bar);
+ }
+ dlg(`<h2>AGI 竞速 · 发布观察</h2><p>地球表面 · 普通难度 · 单关 · 1×</p>
+ <p>建设实验室，点击「发布模型」把训练量变成公开进度。先到 100% 获胜。按自己的节奏玩，遇到选卡或事件时计时暂停。</p>
+ <div class="row"><button class="big" id="go003">开始试玩</button><button class="ghost" id="logb">试玩日志</button></div>
+ <p class="note">实验存档独立，结果只保存在此浏览器。请勿刷新页面。</p>`)
+}
+function begin003(){
+ PL.lv.experiment={id:'003',arm:study,seed:seed003,target:0,cycle:2,dt:Warning003.dt};
+ probe=Warning003.observer(study,(type,d)=>{
+   PL.ev(type,{...d,snap:PL.snap()});
+   if(type==='window_end')PL.save()
+ });
+}
+function paint003(){
+ const el=$('signal003'),seconds=probe.seconds(S);
+ const blocked=document.hidden?'hidden':S.choice?S.choice.kind:$('ov').classList.contains('on')?'dialog':!speed?'paused':null;
+ if(probe.active&&blocked!==blocked003){
+   PL.ev('window_visibility',{blocked});blocked003=blocked
+ }
+ const label=seconds===null?'发布观察':S.rv[0].name+' · 距发布 '+seconds+' 秒'+(blocked?' · 暂停':'');
+ if(el.lastChild.textContent!==label)el.lastChild.textContent=label;
+ el.dataset.live=seconds===null?'0':'1';
+}
+if(study){
+ window.addEventListener('pagehide',()=>{if(probe&&!S.over){PL.ev('page_exit',{});PL.save()}});
+ document.addEventListener('visibilitychange',()=>{if(probe)paint003()});
+}
 const boot=d=>{if(d&&d.S){S=d.S;S.level=S.level||1;log=d.log||[];marks=d.marks||{};started=true;render();if(S.choice)showChoice();else closeDlg()}else{S=newGame();render();intro()}setInterval(()=>loop(performance.now()),50)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }

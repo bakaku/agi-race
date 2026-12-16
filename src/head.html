@@ -250,6 +250,37 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .mg canvas{display:block;border-radius:10px;touch-action:none;cursor:crosshair}
 .mgft{margin-top:8px;font-size:13px;color:var(--mute);text-align:center}
 .logsum{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;background:#07060f;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--mute)}
+#signal003{position:fixed;inset:0 0 auto;z-index:8;height:38px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0b1025;color:#adeef7;border-bottom:1px solid #277a94;font:600 14px/1.2 system-ui;font-variant-numeric:tabular-nums;pointer-events:none}
+#signal003[data-live="1"]{background:#281c13;color:#ffe28c;border-color:#ffc045}
+#signal003 b{letter-spacing:2px;font-size:11px}
+body.study003{padding-top:40px}
+body.study003 .bar{top:40px}
+body.study003 #sp2{display:none}
+body.study003 .rvt{display:none}
+
+.bar .lv{flex:0 1 auto;width:auto;max-width:100%;white-space:normal}
+.lane{grid-template-columns:7.6em minmax(0,1fr) 4em}
+.bld .forecast{font:600 12px/1.5 system-ui;color:#74eeeb;font-variant-numeric:tabular-nums}
+.bld.warn .forecast{color:#ffb980}
+.bld.warn:not(:disabled){border-color:#e48e51}
+.toasts{max-height:calc(100% - 112px);overflow:hidden;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end}
+.toast{flex-shrink:0}
+.crunch{min-width:185px;font-variant-numeric:tabular-nums}
+.crunch.readyNode{border-color:#60ffca;box-shadow:0 0 18px #36fcac66}
+@media(min-width:860px) and (max-height:860px){
+ .scene{height:clamp(210px,31vh,268px)}
+ .lane{margin:4px 0}
+ .card{padding:12px}
+ .bar{padding:8px 12px}
+}
+@media(max-width:520px){
+ .lane{grid-template-columns:7em minmax(0,1fr) 3.8em;gap:4px}
+ .bld{padding:9px;min-width:0}
+ .bld .ic{display:none}
+ .bld .t{flex-wrap:wrap;gap:4px}
+ .bar .lv{font-size:12px}
+ .crunch{max-width:calc(100% - 20px)}
+}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>
@@ -260,14 +291,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
   <div class="stats" id="stats"></div>
  </section>
  <section class="ctrl">
-  <div class="card"><div class="hd"><h2>建设</h2><div class="spd mode" role="group" aria-label="购买数量"><button id="m1" class="on">×1</button><button id="m10">×10</button><button id="m50">×50</button><button id="mms" title="补到下一个里程碑">→里程碑</button><button id="mx">最大</button></div></div><div class="blds" id="blds"></div><p class="note" style="margin:8px 0 0">研发力 = 算力、数据、人才的平均值 × 均衡度，三样越平均越好，建一座就能看到研发力涨多少。「最大」只买到不让每秒净收入变负为止。</p></div>
+  <div class="card"><div class="hd"><h2>建设</h2><div class="spd mode" role="group" aria-label="购买数量"><button id="m1" class="on">×1</button><button id="m10">×10</button><button id="m50">×50</button><button id="mms" title="补到下一个里程碑">→里程碑</button><button id="mx">最大</button></div></div><div class="blds" id="blds"></div><p class="note" style="margin:8px 0 0">研发力 = 算力、数据、人才的平均值 × 均衡度，三样越平均越好，建一座就能看到研发力涨多少。批量购买前先看建后预估。产品线会占用算力，即便选择「最大」也可能耗尽算力。</p></div>
   <div class="card"><h2>本轮信息</h2><div id="runinfo"></div></div>
   <div class="card"><h2>技术路线</h2><div class="tags" id="tags"></div><p class="note" style="margin:8px 0 0">同一路线选满 3 张，研发速度再 +10%。结局由你选得最多的路线决定。</p></div>
   <div class="card"><h2>大事记</h2><ol class="log" id="log"></ol></div>
  </section>
 </div>
 <button id="back" class="backbtn" hidden>↩ 回到选择</button><div class="ov on" id="ov"><div class="dlg" id="dlg"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.r128.min.js"></script>
 <script>( function () {
 
 	class GLTFLoader extends THREE.Loader {
