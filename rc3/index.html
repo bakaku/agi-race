@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC3.1 试玩</title>
+<title>AGI 竞速 · RC3.2 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="一款可在浏览器里直接玩的 AI 实验室经营小游戏原型，赛博朋克霓虹风格，2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家选择创始人和难度，在单局 5 关（约 10 分钟）或无尽模式中连闯关卡；关内建造算力、数据、人才和产品设施，每年三选一战略卡（分 T1/T2/T3 三档，带每年、建造时、融资、事件后等关键词和可联动的核心卡，类似酒馆战棋），与三家对手竞速实现 AGI。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -413,9 +413,136 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
  .peekrow{grid-template-columns:1fr 1.2fr auto 46px}
  .peekrow b{font-size:12px}
 }
+#phoneDock,#phoneNet,.miniBuy,.phoneOnly{display:none}
+@media (orientation:portrait) and (max-width:859px) {
+  body{margin:0;-webkit-text-size-adjust:100%}
+  .app{
+    --gap:clamp(4px, .86dvh,9px);
+    --race:clamp(112px,17dvh,160px);
+    --cards:clamp(170px,25dvh,240px);
+    height:100vh;height:100dvh;min-height:415px;
+    max-width:600px;gap:var(--gap);
+    padding:max(4px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+    grid-template-areas:"head" "race" "numbers" "city" "modes" "buy" "publish";
+    grid-template-rows:46px var(--race) 49px minmax(0,1fr) 44px var(--cards) 64px;
+    font-variant-numeric:tabular-nums
+  }
+  body.study003 .app{height:calc(100dvh - 40px)}
+  .app .board,.app .ctrl,.app .ctrl>.card:first-child,.app .hd{display:contents}
+  .ctrl>.card:first-child:before,.ctrl>.card:first-child:after,.app .ctrl>:not(:first-child),.app .ctrl .fold,.app .hd h2,.app .race h2,.bar h1,.bar .lv,.bar .date,#mute,#skinb,.app .stats .st:nth-child(5),.app .st .rx,.app .bld .forecast,.app .bld .d,#dispatchHint{display:none}
+  .app .bar{grid-area:head;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:22px 22px;padding:0 1px 0 7px;gap:0 5px;--cut:6px}
+  .app .bar .money,#phoneNet{display:block;width:100%;white-space:nowrap;background:none;border:0;padding:0;clip-path:none;text-align:left;text-shadow:none;font:700 clamp(13px,4vw,17px)/1.15 system-ui}
+  .app .bar .money{grid-area:1/1;transform-origin:left center}
+  .app .money.pulse{animation:none;text-shadow:0 0 9px #ffd85a66}
+  .app .bld.pop{animation:none}
+  .app .bld .miniBuy{white-space:nowrap;line-height:17px;font-size:clamp(11px,3vw,13px)}
+  .app .bld.warn .miniBuy{font-weight:600}
+  #phoneNet{grid-area:2/1;font-size:12px}
+  .bar .spd{grid-area:1/3/3/4}
+  .bar .spd:last-child{grid-area:1/2/3/3}
+  .app .spd button,.app #assist{min-width:44px;min-height:44px;padding:0 3px;touch-action:manipulation;font:600 14px system-ui}
+  .app .race{grid-area:race;padding:5px 8px;--cut:8px}
+  #lanes{height:100%;display:grid;grid-template-rows:repeat(4,1fr) 24px;align-items:center}
+  .race .lane{margin:0;grid-template-columns: minmax(90px,27%) 1fr 44px;font-size:12px;gap:5px}
+  .race .lane .pct{font:700 12px system-ui}
+  .race .lane .track{height:11px}
+  .race .lane.me .track{height:15px}
+  .race .lane.zone .track{outline:1px solid #ff6486}
+  .race .soon{display:none}
+  .race .zone .nm{color:#ff93ac}
+  .race .zone .nm:before{content:'▲ ';font-size:9px}
+  .race .nodes{margin:1px 0 0;grid-template-columns:1fr 1fr 1.28fr;font-size:11px;gap:4px}
+  .race .nodes span{padding:3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .race .nodes b{display:inline}
+  .app .stats{grid-area:numbers;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .app .stats .st{padding:2px;display:flex;flex-direction:column;justify-content:center;align-items:center;--cut:5px;line-height:1.1;gap:3px}
+  .app .stats .st:nth-child(5){display:none}
+  .app .stats .st span{font-size:11px}
+  .app .stats .st b{font:700 clamp(12px,3.6vw,16px)/1.12 system-ui}
+  .app .stats .risk{grid-column:auto}
+  .app .stats .risk .track{width:80%;margin:0;height:5px}
+  .app .scene{grid-area:city;min-height:0;height:100%;--cut:8px}
+  .app .scene .lbl{font-size:11px;top:4px;left:6px}
+  .app .credit{font-size:9px;bottom:3px;left:6px}
+  .app .toasts{top:0;right:2px;max-height:100%;max-width:96%;gap:2px}
+  .app .toast{font:12px/1.3 system-ui;padding:4px 8px}
+  .app .mode{grid-area:modes;display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr 1fr;gap:5px}
+  .app .mode button{font-size:13px;border:1px solid #414076}
+  .app .mode .on{border-color:#ffa6f6}
+  .app .blds{grid-area:buy;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+  .app .bld{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px;padding:5px 9px;touch-action:manipulation;line-height:1.18}
+  .app .bld:disabled{opacity:.68}
+  .app .bld .ic{position:static;display:none}
+  .app .bld .t{display:flex;flex-flow:row nowrap;padding:0;align-items:center;gap:4px}
+  .app .bld .nm,.app .bld .c{font:700 clamp(12px,3.25vw,15px)/1.3 system-ui}
+  .app .bld .c{color:#ff91ee}
+  .miniBuy{display:block;font-size:12px;color:#b4ddec}
+  .app .warn .miniBuy{color:#ffbf80}
+  .app .bld .ms{font:11px/1.2 system-ui;margin:3px 0 0;padding-top:5px}
+  #phoneDock{grid-area:publish;display:flex;align-items:stretch;gap:12px;padding-top:5px}
+  #phoneDock .dispatch{display:flex;border:0;padding:0;flex:0 0 30%;background:none}
+  #phoneDock #assist{width:100%;font-size:12px;border-radius:9px}
+  #phoneDock #crunch{position:relative;inset:auto;flex:1;min-width:0;min-height:44px;padding:2px 3px;touch-action:manipulation;gap:3px;border-radius:9px;clip-path:none}
+  #phoneDock #crunch span{font:12px/1.2 system-ui}
+  .phoneOnly{display:block}
+  .phoneOnly summary{min-height:44px}
+  .phoneOnly .row button{flex:1}
+  .backbtn{bottom:max(6px,env(safe-area-inset-bottom))}
+  @media(max-height:660px){
+    .app{--gap:4px;--cards:154px;--race:106px;grid-template-rows:46px var(--race) 40px minmax(0,1fr) 44px var(--cards) 57px}
+    .app .bld{gap:1px}
+    .app .scene .lbl,.app .scene .credit{display:none}
+    .app .scene .toast:not(:last-child){display:none}
+  }
+  @media(max-height:535px){
+    .app{--cards:clamp(114px,27dvh,144px);--race:84px;grid-template-rows:46px var(--race) 38px minmax(0,1fr) 44px var(--cards) 55px}
+    #lanes{grid-template-rows:repeat(4,1fr)}
+    .race .nodes,.app .bld .ms{display:none}
+    .app .bld{gap:2px;padding:3px 6px}
+  }
+  @media(max-width:360px){
+    .app .bld{padding-inline:6px}
+    .app .bld .nm,.app .bld .c{font-size:11.5px}
+    .app .mode button{font-size:12px}
+    .app .miniBuy{font-size:11px}
+    .app .bar .money{font-size:13px}
+    .app .stats .st b{font-size:12px}
+  }
+}
+
+@media (orientation:portrait) and (max-width:859px){
+ .app .bld .t{width:100%}
+ .app .bld .nm,.app .bld .c{white-space:nowrap}
+ .app .st .rx{display:none}
+ .app .risk .track{margin:3px 0}
+ .app .miniBuy{font-variant-numeric:tabular-nums}
+ .app .bld .ms{width:100%}
+ .app .bld .ms:after{height:2px}
+ .app .bld .ms:before{height:2px}
+ .app .bar #menu{font-size:18px}
+ .app .bld .fl{font-size:12px}
+ .app .race .lane.zone .nm:before{content:'▲';margin-right:2px}
+ .app .race .lane.zone .nm{font-size:11px}
+ .app .scene .toast{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .app .scene .toast *{display:inline}
+ .app .scene:has(.toast) .lbl{visibility:hidden}
+ .app .stats .st:nth-child(5){display:none}
+ .app .scene .toasts{max-height:100%;justify-content:flex-end}
+ @media(min-height:700px){
+   .app .bld .d{display:block;font-size:12px;color:#c8cfe9}
+   .app .bld .miniBuy{color:#78efff}
+   .app .bld.warn .miniBuy{color:#ffc489}
+   .app .bld.warn .miniBuy{font-size:11px}
+ }
+ @media(max-height:535px){
+  .app .scene .toast{padding:0 6px;font-size:11px;max-height:100%}
+  .app .scene .toasts{top:50%;transform:translateY(-50%)}
+  .app .miniBuy{font-size:11px;line-height:1.15}
+ }
+}
 </style></head><body>
 <div class="app">
- <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>
+ <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span><span id="phoneNet"></span>
   <div class="spd" role="group" aria-label="菜单"><button id="skinb" aria-label="园区皮肤">🎨</button><button id="mute" aria-label="关闭音效">🔊</button><button id="menu" aria-label="菜单">☰</button></div><div class="spd" role="group" aria-label="速度"><button id="sp0" aria-label="暂停">❚❚</button><button id="sp1" class="on">1×</button><button id="sp2">2×</button></div></header>
  <section class="board">
   <div class="card race"><h2>研发竞速</h2><div id="lanes"></div></div>
@@ -432,6 +559,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
   <div class="card"><h2>技术路线</h2><div class="tags" id="tags"></div><p class="note" style="margin:8px 0 0">同路线 3 张 · 研发 +10%</p></div>
   <details class="card fold"><summary>大事记</summary><ol class="log" id="log"></ol></details>
  </section>
+ <div id="phoneDock"></div>
 </div>
 <button id="back" class="backbtn" hidden>↩ 回到选择</button><div class="ov on" id="ov"><div class="dlg" id="dlg"></div></div>
 <script src="../vendor/three.r128.min.js"></script>
@@ -4792,13 +4920,22 @@ function racePct(p){
  return String(Math.floor(p*10)/10)
 }
 function gainText(n){return n>0&&n<.01?'不足 0.01':n>0&&n<.1?n.toFixed(2):n.toFixed(1)}
+const portrait=matchMedia('(orientation:portrait) and (max-width:859px)');
+function dockRelease(){
+ const scene=$('scene3d'),panel=$('dispatch'),button=$('crunch');
+ if(portrait.matches)$('phoneDock').append(panel,button);
+ else{scene.before(panel);scene.append(button)}
+ if(S)render()
+}
+portrait.addEventListener('change',dockRelease);
+dockRelease();
 function dispatchUI(){
  const panel=$('dispatch');
  panel.hidden=!!study||!started||!!S.over;
  if(panel.hidden)return;
  const active=!!S.assist,button=$('assist');
  button.setAttribute('aria-pressed',String(active));
- button.textContent='自动发布 · '+(active?'开':'关');
+ const caption='自动发布 · '+(active?'开':'关');if(button.textContent!==caption)button.textContent=caption;
  button.disabled=!!S.choice;
  const seconds=Math.max(0,Math.ceil((30.4-S.t+(S.lastRel||0))/GSPD));
  $('dispatchHint').textContent=active?
@@ -4831,7 +4968,7 @@ function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.spli
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
 // Isolate on-build effects, including free buildings and maintenance milestones.
@@ -4841,7 +4978,9 @@ function afterPurchase(s,k,n){
  return stats(copy)
 }
 function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
-  el.querySelector('.nm').textContent=BLD[k].name+' ×'+S.b[k];el.querySelector('.c').textContent=fmt(c);
+  const name=el.querySelector('.nm'),price=el.querySelector('.c'),label=BLD[k].name+' ×'+S.b[k];
+  if(name.textContent!==label)name.textContent=label;
+  if(price.textContent!==fmt(c))price.textContent=fmt(c);
   const next=afterPurchase(S,k,n),zero=k==='prod'&&next.C===0;
   const warn=next.net<0||zero;
   el.classList.toggle('warn',warn);
@@ -4853,9 +4992,21 @@ function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=
   el.title='单座基础效果 · '+BLD[k].desc;
   const forecast=el.querySelector('.forecast');
   forecast.innerHTML=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'研发 → '+fmtP(next.power)+' <span class="moneyNext">净收 '+fmtR(next.net)+'</span>';
+  if(portrait.matches){
+    const warning=zero?(current.C?'算力归零':'算力不足'):next.net<0?'亏损':'';
+    const count=n>1&&innerHeight<700?'买'+n+' · ':'';
+    const forecastText=k==='prod'||next.net<0?'净收 '+fmtR(next.net):'研发 → '+fmtP(next.power);
+    const mini=el.querySelector('.miniBuy');
+    const preview=count+(warning?'⚠ '+warning+(innerHeight<700||innerWidth<360?'':' · '+fmtR(next.net)):forecastText);
+    if(mini.textContent!==preview)mini.textContent=preview;
+  }
   const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]} / ${nm}　产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
-$('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled)return;e.preventDefault();doBuy(b)});
-$('blds').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
+$('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled||portrait.matches)return;e.preventDefault();doBuy(b)});
+$('blds').addEventListener('click',e=>{
+ const b=e.target.closest('.bld');
+ if(portrait.matches&&b&&!b.disabled)doBuy(b)
+});
+$('blds').addEventListener('keydown',e=>{if(portrait.matches)return;if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
 function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=buyN(S,k,howMany(k));if(!n)return;const bf=drainFx()||[];let bm=0,bp=0,br=0,dbl=false;bf.forEach(f=>{bm+=f.dm;bp+=f.dp;br+=f.dr;dbl=dbl||f.n>1});
  PL.ev('build',{k,n,count:S.b[k],moneyAfter:+S.money.toFixed(2),trig:bf.length?{dm:+bm.toFixed(2),dp:+bp.toFixed(2),dr:+br.toFixed(2)}:undefined});const after=stats(S);{const m0=msMul(S.b[k]-n),m1=msMul(S.b[k]);if(m1>m0){const d=document.createElement('div');d.className='toast combo dbl';d.innerHTML=`<b>${BLD[k].name}达到 ${S.b[k]} ${BLD[k].unit}！</b> 产出 ×${m1/m0}（现在共 ×${m1}）`;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3200);setTimeout(SFX.combo,150)}}const gain=k==='gpu'?after.C-before.C:k==='data'?after.D-before.D:k==='lab'?after.T-before.T:after.inc-before.inc;
  const f=document.createElement('span');f.className='fl';f.textContent=k==='prod'?'收入 '+fmtR(gain):'研发力 +'+fmtP(after.power-before.power);b.appendChild(f);setTimeout(()=>f.remove(),950);
@@ -4871,10 +5022,14 @@ function milestones(){const st=stats(S);
 function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p);
  const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${racePct(S.p)}%</span></div>`;
  const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${racePct(r.p)}%</span></div>`}).join('');
- const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'][i]}</span>`}).join('')}</div>`;
+ const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):(portrait.matches?['25秒收入','研发+10%','清训练降险']:['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'])[i]}</span>`}).join('')}</div>`;
  $('lanes').innerHTML=me+rv+nd}
-function drawStats(){const st=stats(S);const rk=Math.min(100,S.risk);
- $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${st.C.toFixed(0)}</b></div><div class="st"><span>数据</span><b>${st.D.toFixed(0)}</b></div><div class="st"><span>人才</span><b>${st.T.toFixed(0)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；到 100 会失控：资金 -25%、研发进度 -6，风险回落到 60"><span>风险 ${rk.toFixed(0)} · ${riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
+function drawStats(){const st=stats(S);
+ $('phoneNet').textContent=fmtR(st.net);
+ $('phoneNet').style.color=st.net<0?'#ff899d':'#57f5b6';
+ const val=n=>portrait.matches?fmtP(n):n.toFixed(0);
+ const rk=Math.min(100,S.risk);
+ $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${val(st.C)}</b></div><div class="st"><span>数据</span><b>${val(st.D)}</b></div><div class="st"><span>人才</span><b>${val(st.T)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；到 100 会失控：资金 -25%、研发进度 -6，风险回落到 60"><span>风险 ${rk.toFixed(0)}${portrait.matches?"":" · "+riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
 function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${glyph(k)}${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
 function runInfo(){const r=R();if(!r||!S){$('runinfo').innerHTML='';return}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);const key=r.level+'|'+r.mod+'|'+r.perks.join(',');if($('runinfo').dataset.k===key)return;$('runinfo').dataset.k=key;
  $('runinfo').innerHTML=`<p class="ri"><b>${runTag(r)} · 第 ${r.level}${r.endless?'':'/'+RUNLEN} 关</b> · ${esc(fd.name)} · 难度${DIFFS[r.diff]}</p>${r.ch?`<p class="ri"><span class="chip mod">章节规则</span> ${esc(chOf(r.ch).feat)}</p>`:''}<p class="ri"><span class="chip mod">本关规则</span> <b>${esc(md.name)}</b>：${sj(esc(md.txt))}</p><p class="ri"><span class="chip">创始人</span> ${sj(esc(fd.txt))}</p><div class="ri"><span class="chip">天赋</span>${r.perks.length?r.perks.map(id=>{const p=PERKS.find(x=>x.id===id);return `<span class="pk" title="${esc(p.txt)}"><b>${esc(p.name)}</b> ${esc(p.txt)}</span>`}).join(''):' 还没有，过关后选一个'}</div>`}
@@ -4957,6 +5112,7 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(id==='peek'){closeDlg();$('back').hidden=false;return}
  if(id==='help'){helpDlg(started&&S&&!S.over?'game':'intro');return}
  if(id==='helpok'){if(helpFrom==='game'){closeDlg();setSpd(pausedFrom||1)}else intro();return}
+ if(id==='phoneSound'||id==='phoneSkin'){skinPrev=pausedFrom;if(id==='phoneSound')sndDlg();else skinDlg();return}
  if(id==='resume'){closeDlg();setSpd(pausedFrom);return}
  if(id==='tomenu'){started=false;S=newGame();render();intro();return}
  if(id==='newrun'){meta.run=setup.endless?{mode:'endless',level:1,perks:[],founder:setup.founder,diff:setup.diff,endless:true,mod:'calm',rivals:pickRivals()}:{mode:'ch',ch:setup.ch,level:1,perks:[],founder:setup.founder,diff:setup.diff,endless:false,mod:'calm',rivals:pickRivals(),earned:0};saveMeta();levelIntro()}
@@ -5043,7 +5199,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'2026-12-16-rc3.1';
+const BUILD_ID=study?'003.2':'rc3.2-mobile';
 const logStore=study?'rc3-agi-study-003':'rc3-agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
@@ -5204,7 +5360,18 @@ $('skinb').addEventListener('click',()=>{if(!S3)return;skinPrev=started&&S&&!S.o
 setTimeout(()=>{if(meta.skin==='auto')syncEnv();else{S3&&S3.setEnv(curLoc());if(meta.skin&&meta.skin!=='neon')applySkin(meta.skin,true)}},300);
 $('back').addEventListener('click',()=>{$('back').hidden=true;if(S&&S.choice)showChoice()});
 $('menu').addEventListener('click',()=>{if(!started||!S||S.over||S.choice)return;pausedFrom=speed||1;setSpd(0);const r=R();
- dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
+ const info=portrait.matches?`<section class="phoneOnly">
+ <p>${$('date').textContent} · 均衡度 ${Math.round(stats(S).bal*100)}% · 风险 ${riskTier(S)}</p>
+ <div class="tags">${$('tags').innerHTML}</div>
+ <details class="fold"><summary>建造预估与节点</summary>
+ ${Object.keys(BLD).map(k=>'<p>'+BLD[k].name+' · '+$('b-'+k).querySelector('.d').textContent+' · '+$('b-'+k).querySelector('.forecast').textContent+'</p>').join('')}
+ ${NODES.map(n=>'<p>'+n.at+'% '+n.name+' · '+n.txt+'</p>').join('')}
+ <p>${$('dispatchHint').textContent}</p></details>
+ <details class="fold"><summary>本轮规则与天赋</summary>${$('runinfo').innerHTML}</details>
+ <details class="fold"><summary>大事记</summary><ol class="log">${$('log').innerHTML}</ol></details>
+ <div class="row"><button class="ghost" id="phoneSound">音效</button>${S3?'<button class="ghost" id="phoneSkin">园区皮肤</button>':''}</div>
+ <p class="note">${esc($('credit').textContent)}</p></section>`:'';
+ dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button></div>${info}<div class="row"><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(started&&S&&S.over&&!S._endShown){try{showEnd()}catch(e){console.error(e)}}
  if(study&&probe)paint003();
