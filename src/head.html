@@ -281,12 +281,32 @@ body.study003 .rvt{display:none}
  .bar .lv{font-size:12px}
  .crunch{max-width:calc(100% - 20px)}
 }
+[hidden]{display:none!important}
+.dispatch{display:flex;align-items:center;gap:12px;padding:7px 10px;background:#131333;border:1px solid #353465;color:#d4d5f7;font-size:13px;line-height:1.45}
+.dispatch button{flex:none;min-height:34px;padding:6px 10px;color:#85ecff;background:#10243d;border:1px solid #387887}
+.dispatch button[aria-pressed=true]{background:#11392f;border-color:#46ffba;color:#75ffc6}
+.lesson{max-width:540px;margin:auto;padding:8px 0}
+.lesson small{color:#5ce9ff;letter-spacing:2px}
+.lesson h2{margin:12px 0}
+.lesson .readout{display:flex;justify-content:space-between;gap:8px;margin:22px 0 9px;font-size:14px;flex-wrap:wrap}
+.lesson .readout b{color:#7cfaff}
+.lesson .meter{position:relative;height:20px;margin-bottom:10px;background:#05091d;overflow:hidden;border:1px solid #373763}
+.meter span{position:absolute;inset:0 auto 0 0;transition:width .25s;background:#ec45c7}
+.meter .pending{background:repeating-linear-gradient(120deg,#aa4ace66 0 5px,#f676ea99 5px 10px)}
+.lesson .row{margin:16px 0 0}
+.lesson .caption{font-size:13px;color:#c7c4e8}
+.lesson .result{color:#67ffbc}
+@media(max-width:520px){.dispatch{font-size:12px;gap:7px}.lesson .big{padding:0 14px}}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>
   <div class="spd" role="group" aria-label="菜单"><button id="skinb" aria-label="园区皮肤">🎨</button><button id="mute" aria-label="关闭音效">🔊</button><button id="menu" aria-label="菜单">☰</button></div><div class="spd" role="group" aria-label="速度"><button id="sp0" aria-label="暂停">❚❚</button><button id="sp1" class="on">1×</button><button id="sp2">2×</button></div></header>
  <section class="board">
   <div class="card race"><h2>谁先到达 AGI</h2><div id="lanes"></div></div>
+  <div class="dispatch" id="dispatch" hidden>
+    <button id="assist" aria-pressed="false">自动发布 · 关</button>
+    <span id="dispatchHint"></span>
+  </div>
   <div class="scene" id="scene3d"><span class="lbl" id="stage">AGI 核心：弱人工智能</span><div class="toasts" id="toasts"></div><span class="credit" id="credit"></span><button id="crunch" class="crunch" aria-label="发布模型"></button></div>
   <div class="stats" id="stats"></div>
  </section>
