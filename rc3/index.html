@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC3 试玩</title>
+<title>AGI 竞速 · RC3.1 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="一款可在浏览器里直接玩的 AI 实验室经营小游戏原型，赛博朋克霓虹风格，2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家选择创始人和难度，在单局 5 关（约 10 分钟）或无尽模式中连闯关卡；关内建造算力、数据、人才和产品设施，每年三选一战略卡（分 T1/T2/T3 三档，带每年、建造时、融资、事件后等关键词和可联动的核心卡，类似酒馆战棋），与三家对手竞速实现 AGI。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,6 +384,35 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 }
 .bld .forecast{word-break:keep-all}
 .bld .forecast .moneyNext{white-space:nowrap}
+
+.peekrow{display:grid;grid-template-columns:1fr 1.25fr auto auto;gap:8px;align-items:center}
+.peekrow span{min-width:0;font-size:12px}
+.peekrow b{display:block;font:600 14px/1.5 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.peekrow .negative{color:#ff899d}.peekrow .positive{color:#57f5b6}
+.choicePanel{overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-bottom:20px}
+.choicePanel .opts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.choicePanel .opt{min-width:0}
+.ov.hasMore::after{content:'下滑查看更多 ↓';position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 12px;background:#182748;color:#a5faff;font:600 12px/16px system-ui;border-radius:8px 8px 0 0;pointer-events:none}
+@media(max-width:540px),(max-height:500px){
+ .ov{padding:8px 10px max(20px,env(safe-area-inset-bottom))}
+ .choicePanel{padding:13px 12px}
+ .choicePanel h2{font-size:23px;margin:4px 0}
+ .choicePanel p{font-size:13px;line-height:1.4;margin-bottom:5px}
+ .choicePanel .opts{gap:6px}
+ .choicePanel .opt{padding:9px 10px;gap:4px;min-height:44px}
+ .choicePanel .opt .n{font-size:16px}
+ .choicePanel .opt .x,.choicePanel .pv{font-size:13px;line-height:1.35}
+ .choicePanel .fold summary{padding:6px 2px}
+ .choicePanel .opt .chips{gap:3px}
+ .choicePanel .row{margin-top:6px;gap:6px}
+ .peekrow{gap:5px}
+ .peekrow b{font-size:13px}
+ .peekrow .sm{padding:0 7px;font-size:12px;min-height:38px}
+}
+@media(max-width:365px){
+ .peekrow{grid-template-columns:1fr 1.2fr auto 46px}
+ .peekrow b{font-size:12px}
+}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>
@@ -4168,7 +4197,7 @@ const EVENTS=[
  {name:'神秘的天使投资',txt:'一位不愿透露身份的投资人想给你一大笔钱，条款有点奇怪。',opts:[['接下','50%：融资：资金 +60；否则：风险 +15',s=>gamble(s,.5,s=>fund(s,60),s=>s.risk+=15)],['婉拒','无事发生',s=>{}]]},
  {name:'超算中心闲置',txt:'国家超算中心夜间有一批算力闲置，价格很低，但随时可能被收回。',opts:[['包下夜间时段','70%：免费获得 3 台算力集群；否则：资金 -10',s=>gamble(s,.7,s=>s.b.gpu+=3,s=>s.money-=10*econ(s))],['不用了','无事发生',s=>{}]]},
  {name:'芯片禁运',txt:'高端 AI 芯片和 EUV 光刻机突然被限制出口。',opts:[['高价囤货','资金 -18',s=>s.money-=18*econ(s)],['硬扛过去','失去 2 台算力集群',s=>s.b.gpu=Math.max(0,s.b.gpu-2)],['找走私渠道','50%：无事发生；否则：风险 +25',s=>gamble(s,.5,s=>{},s=>s.risk+=25)]]},
- {name:'核心研究员被挖',txt:'对手开出三倍年薪。',opts:[['加薪挽留','资金 -14',s=>s.money-=14*econ(s)],['放手','你失去 1 所研究院；所有对手进度 +3',s=>{s.b.lab=Math.max(0,s.b.lab-1);lead(s).p+=3}]]},
+ {name:'核心研究员被挖',txt:'对手开出三倍年薪。',opts:[['加薪挽留','资金 -14',s=>s.money-=14*econ(s)],['放手','你失去 1 所研究院；所有对手进度 +3',s=>{s.b.lab=Math.max(0,s.b.lab-1);s.rv.forEach(r=>r.p+=3)}]]},
  {name:'国会听证',txt:'监管机构要求你解释模型的能力。',opts:[['全力配合','研发进度 -3，风险 -15',s=>{s.p=Math.max(0,s.p-3);s.risk-=15}],['强硬回应','风险 +15',s=>s.risk+=15]]},
  {name:'数据版权诉讼',txt:'一群作者起诉你使用了他们的作品。',opts:[['和解','资金 -16',s=>s.money-=16*econ(s)],['应诉','风险 +10，失去 1 座数据工厂',s=>{s.risk+=10;s.b.data=Math.max(0,s.b.data-1)}],['拖着不理','50%：无事发生；否则：资金 -30',s=>gamble(s,.5,s=>{},s=>s.money-=30*econ(s))]]},
  {name:'对手发布新模型',txt:'发布会刷屏，你的用户开始动摇。',opts:[['紧急跟进','资金 -12，研发进度 +4',s=>{s.money-=12*econ(s);s.p+=4}],['专注自己','无事发生',s=>{}]]},
@@ -4712,9 +4741,20 @@ if(!study)try{const m=JSON.parse(localStorage.getItem('rc3-agi-race-v3')||'null'
 const saveMeta=()=>{if(study)return;try{localStorage.setItem('rc3-agi-race-v3',JSON.stringify(meta))}catch(e){}};
 let setup={endless:false,ch:'surface',founder:'f0',diff:0};
 if(!meta.tech)meta.tech={};if(!meta.chClear)meta.chClear={};if(!meta.daily)meta.daily={};if(!meta.patents)meta.patents=0;
-const big=n=>{const v=Math.abs(n)*1e6;const u=v>=1e12?[1e12,'万亿']:v>=1e8?[1e8,'亿']:[1e4,'万'];const x=v/u[0];return x.toFixed(x<10?2:x<100?1:0)+u[1]};
+// Game units are millions of yuan. Promote after rounding, including just below a boundary.
+function big(n){
+ const yuan=Math.abs(n)*1e6;
+ if(yuan===0)return '0';
+ if(yuan<.01)return '不足0.01元';
+ if(yuan<9999.995)return Number(yuan.toFixed(2))+'元';
+ for(const [unit,name] of [[1e4,'万'],[1e8,'亿'],[1e12,'万亿']]){
+   const value=yuan/unit;
+   const label=value.toFixed(value<10?2:value<100?1:0);
+   if(+label<10000||unit===1e12)return label+name;
+ }
+}
 const fmt=n=>(n<0?'-':'')+'¥'+big(n);
-const fmtR=n=>(n<0?'-':'+')+'¥'+big(n)+'/秒';
+const fmtR=n=>(n<0?'-':n>0?'+':'')+'¥'+big(n)+'/秒';
 const fmtP=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(2)+'亿':a>=1e4?(n/1e4).toFixed(a>=1e5?1:2)+'万':n.toFixed(0)};
 const metaStats=()=>({best:meta.best||0,clears:meta.clears||0,seen:meta.seen||{},allNodes:meta.allNodes||0,maxRels:meta.maxRels||0,chClear:meta.chClear||{}});
 function sj(t){return String(t).replace(/((?:所有|最领先的那家)?对手[^，；。<]*)/g,'<span class="rv">$1</span>')}
@@ -4843,8 +4883,19 @@ function render(){dispatchUI();runInfo();const y=START_YEAR+Math.floor(S.t/YEAR_
  $('lv').textContent=(R()&&R().mode==='ch'?chOf(R().ch).icon+' ':R()&&R().endless?'无尽 · ':'')+(isDaily()?'':'第 '+S.level+' 关 · ')+lvName(S.level);
  const sg=STAGES.filter(x=>S.p>=x[0]).pop();$('stage').textContent='AGI 核心：'+sg[1];
  lanes();drawStats();blds();drawTags();S3&&S3.sync(S)}
-function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';$('dlg').innerHTML=html;$('ov').classList.add('on')}
-function closeDlg(){$('ov').classList.remove('on')}
+function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';const panel=$('dlg');$('ov').classList.remove('hasMore');panel.innerHTML=html;
+ panel.classList.toggle('choicePanel',!!panel.querySelector('.peekrow'));
+ $('ov').classList.add('on');panel.scrollTop=0;
+ if(panel.classList.contains('choicePanel'))updateScrollHint()}
+function updateScrollHint(){
+ const panel=$('dlg');
+ $('ov').classList.toggle('hasMore',panel.classList.contains('choicePanel')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
+}
+$('dlg').addEventListener('scroll',updateScrollHint,{passive:true});
+$('dlg').addEventListener('toggle',updateScrollHint,true);
+window.addEventListener('resize',updateScrollHint);
+if(window.ResizeObserver)new ResizeObserver(updateScrollHint).observe($('dlg'));
+function closeDlg(){$('ov').classList.remove('on','hasMore')}
 const R=()=>meta.run;
 const isCh=()=>!!(R()&&R().mode==='ch'),isDaily=()=>!!(R()&&R().mode==='daily');
 let RUNLEN=LEVELS.length;function syncRunLen(){RUNLEN=isCh()?CH_RUN:isDaily()?1:LEVELS.length}
@@ -4853,7 +4904,15 @@ const lvName=L=>{const r=R();if(r&&r.mode==='ch')return chOf(r.ch).levels[L-1]||
 const runTag=r=>r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章「'+chOf(r.ch).name+'」':r.mode==='daily'?'📅 每日挑战 '+r.key:(r.endless?'无尽模式':'单局');
 function fundNote(c){const m=c.txt.match(/融资[：:][^¥]*¥(\d+)/);if(!m)return '';return `<b class="fn">（现在融资实际 ¥${(fundAmt(S,+m[1])*(c.id==='k3'&&!(S.m.dFund>1)?2:1)).toFixed(0)}）</b>`}
 function kwLine(){const t=S.trig||{year:[],build:[],event:[]};const parts=[['year','每年',S.m.dYear],['build','建造时',S.m.dBuild],['event','事件后',S.m.dEvent]].filter(x=>t[x[0]].length).map(x=>`${x[1]}×${t[x[0]].length}${x[2]>1?' <b>(触发两次)</b>':''}`);if(S.m.dFund>1)parts.push('融资 <b>翻倍</b>');return parts.length?'<div class="kwl">关键词：'+parts.join(' · ')+'</div>':''}
-function peekBar(){const st=stats(S);return `<div class="peekrow"><span>资金 <b>${fmt(S.money)}</b> · 净收 <b> style="color:${st.net<0?'var(--cor)':'var(--lime,#3dff9a)'}">${fmtR(st.net)}</b> · 风险 <b>${S.risk.toFixed(0)}</b></span><button class="ghost sm" id="peek">查看局面</button></div>`}
+function peekBar(){
+ const {net}=stats(S);
+ return `<div class="peekrow">
+  <span>资金<b class="${S.money<0?'negative':''}">${fmt(S.money)}</b></span>
+  <span>净收<b class="${net<0?'negative':net>0?'positive':''}">${fmtR(net)}</b></span>
+  <span>风险<b>${S.risk.toFixed(0)}</b></span>
+  <button class="ghost sm" id="peek">查看局面</button>
+ </div>`
+}
 function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
 function showChoice(){const ch=S.choice;
  if(ch.kind==='pick'){const y=START_YEAR+Math.floor(S.t/YEAR_SEC);
@@ -4984,7 +5043,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'2026-12-16-rc3';
+const BUILD_ID=study?'003.2':'2026-12-16-rc3.1';
 const logStore=study?'rc3-agi-study-003':'rc3-agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
