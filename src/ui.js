@@ -100,13 +100,22 @@ function racePct(p){
  return String(Math.floor(p*10)/10)
 }
 function gainText(n){return n>0&&n<.01?'不足 0.01':n>0&&n<.1?n.toFixed(2):n.toFixed(1)}
+const portrait=matchMedia('(orientation:portrait) and (max-width:859px)');
+function dockRelease(){
+ const scene=$('scene3d'),panel=$('dispatch'),button=$('crunch');
+ if(portrait.matches)$('phoneDock').append(panel,button);
+ else{scene.before(panel);scene.append(button)}
+ if(S)render()
+}
+portrait.addEventListener('change',dockRelease);
+dockRelease();
 function dispatchUI(){
  const panel=$('dispatch');
  panel.hidden=!!study||!started||!!S.over;
  if(panel.hidden)return;
  const active=!!S.assist,button=$('assist');
  button.setAttribute('aria-pressed',String(active));
- button.textContent='自动发布 · '+(active?'开':'关');
+ const caption='自动发布 · '+(active?'开':'关');if(button.textContent!==caption)button.textContent=caption;
  button.disabled=!!S.choice;
  const seconds=Math.max(0,Math.ceil((30.4-S.t+(S.lastRel||0))/GSPD));
  $('dispatchHint').textContent=active?
@@ -139,7 +148,7 @@ function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.spli
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
 // Isolate on-build effects, including free buildings and maintenance milestones.
@@ -149,7 +158,9 @@ function afterPurchase(s,k,n){
  return stats(copy)
 }
 function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
-  el.querySelector('.nm').textContent=BLD[k].name+' ×'+S.b[k];el.querySelector('.c').textContent=fmt(c);
+  const name=el.querySelector('.nm'),price=el.querySelector('.c'),label=BLD[k].name+' ×'+S.b[k];
+  if(name.textContent!==label)name.textContent=label;
+  if(price.textContent!==fmt(c))price.textContent=fmt(c);
   const next=afterPurchase(S,k,n),zero=k==='prod'&&next.C===0;
   const warn=next.net<0||zero;
   el.classList.toggle('warn',warn);
@@ -161,9 +172,21 @@ function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=
   el.title='单座基础效果 · '+BLD[k].desc;
   const forecast=el.querySelector('.forecast');
   forecast.innerHTML=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'研发 → '+fmtP(next.power)+' <span class="moneyNext">净收 '+fmtR(next.net)+'</span>';
+  if(portrait.matches){
+    const warning=zero?(current.C?'算力归零':'算力不足'):next.net<0?'亏损':'';
+    const count=n>1&&innerHeight<700?'买'+n+' · ':'';
+    const forecastText=k==='prod'||next.net<0?'净收 '+fmtR(next.net):'研发 → '+fmtP(next.power);
+    const mini=el.querySelector('.miniBuy');
+    const preview=count+(warning?'⚠ '+warning+(innerHeight<700||innerWidth<360?'':' · '+fmtR(next.net)):forecastText);
+    if(mini.textContent!==preview)mini.textContent=preview;
+  }
   const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]} / ${nm}　产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
-$('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled)return;e.preventDefault();doBuy(b)});
-$('blds').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
+$('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled||portrait.matches)return;e.preventDefault();doBuy(b)});
+$('blds').addEventListener('click',e=>{
+ const b=e.target.closest('.bld');
+ if(portrait.matches&&b&&!b.disabled)doBuy(b)
+});
+$('blds').addEventListener('keydown',e=>{if(portrait.matches)return;if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
 function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=buyN(S,k,howMany(k));if(!n)return;const bf=drainFx()||[];let bm=0,bp=0,br=0,dbl=false;bf.forEach(f=>{bm+=f.dm;bp+=f.dp;br+=f.dr;dbl=dbl||f.n>1});
  PL.ev('build',{k,n,count:S.b[k],moneyAfter:+S.money.toFixed(2),trig:bf.length?{dm:+bm.toFixed(2),dp:+bp.toFixed(2),dr:+br.toFixed(2)}:undefined});const after=stats(S);{const m0=msMul(S.b[k]-n),m1=msMul(S.b[k]);if(m1>m0){const d=document.createElement('div');d.className='toast combo dbl';d.innerHTML=`<b>${BLD[k].name}达到 ${S.b[k]} ${BLD[k].unit}！</b> 产出 ×${m1/m0}（现在共 ×${m1}）`;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3200);setTimeout(SFX.combo,150)}}const gain=k==='gpu'?after.C-before.C:k==='data'?after.D-before.D:k==='lab'?after.T-before.T:after.inc-before.inc;
  const f=document.createElement('span');f.className='fl';f.textContent=k==='prod'?'收入 '+fmtR(gain):'研发力 +'+fmtP(after.power-before.power);b.appendChild(f);setTimeout(()=>f.remove(),950);
@@ -179,10 +202,14 @@ function milestones(){const st=stats(S);
 function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p);
  const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${racePct(S.p)}%</span></div>`;
  const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${racePct(r.p)}%</span></div>`}).join('');
- const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'][i]}</span>`}).join('')}</div>`;
+ const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):(portrait.matches?['25秒收入','研发+10%','清训练降险']:['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'])[i]}</span>`}).join('')}</div>`;
  $('lanes').innerHTML=me+rv+nd}
-function drawStats(){const st=stats(S);const rk=Math.min(100,S.risk);
- $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${st.C.toFixed(0)}</b></div><div class="st"><span>数据</span><b>${st.D.toFixed(0)}</b></div><div class="st"><span>人才</span><b>${st.T.toFixed(0)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；到 100 会失控：资金 -25%、研发进度 -6，风险回落到 60"><span>风险 ${rk.toFixed(0)} · ${riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
+function drawStats(){const st=stats(S);
+ $('phoneNet').textContent=fmtR(st.net);
+ $('phoneNet').style.color=st.net<0?'#ff899d':'#57f5b6';
+ const val=n=>portrait.matches?fmtP(n):n.toFixed(0);
+ const rk=Math.min(100,S.risk);
+ $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${val(st.C)}</b></div><div class="st"><span>数据</span><b>${val(st.D)}</b></div><div class="st"><span>人才</span><b>${val(st.T)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；到 100 会失控：资金 -25%、研发进度 -6，风险回落到 60"><span>风险 ${rk.toFixed(0)}${portrait.matches?"":" · "+riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
 function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${glyph(k)}${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
 function runInfo(){const r=R();if(!r||!S){$('runinfo').innerHTML='';return}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);const key=r.level+'|'+r.mod+'|'+r.perks.join(',');if($('runinfo').dataset.k===key)return;$('runinfo').dataset.k=key;
  $('runinfo').innerHTML=`<p class="ri"><b>${runTag(r)} · 第 ${r.level}${r.endless?'':'/'+RUNLEN} 关</b> · ${esc(fd.name)} · 难度${DIFFS[r.diff]}</p>${r.ch?`<p class="ri"><span class="chip mod">章节规则</span> ${esc(chOf(r.ch).feat)}</p>`:''}<p class="ri"><span class="chip mod">本关规则</span> <b>${esc(md.name)}</b>：${sj(esc(md.txt))}</p><p class="ri"><span class="chip">创始人</span> ${sj(esc(fd.txt))}</p><div class="ri"><span class="chip">天赋</span>${r.perks.length?r.perks.map(id=>{const p=PERKS.find(x=>x.id===id);return `<span class="pk" title="${esc(p.txt)}"><b>${esc(p.name)}</b> ${esc(p.txt)}</span>`}).join(''):' 还没有，过关后选一个'}</div>`}
@@ -265,6 +292,7 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(id==='peek'){closeDlg();$('back').hidden=false;return}
  if(id==='help'){helpDlg(started&&S&&!S.over?'game':'intro');return}
  if(id==='helpok'){if(helpFrom==='game'){closeDlg();setSpd(pausedFrom||1)}else intro();return}
+ if(id==='phoneSound'||id==='phoneSkin'){skinPrev=pausedFrom;if(id==='phoneSound')sndDlg();else skinDlg();return}
  if(id==='resume'){closeDlg();setSpd(pausedFrom);return}
  if(id==='tomenu'){started=false;S=newGame();render();intro();return}
  if(id==='newrun'){meta.run=setup.endless?{mode:'endless',level:1,perks:[],founder:setup.founder,diff:setup.diff,endless:true,mod:'calm',rivals:pickRivals()}:{mode:'ch',ch:setup.ch,level:1,perks:[],founder:setup.founder,diff:setup.diff,endless:false,mod:'calm',rivals:pickRivals(),earned:0};saveMeta();levelIntro()}
@@ -351,7 +379,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'2026-12-16-rc3.1';
+const BUILD_ID=study?'003.2':'rc3.2-mobile';
 const logStore=study?'agi-study-003':'agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
@@ -512,7 +540,18 @@ $('skinb').addEventListener('click',()=>{if(!S3)return;skinPrev=started&&S&&!S.o
 setTimeout(()=>{if(meta.skin==='auto')syncEnv();else{S3&&S3.setEnv(curLoc());if(meta.skin&&meta.skin!=='neon')applySkin(meta.skin,true)}},300);
 $('back').addEventListener('click',()=>{$('back').hidden=true;if(S&&S.choice)showChoice()});
 $('menu').addEventListener('click',()=>{if(!started||!S||S.over||S.choice)return;pausedFrom=speed||1;setSpd(0);const r=R();
- dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
+ const info=portrait.matches?`<section class="phoneOnly">
+ <p>${$('date').textContent} · 均衡度 ${Math.round(stats(S).bal*100)}% · 风险 ${riskTier(S)}</p>
+ <div class="tags">${$('tags').innerHTML}</div>
+ <details class="fold"><summary>建造预估与节点</summary>
+ ${Object.keys(BLD).map(k=>'<p>'+BLD[k].name+' · '+$('b-'+k).querySelector('.d').textContent+' · '+$('b-'+k).querySelector('.forecast').textContent+'</p>').join('')}
+ ${NODES.map(n=>'<p>'+n.at+'% '+n.name+' · '+n.txt+'</p>').join('')}
+ <p>${$('dispatchHint').textContent}</p></details>
+ <details class="fold"><summary>本轮规则与天赋</summary>${$('runinfo').innerHTML}</details>
+ <details class="fold"><summary>大事记</summary><ol class="log">${$('log').innerHTML}</ol></details>
+ <div class="row"><button class="ghost" id="phoneSound">音效</button>${S3?'<button class="ghost" id="phoneSkin">园区皮肤</button>':''}</div>
+ <p class="note">${esc($('credit').textContent)}</p></section>`:'';
+ dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button></div>${info}<div class="row"><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(started&&S&&S.over&&!S._endShown){try{showEnd()}catch(e){console.error(e)}}
  if(study&&probe)paint003();
