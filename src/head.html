@@ -383,6 +383,35 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 }
 .bld .forecast{word-break:keep-all}
 .bld .forecast .moneyNext{white-space:nowrap}
+
+.peekrow{display:grid;grid-template-columns:1fr 1.25fr auto auto;gap:8px;align-items:center}
+.peekrow span{min-width:0;font-size:12px}
+.peekrow b{display:block;font:600 14px/1.5 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.peekrow .negative{color:#ff899d}.peekrow .positive{color:#57f5b6}
+.choicePanel{overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-bottom:20px}
+.choicePanel .opts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.choicePanel .opt{min-width:0}
+.ov.hasMore::after{content:'下滑查看更多 ↓';position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 12px;background:#182748;color:#a5faff;font:600 12px/16px system-ui;border-radius:8px 8px 0 0;pointer-events:none}
+@media(max-width:540px),(max-height:500px){
+ .ov{padding:8px 10px max(20px,env(safe-area-inset-bottom))}
+ .choicePanel{padding:13px 12px}
+ .choicePanel h2{font-size:23px;margin:4px 0}
+ .choicePanel p{font-size:13px;line-height:1.4;margin-bottom:5px}
+ .choicePanel .opts{gap:6px}
+ .choicePanel .opt{padding:9px 10px;gap:4px;min-height:44px}
+ .choicePanel .opt .n{font-size:16px}
+ .choicePanel .opt .x,.choicePanel .pv{font-size:13px;line-height:1.35}
+ .choicePanel .fold summary{padding:6px 2px}
+ .choicePanel .opt .chips{gap:3px}
+ .choicePanel .row{margin-top:6px;gap:6px}
+ .peekrow{gap:5px}
+ .peekrow b{font-size:13px}
+ .peekrow .sm{padding:0 7px;font-size:12px;min-height:38px}
+}
+@media(max-width:365px){
+ .peekrow{grid-template-columns:1fr 1.2fr auto 46px}
+ .peekrow b{font-size:12px}
+}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span>

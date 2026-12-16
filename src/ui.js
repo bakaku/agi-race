@@ -49,9 +49,20 @@ if(!study)try{const m=JSON.parse(localStorage.getItem('agi-race-v3')||'null');if
 const saveMeta=()=>{if(study)return;try{localStorage.setItem('agi-race-v3',JSON.stringify(meta))}catch(e){}};
 let setup={endless:false,ch:'surface',founder:'f0',diff:0};
 if(!meta.tech)meta.tech={};if(!meta.chClear)meta.chClear={};if(!meta.daily)meta.daily={};if(!meta.patents)meta.patents=0;
-const big=n=>{const v=Math.abs(n)*1e6;const u=v>=1e12?[1e12,'万亿']:v>=1e8?[1e8,'亿']:[1e4,'万'];const x=v/u[0];return x.toFixed(x<10?2:x<100?1:0)+u[1]};
+// Game units are millions of yuan. Promote after rounding, including just below a boundary.
+function big(n){
+ const yuan=Math.abs(n)*1e6;
+ if(yuan===0)return '0';
+ if(yuan<.01)return '不足0.01元';
+ if(yuan<9999.995)return Number(yuan.toFixed(2))+'元';
+ for(const [unit,name] of [[1e4,'万'],[1e8,'亿'],[1e12,'万亿']]){
+   const value=yuan/unit;
+   const label=value.toFixed(value<10?2:value<100?1:0);
+   if(+label<10000||unit===1e12)return label+name;
+ }
+}
 const fmt=n=>(n<0?'-':'')+'¥'+big(n);
-const fmtR=n=>(n<0?'-':'+')+'¥'+big(n)+'/秒';
+const fmtR=n=>(n<0?'-':n>0?'+':'')+'¥'+big(n)+'/秒';
 const fmtP=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(2)+'亿':a>=1e4?(n/1e4).toFixed(a>=1e5?1:2)+'万':n.toFixed(0)};
 const metaStats=()=>({best:meta.best||0,clears:meta.clears||0,seen:meta.seen||{},allNodes:meta.allNodes||0,maxRels:meta.maxRels||0,chClear:meta.chClear||{}});
 function sj(t){return String(t).replace(/((?:所有|最领先的那家)?对手[^，；。<]*)/g,'<span class="rv">$1</span>')}
@@ -180,8 +191,19 @@ function render(){dispatchUI();runInfo();const y=START_YEAR+Math.floor(S.t/YEAR_
  $('lv').textContent=(R()&&R().mode==='ch'?chOf(R().ch).icon+' ':R()&&R().endless?'无尽 · ':'')+(isDaily()?'':'第 '+S.level+' 关 · ')+lvName(S.level);
  const sg=STAGES.filter(x=>S.p>=x[0]).pop();$('stage').textContent='AGI 核心：'+sg[1];
  lanes();drawStats();blds();drawTags();S3&&S3.sync(S)}
-function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';$('dlg').innerHTML=html;$('ov').classList.add('on')}
-function closeDlg(){$('ov').classList.remove('on')}
+function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';const panel=$('dlg');$('ov').classList.remove('hasMore');panel.innerHTML=html;
+ panel.classList.toggle('choicePanel',!!panel.querySelector('.peekrow'));
+ $('ov').classList.add('on');panel.scrollTop=0;
+ if(panel.classList.contains('choicePanel'))updateScrollHint()}
+function updateScrollHint(){
+ const panel=$('dlg');
+ $('ov').classList.toggle('hasMore',panel.classList.contains('choicePanel')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
+}
+$('dlg').addEventListener('scroll',updateScrollHint,{passive:true});
+$('dlg').addEventListener('toggle',updateScrollHint,true);
+window.addEventListener('resize',updateScrollHint);
+if(window.ResizeObserver)new ResizeObserver(updateScrollHint).observe($('dlg'));
+function closeDlg(){$('ov').classList.remove('on','hasMore')}
 const R=()=>meta.run;
 const isCh=()=>!!(R()&&R().mode==='ch'),isDaily=()=>!!(R()&&R().mode==='daily');
 let RUNLEN=LEVELS.length;function syncRunLen(){RUNLEN=isCh()?CH_RUN:isDaily()?1:LEVELS.length}
@@ -190,7 +212,15 @@ const lvName=L=>{const r=R();if(r&&r.mode==='ch')return chOf(r.ch).levels[L-1]||
 const runTag=r=>r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章「'+chOf(r.ch).name+'」':r.mode==='daily'?'📅 每日挑战 '+r.key:(r.endless?'无尽模式':'单局');
 function fundNote(c){const m=c.txt.match(/融资[：:][^¥]*¥(\d+)/);if(!m)return '';return `<b class="fn">（现在融资实际 ¥${(fundAmt(S,+m[1])*(c.id==='k3'&&!(S.m.dFund>1)?2:1)).toFixed(0)}）</b>`}
 function kwLine(){const t=S.trig||{year:[],build:[],event:[]};const parts=[['year','每年',S.m.dYear],['build','建造时',S.m.dBuild],['event','事件后',S.m.dEvent]].filter(x=>t[x[0]].length).map(x=>`${x[1]}×${t[x[0]].length}${x[2]>1?' <b>(触发两次)</b>':''}`);if(S.m.dFund>1)parts.push('融资 <b>翻倍</b>');return parts.length?'<div class="kwl">关键词：'+parts.join(' · ')+'</div>':''}
-function peekBar(){const st=stats(S);return `<div class="peekrow"><span>资金 <b>${fmt(S.money)}</b> · 净收 <b> style="color:${st.net<0?'var(--cor)':'var(--lime,#3dff9a)'}">${fmtR(st.net)}</b> · 风险 <b>${S.risk.toFixed(0)}</b></span><button class="ghost sm" id="peek">查看局面</button></div>`}
+function peekBar(){
+ const {net}=stats(S);
+ return `<div class="peekrow">
+  <span>资金<b class="${S.money<0?'negative':''}">${fmt(S.money)}</b></span>
+  <span>净收<b class="${net<0?'negative':net>0?'positive':''}">${fmtR(net)}</b></span>
+  <span>风险<b>${S.risk.toFixed(0)}</b></span>
+  <button class="ghost sm" id="peek">查看局面</button>
+ </div>`
+}
 function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
 function showChoice(){const ch=S.choice;
  if(ch.kind==='pick'){const y=START_YEAR+Math.floor(S.t/YEAR_SEC);
@@ -321,7 +351,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'2026-12-16-rc3';
+const BUILD_ID=study?'003.2':'2026-12-16-rc3.1';
 const logStore=study?'agi-study-003':'agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
