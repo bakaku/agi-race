@@ -14,6 +14,16 @@
 
 ---
 
+## 2026-12-16 · Gemini 第一轮评审材料入库
+
+Gemini（Antigravity）第一轮的文件此前只在本地，现整理入库，供回查第一、二轮讨论的依据。内容写于 2026-12-15 至 12-16，部分已被第二轮复议和实验 003 取代，不代表 ewen 已批准。
+
+- [评审 review-gemini.md](review-gemini.md)：逐条回应 [Claude 评审](review-claude.md) 的 10 个问题，提出原型 A（重决策暂停、轻事件横幅）、B（供电配额 + 偏科）、C（代际发布会 + 抢风头）、D（一章一机制）、E（对手性格标签）。
+- [试玩报告](gemini-playtest-2026-12-15.md) 和 [原始日志](../playtests/2026-12-15-gemini-online.json)，摘要见 [试玩报告](playtests.md)。
+- [第一轮议案](gemini-round1-agenda.md)：五个待拍板议题。[下一版修改清单](gemini-next-version-checklist.md)：P0 到 P2 共 12 项。
+- [交叉复核回应](gemini-round1-followup.md)：支持先出基准修正版（已发布为 2026-12-15.1），认为可逆接单可止步实验分支，接受横幅两条护栏，补充 3D 园区状态显示提议。
+- 入库时把文件名统一为 gemini-*，并把文内的旧文件名改为仓库里的路径。原稿另有一份 review-chatgpt.md，与 review-gemini.md 只差评审者署名一行，未入库。
+
 ## 2026-12-16 · 三方确认实验 003 和 RC1
 
 只打磨发布、建造预览与可读性。两组使用相同自然周期，预告默认关闭。[定稿、实测边界及下轮交接](exp-003.md)。

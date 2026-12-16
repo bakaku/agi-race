@@ -1,0 +1,8440 @@
+{
+ "format": "agi-race-playlog/1",
+ "build": "2026-12-15",
+ "exported": "2026-12-15T15:37:31.309Z",
+ "note": "每关一条 levels[]；events 里 t=游戏秒，rt=真实毫秒。seed+newGameOpt 可在 Node 用 core.js 的 newGame(seed,opt) 复现开局。",
+ "sessions": [
+  {
+   "id": "mxou9837401i",
+   "build": "2026-12-15",
+   "started": "2026-12-15T15:10:34.291Z",
+   "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36 Antigravity/2.40.0",
+   "screen": "1280x800",
+   "meta0": {
+    "patents": 0,
+    "tech": {},
+    "chClear": {}
+   },
+   "levels": [
+    {
+     "mode": "ch",
+     "ch": "surface",
+     "level": 1,
+     "dailyKey": null,
+     "founder": "f0",
+     "diff": 0,
+     "mod": "calm",
+     "mod2": null,
+     "perks": [],
+     "rivals": [
+      "🇺🇸 星门 AI",
+      "🇰🇷 韩光 AI",
+      "🇸🇬 鱼尾狮"
+     ],
+     "tech": {},
+     "seed": 2051106236,
+     "newGameOpt": {
+      "level": 1,
+      "ch": "surface",
+      "tech": {
+       "prog": 1,
+       "cash": 1
+      },
+      "perks": [
+       "p9",
+       "p10"
+      ],
+      "founder": "f0",
+      "diff": 0,
+      "mod": "calm",
+      "boss": false,
+      "rivals": [
+       2,
+       7,
+       13
+      ],
+      "locked": [
+       "r2",
+       "r10",
+       "r5",
+       "r8",
+       "k5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 200,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 214.61,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.07,
+       "rt": 2638
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 1.3237131409199903,
+       "steady": false,
+       "t": 15.97,
+       "rt": 4190
+      },
+      {
+       "snap": {
+        "money": 229.21,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         1.32,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.14,
+       "rt": 5288
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 2.1923035591693116,
+       "steady": false,
+       "t": 23.56,
+       "rt": 6188
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 2.18482192790782,
+       "steady": false,
+       "t": 28.31,
+       "rt": 7438
+      },
+      {
+       "snap": {
+        "money": 243.81,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.19,
+         1.32,
+         2.18
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.21,
+       "rt": 7938
+      },
+      {
+       "kind": "align",
+       "score": 0,
+       "type": "minigame",
+       "t": 40.09,
+       "rt": 30302
+      },
+      {
+       "name": "黑客松爆满",
+       "option": "🎮 亲自上台评审",
+       "idx": 2,
+       "mgScore": 0,
+       "riskBefore": 5.1,
+       "riskAfter": 5.1,
+       "type": "event_choice",
+       "t": 40.09,
+       "rt": 30303
+      },
+      {
+       "snap": {
+        "money": 258.41,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.19,
+         1.32,
+         2.18
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.28,
+       "rt": 30338
+      },
+      {
+       "snap": {
+        "money": 273.01,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.2,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.19,
+         1.32,
+         2.18
+        ]
+       },
+       "type": "snapshot",
+       "t": 50.35,
+       "rt": 32988
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 2.895255012798548,
+       "steady": false,
+       "t": 51.87,
+       "rt": 33389
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 3.7775122628397013,
+       "steady": false,
+       "t": 57,
+       "rt": 34738
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "a6",
+        "a1",
+        "r7"
+       ],
+       "picked": "r7",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.04,
+       "rt": 53067
+      },
+      {
+       "snap": {
+        "money": 287.6,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 0,
+        "p": 0,
+        "pend": 0.02,
+        "power": 10.4,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         5.09,
+         5.1,
+         2.18
+        ]
+       },
+       "type": "snapshot",
+       "t": 60.42,
+       "rt": 53138
+      },
+      {
+       "k": "prod",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 141.71,
+       "type": "build",
+       "t": 66.3,
+       "rt": 54705
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 152.63,
+       "type": "build",
+       "t": 68.97,
+       "rt": 55420
+      },
+      {
+       "snap": {
+        "money": 197.47,
+        "net": 29.576,
+        "inc": 31.25,
+        "risk": 0.1,
+        "p": 0,
+        "pend": 0.02,
+        "power": 0.6,
+        "bal": 0.04,
+        "b": {
+         "gpu": 1,
+         "data": 10,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         5.09,
+         5.1,
+         2.18
+        ]
+       },
+       "type": "snapshot",
+       "t": 70.48,
+       "rt": 55788
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 145.14,
+       "type": "build",
+       "t": 71.81,
+       "rt": 56148
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.938489161772139,
+       "steady": true,
+       "t": 73.14,
+       "rt": 56488
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 116.12,
+       "type": "build",
+       "t": 74.47,
+       "rt": 56871
+      },
+      {
+       "k": "gpu",
+       "n": 1,
+       "count": 11,
+       "moneyAfter": 242.67,
+       "type": "build",
+       "t": 79.98,
+       "rt": 58305
+      },
+      {
+       "snap": {
+        "money": 257.79,
+        "net": 26.464,
+        "inc": 31.25,
+        "risk": 0.3,
+        "p": 0,
+        "pend": 0.06,
+        "power": 203.1,
+        "bal": 0.998,
+        "b": {
+         "gpu": 11,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         5.09,
+         5.1,
+         6.12
+        ]
+       },
+       "type": "snapshot",
+       "t": 80.55,
+       "rt": 58438
+      },
+      {
+       "k": "data",
+       "n": 1,
+       "count": 11,
+       "moneyAfter": 294.45,
+       "type": "build",
+       "t": 82.45,
+       "rt": 58983
+      },
+      {
+       "k": "lab",
+       "n": 1,
+       "count": 11,
+       "moneyAfter": 346.14,
+       "type": "build",
+       "t": 85.11,
+       "rt": 59657
+      },
+      {
+       "k": "prod",
+       "n": 1,
+       "count": 11,
+       "moneyAfter": 378.58,
+       "type": "build",
+       "t": 87.58,
+       "rt": 60320
+      },
+      {
+       "name": "先进封装告急",
+       "option": "预付两年产能",
+       "idx": 0,
+       "riskBefore": 0.6,
+       "riskAfter": 0.6,
+       "type": "event_choice",
+       "t": 90.06,
+       "rt": 74267
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.401448454885307,
+       "steady": true,
+       "t": 90.44,
+       "rt": 74338
+      },
+      {
+       "snap": {
+        "money": 353.22,
+        "net": 29.281,
+        "inc": 34.33,
+        "risk": 0.6,
+        "p": 0,
+        "pend": 0.12,
+        "power": 214,
+        "bal": 0.993,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 11,
+         "prod": 11
+        },
+        "rv": [
+         9.49,
+         5.1,
+         6.12
+        ]
+       },
+       "type": "snapshot",
+       "t": 90.63,
+       "rt": 74388
+      },
+      {
+       "type": "release",
+       "g": 0.20121489132578524,
+       "b": 1.5,
+       "cash": 617.9400000000002,
+       "auto": false,
+       "t": 92.91,
+       "rt": 75028
+      },
+      {
+       "k": "lab",
+       "n": 1,
+       "count": 12,
+       "moneyAfter": 1144.83,
+       "type": "build",
+       "t": 97.28,
+       "rt": 76187
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.403817952088413,
+       "steady": true,
+       "t": 98.8,
+       "rt": 76538
+      },
+      {
+       "k": "lab",
+       "n": 1,
+       "count": 13,
+       "moneyAfter": 1187.2,
+       "type": "build",
+       "t": 99.56,
+       "rt": 76770
+      },
+      {
+       "snap": {
+        "money": 1220.15,
+        "net": 29.012,
+        "inc": 34.33,
+        "risk": 0.9,
+        "p": 0.2,
+        "pend": 0.05,
+        "power": 225.3,
+        "bal": 0.986,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 13,
+         "prod": 11
+        },
+        "rv": [
+         9.49,
+         9.51,
+         6.12
+        ]
+       },
+       "type": "snapshot",
+       "t": 100.69,
+       "rt": 77038
+      },
+      {
+       "k": "prod",
+       "n": 1,
+       "count": 12,
+       "moneyAfter": 1227.1,
+       "type": "build",
+       "t": 102.22,
+       "rt": 77470
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.5185193668236523,
+       "steady": true,
+       "t": 108.49,
+       "rt": 79088
+      },
+      {
+       "snap": {
+        "money": 1501.13,
+        "net": 32.043,
+        "inc": 37.41,
+        "risk": 1.2,
+        "p": 0.2,
+        "pend": 0.12,
+        "power": 223.3,
+        "bal": 0.984,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 13,
+         "prod": 12
+        },
+        "rv": [
+         9.49,
+         9.51,
+         9.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 110.77,
+       "rt": 79689
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a6",
+        "a7",
+        "a9"
+       ],
+       "picked": "a7",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.07,
+       "rt": 95739
+      },
+      {
+       "snap": {
+        "money": 1823.66,
+        "net": 32.043,
+        "inc": 37.41,
+        "risk": 1.5,
+        "p": 0.2,
+        "pend": 0.19,
+        "power": 223.3,
+        "bal": 0.984,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 13,
+         "prod": 12
+        },
+        "rv": [
+         9.49,
+         9.51,
+         9.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 120.83,
+       "rt": 95888
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 3.508911737553764,
+       "steady": true,
+       "t": 129.01,
+       "rt": 97338
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.981960725138819,
+       "steady": true,
+       "t": 129.38,
+       "rt": 97388
+      },
+      {
+       "snap": {
+        "money": 2146.38,
+        "net": 32.043,
+        "inc": 37.41,
+        "risk": 1.8,
+        "p": 0.2,
+        "pend": 0.25,
+        "power": 223.3,
+        "bal": 0.984,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 13,
+         "prod": 12
+        },
+        "rv": [
+         14.47,
+         13.01,
+         9.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 130.91,
+       "rt": 97588
+      },
+      {
+       "k": "prod",
+       "n": 8,
+       "count": 20,
+       "moneyAfter": 1644.18,
+       "type": "build",
+       "t": 133.57,
+       "rt": 97978
+      },
+      {
+       "name": "机房过热",
+       "option": "临时加装空调",
+       "idx": 1,
+       "riskBefore": 2,
+       "riskAfter": 2,
+       "type": "event_choice",
+       "t": 136.6,
+       "rt": 111204
+      },
+      {
+       "snap": {
+        "money": 2211.08,
+        "net": 118.038,
+        "inc": 123.65,
+        "risk": 2.2,
+        "p": 0.2,
+        "pend": 0.31,
+        "power": 181.6,
+        "bal": 0.924,
+        "b": {
+         "gpu": 11,
+         "data": 11,
+         "lab": 13,
+         "prod": 20
+        },
+        "rv": [
+         14.47,
+         13.01,
+         9.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 141.17,
+       "rt": 111789
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 20,
+       "moneyAfter": 2034.99,
+       "type": "build",
+       "t": 142.68,
+       "rt": 111999
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.233245564990882,
+       "steady": true,
+       "t": 146.86,
+       "rt": 112538
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 20,
+       "moneyAfter": 2420.26,
+       "type": "build",
+       "t": 148,
+       "rt": 112737
+      },
+      {
+       "snap": {
+        "money": 2818.83,
+        "net": 116.386,
+        "inc": 123.65,
+        "risk": 3,
+        "p": 0.2,
+        "pend": 0.43,
+        "power": 520.4,
+        "bal": 0.899,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 13,
+         "prod": 20
+        },
+        "rv": [
+         14.47,
+         13.01,
+         13.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 151.42,
+       "rt": 113139
+      },
+      {
+       "k": "lab",
+       "n": 7,
+       "count": 20,
+       "moneyAfter": 2789.5,
+       "type": "build",
+       "t": 153.7,
+       "rt": 113487
+      },
+      {
+       "snap": {
+        "money": 3713.79,
+        "net": 115.847,
+        "inc": 123.65,
+        "risk": 3.7,
+        "p": 0.2,
+        "pend": 0.65,
+        "power": 795.9,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         14.47,
+         13.01,
+         13.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 161.68,
+       "rt": 114488
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.5951129071099,
+       "steady": true,
+       "t": 162.06,
+       "rt": 114538
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.223871255923127,
+       "steady": true,
+       "t": 162.06,
+       "rt": 114538
+      },
+      {
+       "snap": {
+        "money": 4901.67,
+        "net": 115.847,
+        "inc": 123.65,
+        "risk": 4.3,
+        "p": 0.2,
+        "pend": 0.9,
+        "power": 795.9,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         19.07,
+         17.24,
+         13.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 171.94,
+       "rt": 115837
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.4231647470797455,
+       "steady": true,
+       "t": 175.36,
+       "rt": 116289
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "b4",
+        "b8",
+        "k4"
+       ],
+       "picked": "b4",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.11,
+       "rt": 127756
+      },
+      {
+       "snap": {
+        "money": 6069.13,
+        "net": 115.847,
+        "inc": 123.65,
+        "risk": 0.1,
+        "p": 0.6,
+        "pend": 1.15,
+        "power": 909.8,
+        "bal": 1,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         19.07,
+         17.24,
+         17.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 182.01,
+       "rt": 127988
+      },
+      {
+       "name": "超算中心闲置",
+       "option": "包下夜间时段",
+       "idx": 0,
+       "roll": {
+        "ok": true,
+        "p": 0.7
+       },
+       "riskBefore": 0.4,
+       "riskAfter": 0.4,
+       "type": "event_choice",
+       "t": 186,
+       "rt": 138855
+      },
+      {
+       "snap": {
+        "money": 7231.71,
+        "net": 115.348,
+        "inc": 123.65,
+        "risk": 0.8,
+        "p": 0.6,
+        "pend": 1.43,
+        "power": 959.2,
+        "bal": 0.999,
+        "b": {
+         "gpu": 23,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         19.07,
+         17.24,
+         17.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 192.08,
+       "rt": 139638
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.61595803621426,
+       "steady": true,
+       "t": 192.46,
+       "rt": 139688
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 4661.05,
+       "type": "build",
+       "t": 192.84,
+       "rt": 139783
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.552949361257215,
+       "steady": true,
+       "t": 195.12,
+       "rt": 140038
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 5598.77,
+       "type": "build",
+       "t": 197.78,
+       "rt": 140407
+      },
+      {
+       "snap": {
+        "money": 7246.97,
+        "net": 361.147,
+        "inc": 370.05,
+        "risk": 1.8,
+        "p": 0.6,
+        "pend": 1.75,
+        "power": 1214,
+        "bal": 0.859,
+        "b": {
+         "gpu": 23,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         23.68,
+         21.79,
+         20.76
+        ]
+       },
+       "type": "snapshot",
+       "t": 202.34,
+       "rt": 140989
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.4582913866065046,
+       "steady": true,
+       "t": 202.34,
+       "rt": 140989
+      },
+      {
+       "k": "gpu",
+       "n": 7,
+       "count": 30,
+       "moneyAfter": 6209,
+       "type": "build",
+       "t": 202.34,
+       "rt": 141033
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 6661.11,
+       "type": "build",
+       "t": 207.28,
+       "rt": 141658
+      },
+      {
+       "snap": {
+        "money": 8577.67,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 2.9,
+        "p": 0.6,
+        "pend": 2.46,
+        "power": 2768,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         23.68,
+         21.79,
+         20.76
+        ]
+       },
+       "type": "snapshot",
+       "t": 212.6,
+       "rt": 142338
+      },
+      {
+       "snap": {
+        "money": 12270.39,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 3.8,
+        "p": 0.6,
+        "pend": 3.31,
+        "power": 2768,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         23.68,
+         21.79,
+         20.76
+        ]
+       },
+       "type": "snapshot",
+       "t": 222.86,
+       "rt": 143688
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.583169076907231,
+       "steady": true,
+       "t": 226.28,
+       "rt": 144138
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇰🇷 韩光 AI",
+       "t": 226.28,
+       "rt": 144138
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.9102518056982767,
+       "steady": true,
+       "t": 231.22,
+       "rt": 144788
+      },
+      {
+       "snap": {
+        "money": 15965.3,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 4.7,
+        "p": 0.6,
+        "pend": 4.17,
+        "power": 2768,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         23.68,
+         26.37,
+         24.67
+        ]
+       },
+       "type": "snapshot",
+       "t": 233.12,
+       "rt": 145038
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 7.342380440642844,
+       "steady": true,
+       "t": 236.92,
+       "rt": 145538
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "b9",
+        "b1",
+        "b3"
+       ],
+       "picked": "b9",
+       "skip": false,
+       "type": "card_pick",
+       "t": 240.15,
+       "rt": 153799
+      },
+      {
+       "snap": {
+        "money": 19593.02,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 0.3,
+        "p": 1,
+        "pend": 5.03,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         31.02,
+         26.37,
+         24.67
+        ]
+       },
+       "type": "snapshot",
+       "t": 243.19,
+       "rt": 154188
+      },
+      {
+       "name": "稀土磁材涨价",
+       "option": "照单全收",
+       "idx": 0,
+       "riskBefore": 0.7,
+       "riskAfter": 0,
+       "type": "event_choice",
+       "t": 247.75,
+       "rt": 177940
+      },
+      {
+       "snap": {
+        "money": 23165.68,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 0.5,
+        "p": 1,
+        "pend": 5.97,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         31.02,
+         26.37,
+         24.67
+        ]
+       },
+       "type": "snapshot",
+       "t": 253.46,
+       "rt": 178638
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.00258052397276,
+       "steady": true,
+       "t": 256,
+       "rt": 178988
+      },
+      {
+       "snap": {
+        "money": 26819.54,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 1.4,
+        "p": 1,
+        "pend": 6.89,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         31.02,
+         31.38,
+         24.67
+        ]
+       },
+       "type": "snapshot",
+       "t": 263.6,
+       "rt": 179988
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.510060736928024,
+       "steady": true,
+       "t": 267.78,
+       "rt": 180538
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.4188167747507565,
+       "steady": true,
+       "t": 268.16,
+       "rt": 180588
+      },
+      {
+       "snap": {
+        "money": 30512.26,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 2.3,
+        "p": 1,
+        "pend": 7.83,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         36.53,
+         31.38,
+         30.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 273.86,
+       "rt": 181338
+      },
+      {
+       "snap": {
+        "money": 34207.72,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 3.3,
+        "p": 1,
+        "pend": 8.77,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         36.53,
+         31.38,
+         30.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 284.12,
+       "rt": 182688
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.39646904895926,
+       "steady": true,
+       "t": 286.4,
+       "rt": 182988
+      },
+      {
+       "snap": {
+        "money": 37904,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 4.2,
+        "p": 1,
+        "pend": 9.7,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         36.53,
+         36.77,
+         30.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 294.38,
+       "rt": 184038
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.869035443358017,
+       "steady": true,
+       "t": 298.95,
+       "rt": 184638
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.88831882445977,
+       "steady": true,
+       "t": 299.7,
+       "rt": 184738
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "c6",
+        "b5",
+        "r9"
+       ],
+       "picked": null,
+       "skip": true,
+       "type": "card_pick",
+       "t": 300.08,
+       "rt": 186956
+      },
+      {
+       "name": "神秘的天使投资",
+       "option": "婉拒",
+       "idx": 1,
+       "riskBefore": 0.1,
+       "riskAfter": 0,
+       "type": "event_choice",
+       "t": 301.03,
+       "rt": 197940
+      },
+      {
+       "snap": {
+        "money": 49545.92,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 0.3,
+        "p": 1.4,
+        "pend": 10.62,
+        "power": 3044.8,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         42.4,
+         36.77,
+         34.97
+        ]
+       },
+       "type": "snapshot",
+       "t": 304.45,
+       "rt": 198388
+      },
+      {
+       "k": "gpu",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 31232.54,
+       "type": "build",
+       "t": 306.35,
+       "rt": 208103
+      },
+      {
+       "k": "data",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 18567.3,
+       "type": "build",
+       "t": 306.35,
+       "rt": 208365
+      },
+      {
+       "snap": {
+        "money": 21555.87,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 2,
+        "p": 1.4,
+        "pend": 12.42,
+        "power": 6478.5,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         42.4,
+         36.77,
+         34.97
+        ]
+       },
+       "type": "snapshot",
+       "t": 314.71,
+       "rt": 209688
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.653846820720528,
+       "steady": true,
+       "t": 322.32,
+       "rt": 210689
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.927835062644135,
+       "steady": true,
+       "t": 323.07,
+       "rt": 210789
+      },
+      {
+       "snap": {
+        "money": 25225.8,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 4,
+        "p": 1.4,
+        "pend": 14.42,
+        "power": 6478.5,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         47.06,
+         43.7,
+         34.97
+        ]
+       },
+       "type": "snapshot",
+       "t": 324.97,
+       "rt": 211038
+      },
+      {
+       "snap": {
+        "money": 28894.92,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 5.9,
+        "p": 1.4,
+        "pend": 16.41,
+        "power": 6478.5,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         47.06,
+         43.7,
+         34.97
+        ]
+       },
+       "type": "snapshot",
+       "t": 335.23,
+       "rt": 212388
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 7.324304736055584,
+       "steady": true,
+       "t": 343.58,
+       "rt": 213487
+      },
+      {
+       "snap": {
+        "money": 32564.32,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 7.8,
+        "p": 1.4,
+        "pend": 18.4,
+        "power": 6478.5,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         47.06,
+         43.7,
+         42.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 345.49,
+       "rt": 213738
+      },
+      {
+       "name": "氦气短缺",
+       "option": "高价采购",
+       "idx": 0,
+       "riskBefore": 8.8,
+       "riskAfter": 4.8,
+       "type": "event_choice",
+       "t": 350.62,
+       "rt": 228012
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.629855947943886,
+       "steady": true,
+       "t": 354.04,
+       "rt": 228438
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 354.04,
+       "rt": 228438
+      },
+      {
+       "snap": {
+        "money": 35796.8,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 5.7,
+        "p": 1.4,
+        "pend": 20.36,
+        "power": 6478.5,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         53.69,
+         43.7,
+         42.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 355.56,
+       "rt": 228638
+      },
+      {
+       "k": "lab",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 12879.37,
+       "type": "build",
+       "t": 356.32,
+       "rt": 228770
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "b3",
+        "r1",
+        "c10"
+       ],
+       "picked": "c10",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.12,
+       "rt": 240445
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 7.582183936244151,
+       "steady": true,
+       "t": 360.88,
+       "rt": 240538
+      },
+      {
+       "snap": {
+        "money": 16684.6,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 0.9,
+        "p": 1.8,
+        "pend": 23.58,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         53.69,
+         51.28,
+         42.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 365.82,
+       "rt": 241188
+      },
+      {
+       "type": "release",
+       "g": 38.001612098635434,
+       "b": 1.5,
+       "cash": 7991.459999999999,
+       "auto": false,
+       "t": 371.14,
+       "rt": 241896
+      },
+      {
+       "snap": {
+        "money": 29090.14,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 2,
+        "p": 39.8,
+        "pend": 1.63,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         53.69,
+         51.28,
+         42.3
+        ]
+       },
+       "type": "snapshot",
+       "t": 376.07,
+       "rt": 242538
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.854649533124254,
+       "steady": true,
+       "t": 376.45,
+       "rt": 242588
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.317758137364531,
+       "steady": true,
+       "t": 381.01,
+       "rt": 243188
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.543341633495576,
+       "steady": true,
+       "t": 382.16,
+       "rt": 243338
+      },
+      {
+       "snap": {
+        "money": 33505.85,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 3.1,
+        "p": 39.8,
+        "pend": 5.02,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         60,
+         55.83,
+         48.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 386.33,
+       "rt": 243888
+      },
+      {
+       "snap": {
+        "money": 37920.59,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 4.2,
+        "p": 39.8,
+        "pend": 8.41,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         60,
+         55.83,
+         48.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 396.59,
+       "rt": 245238
+      },
+      {
+       "snap": {
+        "money": 42335.98,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 5.3,
+        "p": 39.8,
+        "pend": 11.8,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         60,
+         55.83,
+         48.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 406.85,
+       "rt": 246588
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.931699745228232,
+       "steady": true,
+       "t": 409.13,
+       "rt": 246888
+      },
+      {
+       "kind": "slice",
+       "score": 0.308,
+       "type": "minigame",
+       "t": 410.08,
+       "rt": 276178
+      },
+      {
+       "name": "DDoS 攻击",
+       "option": "🎮 亲自切断攻击流量",
+       "idx": 2,
+       "mgScore": 0.308,
+       "riskBefore": 5.7,
+       "riskAfter": 0.1,
+       "type": "event_choice",
+       "t": 410.08,
+       "rt": 276179
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 7.163824836042486,
+       "steady": true,
+       "t": 414.27,
+       "rt": 276689
+      },
+      {
+       "snap": {
+        "money": 46386.32,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 0.9,
+        "p": 39.8,
+        "pend": 15.13,
+        "power": 11012.6,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         60,
+         61.76,
+         55.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 416.93,
+       "rt": 277038
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 9.160417128069463,
+       "steady": true,
+       "t": 418.44,
+       "rt": 277238
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "k2",
+        "c2",
+        "k4"
+       ],
+       "picked": "c2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.16,
+       "rt": 300105
+      },
+      {
+       "snap": {
+        "money": 50716.68,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 0.7,
+        "p": 40.2,
+        "pend": 18.79,
+        "power": 12680.5,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         69.17,
+         61.76,
+         55.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 426.99,
+       "rt": 300988
+      },
+      {
+       "type": "release",
+       "g": 32.745422343025524,
+       "b": 1.5,
+       "cash": 7991.459999999999,
+       "auto": false,
+       "t": 434.97,
+       "rt": 302043
+      },
+      {
+       "snap": {
+        "money": 63124.84,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 1.8,
+        "p": 72.95,
+        "pend": 0.87,
+        "power": 12680.5,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         69.17,
+         61.76,
+         55.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 437.26,
+       "rt": 302338
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 8.325386331984872,
+       "steady": true,
+       "t": 445.23,
+       "rt": 303388
+      },
+      {
+       "snap": {
+        "money": 67540.56,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 3,
+        "p": 72.95,
+        "pend": 4.77,
+        "power": 12680.5,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         69.17,
+         70.08,
+         55.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 447.52,
+       "rt": 303688
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 8.983357818791648,
+       "steady": true,
+       "t": 453.22,
+       "rt": 304439
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 453.22,
+       "rt": 304439
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 7.893528415985799,
+       "steady": true,
+       "t": 453.98,
+       "rt": 304538
+      },
+      {
+       "snap": {
+        "money": 71953.98,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 4.1,
+        "p": 72.95,
+        "pend": 8.67,
+        "power": 12680.5,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         78.15,
+         70.08,
+         63.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 457.77,
+       "rt": 305038
+      },
+      {
+       "name": "冷却液停产",
+       "option": "囤一批冷却液",
+       "idx": 0,
+       "riskBefore": 4.8,
+       "riskAfter": 0.8,
+       "type": "event_choice",
+       "t": 464.8,
+       "rt": 316803
+      },
+      {
+       "snap": {
+        "money": 75842.99,
+        "net": 430.318,
+        "inc": 443.97,
+        "risk": 1.1,
+        "p": 72.95,
+        "pend": 12.5,
+        "power": 12680.5,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         78.15,
+         70.08,
+         63.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 467.84,
+       "rt": 317189
+      },
+      {
+       "k": "prod",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 22886.73,
+       "type": "build",
+       "t": 470.88,
+       "rt": 317620
+      },
+      {
+       "snap": {
+        "money": 33466.72,
+        "net": 1464.756,
+        "inc": 1478.85,
+        "risk": 2.6,
+        "p": 72.95,
+        "pend": 16.38,
+        "power": 12533.3,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         78.15,
+         70.08,
+         63.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 478.1,
+       "rt": 318539
+      },
+      {
+       "year": 2033,
+       "offered": [
+        "c5",
+        "a9",
+        "b12"
+       ],
+       "picked": "c5",
+       "skip": false,
+       "type": "card_pick",
+       "t": 480.19,
+       "rt": 327604
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 8.215925441168626,
+       "steady": true,
+       "t": 481.89,
+       "rt": 327839
+      },
+      {
+       "type": "release",
+       "g": 26.749508464576184,
+       "b": 1.5,
+       "cash": 28100.53263772831,
+       "auto": true,
+       "t": 481.89,
+       "rt": 327839
+      },
+      {
+       "why": "win",
+       "type": "level_end",
+       "t": 481.89,
+       "rt": 327840
+      },
+      {
+       "offered": [
+        "p9",
+        "p4",
+        "p7"
+       ],
+       "picked": "p9",
+       "type": "perk_pick",
+       "t": 481.89,
+       "rt": 343597
+      }
+     ],
+     "result": {
+      "why": "win",
+      "ending": "safe",
+      "title": "对齐先驱",
+      "t": 481.89,
+      "rels": 4,
+      "nodes": [
+       1,
+       0,
+       0
+      ],
+      "picks": [
+       "r7",
+       "a7",
+       "b4",
+       "b9",
+       "c10",
+       "c2",
+       "c5"
+      ],
+      "incidents": [],
+      "crises": 0,
+      "skips": 1,
+      "snap": {
+       "money": 68003.25,
+       "net": 1982.196,
+       "inc": 1996.29,
+       "risk": 0.3,
+       "p": 100,
+       "pend": 0,
+       "power": 13160,
+       "bal": 1,
+       "b": {
+        "gpu": 50,
+        "data": 50,
+        "lab": 50,
+        "prod": 50
+       },
+       "rv": [
+        86.36,
+        70.08,
+        63.21
+       ]
+      }
+     }
+    },
+    {
+     "mode": "ch",
+     "ch": "surface",
+     "level": 2,
+     "dailyKey": null,
+     "founder": "f0",
+     "diff": 0,
+     "mod": "winter",
+     "mod2": null,
+     "perks": [
+      "p9"
+     ],
+     "rivals": [
+      "🇺🇸 星门 AI",
+      "🇰🇷 韩光 AI",
+      "🇸🇬 鱼尾狮"
+     ],
+     "tech": {},
+     "seed": 2051454772,
+     "newGameOpt": {
+      "level": 2,
+      "ch": "surface",
+      "tech": {
+       "prog": 1,
+       "cash": 1
+      },
+      "perks": [
+       "p9",
+       "p10"
+      ],
+      "founder": "f0",
+      "diff": 0,
+      "mod": "winter",
+      "mod2": null,
+      "boss": false,
+      "rivals": [
+       2,
+       7,
+       13
+      ],
+      "locked": [
+       "r2",
+       "r10",
+       "r5",
+       "k5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 240,
+        "net": 0.988,
+        "inc": 1.528,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 249.95,
+        "net": 0.988,
+        "inc": 1.528,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.07,
+       "rt": 1759
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 1.0299320371539291,
+       "steady": false,
+       "t": 12.73,
+       "rt": 2109
+      },
+      {
+       "snap": {
+        "money": 260.09,
+        "net": 0.988,
+        "inc": 1.528,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         1.03
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.33,
+       "rt": 3109
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 2.6507171746589893,
+       "steady": false,
+       "t": 29.07,
+       "rt": 4259
+      },
+      {
+       "snap": {
+        "money": 270.22,
+        "net": 0.988,
+        "inc": 1.528,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         2.65,
+         1.03
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.59,
+       "rt": 4458
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 3.5897807825462986,
+       "steady": false,
+       "t": 35.15,
+       "rt": 5058
+      },
+      {
+       "name": "黑客松爆满",
+       "option": "收购最佳作品",
+       "idx": 1,
+       "riskBefore": 5.1,
+       "riskAfter": 5.1,
+       "type": "event_choice",
+       "t": 40.09,
+       "rt": 14874
+      },
+      {
+       "snap": {
+        "money": 281.13,
+        "net": 2.008,
+        "inc": 2.606,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 7.9,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         3.59,
+         2.65,
+         1.03
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.85,
+       "rt": 14958
+      },
+      {
+       "k": "prod",
+       "n": 8,
+       "count": 10,
+       "moneyAfter": 159.73,
+       "type": "build",
+       "t": 46.93,
+       "rt": 15761
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.1982204553137676,
+       "steady": false,
+       "t": 48.84,
+       "rt": 16010
+      },
+      {
+       "snap": {
+        "money": 247.68,
+        "net": 21.038,
+        "inc": 22.01,
+        "risk": 5.2,
+        "p": 0,
+        "pend": 0.01,
+        "power": 0.4,
+        "bal": 0.141,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         3.59,
+         2.65,
+         4.23
+        ]
+       },
+       "type": "snapshot",
+       "t": 51.11,
+       "rt": 16309
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 2.6364098748993245,
+       "steady": false,
+       "t": 54.91,
+       "rt": 16809
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "a10",
+        "r3",
+        "a1"
+       ],
+       "picked": "a10",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.04,
+       "rt": 24805
+      },
+      {
+       "snap": {
+        "money": 459.52,
+        "net": 21.038,
+        "inc": 22.01,
+        "risk": 5.5,
+        "p": 0,
+        "pend": 0.01,
+        "power": 0.4,
+        "bal": 0.141,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         3.59,
+         5.29,
+         4.23
+        ]
+       },
+       "type": "snapshot",
+       "t": 61.18,
+       "rt": 24908
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 491.32,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 67.26,
+       "rt": 25712
+      },
+      {
+       "snap": {
+        "money": 572.09,
+        "net": 19.31,
+        "inc": 22.01,
+        "risk": 5.9,
+        "p": 0,
+        "pend": 0.02,
+        "power": 19.5,
+        "bal": 0.469,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         3.59,
+         5.29,
+         4.23
+        ]
+       },
+       "type": "snapshot",
+       "t": 71.44,
+       "rt": 26259
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 529.97,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 72.58,
+       "rt": 26430
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.907761567927234,
+       "steady": false,
+       "t": 76.76,
+       "rt": 26959
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 544.62,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 77.9,
+       "rt": 27156
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 2.7635822264825367,
+       "steady": false,
+       "t": 80.18,
+       "rt": 27409
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.0906741221148937,
+       "steady": false,
+       "t": 80.18,
+       "rt": 27409
+      },
+      {
+       "snap": {
+        "money": 610.76,
+        "net": 17.42,
+        "inc": 22.01,
+        "risk": 6.4,
+        "p": 0,
+        "pend": 0.05,
+        "power": 185.4,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         8.5,
+         8.05,
+         7.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 81.7,
+       "rt": 27608
+      },
+      {
+       "snap": {
+        "money": 789.49,
+        "net": 17.42,
+        "inc": 22.01,
+        "risk": 6.7,
+        "p": 0,
+        "pend": 0.1,
+        "power": 185.4,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         8.5,
+         8.05,
+         7.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 91.96,
+       "rt": 28958
+      },
+      {
+       "name": "机房过热",
+       "option": "临时加装空调",
+       "idx": 1,
+       "riskBefore": 6.8,
+       "riskAfter": 6.8,
+       "type": "event_choice",
+       "t": 93.1,
+       "rt": 36072
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 718.6,
+       "trig": {
+        "dm": 453.41,
+        "dp": 1.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 99.93,
+       "rt": 36962
+      },
+      {
+       "snap": {
+        "money": 904.95,
+        "net": 81.757,
+        "inc": 86.69,
+        "risk": 7.1,
+        "p": 1.5,
+        "pend": 0.16,
+        "power": 142.3,
+        "bal": 0.919,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         8.5,
+         8.05,
+         7.32
+        ]
+       },
+       "type": "snapshot",
+       "t": 102.21,
+       "rt": 37258
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 3.4709416494111496,
+       "steady": false,
+       "t": 103.36,
+       "rt": 37408
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 809.96,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 105.27,
+       "rt": 37688
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.374439288062413,
+       "steady": false,
+       "t": 110.95,
+       "rt": 38408
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 1036.53,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 110.95,
+       "rt": 38414
+      },
+      {
+       "snap": {
+        "money": 1158.05,
+        "net": 79.829,
+        "inc": 86.69,
+        "risk": 8,
+        "p": 1.5,
+        "pend": 0.24,
+        "power": 442.8,
+        "bal": 0.854,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         11.97,
+         8.05,
+         10.69
+        ]
+       },
+       "type": "snapshot",
+       "t": 112.48,
+       "rt": 38608
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 1131.46,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 116.27,
+       "rt": 39131
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.625692674968036,
+       "steady": false,
+       "t": 118.18,
+       "rt": 39359
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a1",
+        "a9",
+        "a6"
+       ],
+       "picked": "a9",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.08,
+       "rt": 47649
+      },
+      {
+       "snap": {
+        "money": 3953.28,
+        "net": 78.887,
+        "inc": 86.69,
+        "risk": 8.7,
+        "p": 1.5,
+        "pend": 0.44,
+        "power": 758,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         11.97,
+         12.68,
+         10.69
+        ]
+       },
+       "type": "snapshot",
+       "t": 122.74,
+       "rt": 47959
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 3671.54,
+       "trig": {
+        "dm": 1834.3,
+        "dp": 1.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 126.92,
+       "rt": 48533
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.0509789230252755,
+       "steady": false,
+       "t": 132.24,
+       "rt": 49208
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 3835,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 132.24,
+       "rt": 49257
+      },
+      {
+       "snap": {
+        "money": 4031.64,
+        "net": 250.223,
+        "inc": 259.17,
+        "risk": 9.5,
+        "p": 3,
+        "pend": 0.67,
+        "power": 1050.9,
+        "bal": 0.891,
+        "b": {
+         "gpu": 30,
+         "data": 20,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         16.02,
+         12.68,
+         10.69
+        ]
+       },
+       "type": "snapshot",
+       "t": 133.02,
+       "rt": 49311
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 4481.33,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 137.94,
+       "rt": 49981
+      },
+      {
+       "snap": {
+        "money": 5815.09,
+        "net": 249.851,
+        "inc": 259.17,
+        "risk": 10.8,
+        "p": 3,
+        "pend": 1.07,
+        "power": 1522.3,
+        "bal": 0.9,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         16.02,
+         12.68,
+         10.69
+        ]
+       },
+       "type": "snapshot",
+       "t": 143.28,
+       "rt": 50661
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 4681.83,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 143.64,
+       "rt": 50713
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.890975694252128,
+       "steady": false,
+       "t": 151.62,
+       "rt": 51758
+      },
+      {
+       "name": "磷化铟断供",
+       "option": "高价锁定衬底",
+       "idx": 0,
+       "riskBefore": 11.7,
+       "riskAfter": 11.7,
+       "type": "event_choice",
+       "t": 152.76,
+       "rt": 62165
+      },
+      {
+       "snap": {
+        "money": 6280.8,
+        "net": 249.221,
+        "inc": 259.17,
+        "risk": 11.8,
+        "p": 3,
+        "pend": 1.77,
+        "power": 2311.7,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         16.02,
+         12.68,
+         15.58
+        ]
+       },
+       "type": "snapshot",
+       "t": 153.52,
+       "rt": 62259
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.510117080365266,
+       "steady": false,
+       "t": 159.22,
+       "rt": 63009
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.217449758838323,
+       "steady": false,
+       "t": 160,
+       "rt": 63111
+      },
+      {
+       "snap": {
+        "money": 8836.68,
+        "net": 249.221,
+        "inc": 259.17,
+        "risk": 12.7,
+        "p": 3,
+        "pend": 2.48,
+        "power": 2311.7,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         20.24,
+         18.19,
+         15.58
+        ]
+       },
+       "type": "snapshot",
+       "t": 163.77,
+       "rt": 63608
+      },
+      {
+       "snap": {
+        "money": 11393.31,
+        "net": 249.221,
+        "inc": 259.17,
+        "risk": 13.6,
+        "p": 3,
+        "pend": 3.19,
+        "power": 2311.7,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         20.24,
+         18.19,
+         15.58
+        ]
+       },
+       "type": "snapshot",
+       "t": 174.03,
+       "rt": 64958
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.277068970044074,
+       "steady": false,
+       "t": 176.7,
+       "rt": 65309
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "b8",
+        "a6",
+        "k3"
+       ],
+       "picked": "k3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.14,
+       "rt": 74240
+      },
+      {
+       "snap": {
+        "money": 20874.77,
+        "net": 249.221,
+        "inc": 259.17,
+        "risk": 14.6,
+        "p": 3,
+        "pend": 3.93,
+        "power": 2542.8,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         20.24,
+         18.19,
+         18.86
+        ]
+       },
+       "type": "snapshot",
+       "t": 184.34,
+       "rt": 74761
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.640546623205843,
+       "steady": false,
+       "t": 188.52,
+       "rt": 75311
+      },
+      {
+       "type": "release",
+       "g": 5.72309297458172,
+       "b": 1.2926064098229537,
+       "cash": 4020.057638805779,
+       "auto": false,
+       "t": 190.8,
+       "rt": 75639
+      },
+      {
+       "snap": {
+        "money": 27449.38,
+        "net": 249.221,
+        "inc": 259.17,
+        "risk": 15.5,
+        "p": 8.72,
+        "pend": 0.29,
+        "power": 2542.8,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         24.88,
+         18.19,
+         18.86
+        ]
+       },
+       "type": "snapshot",
+       "t": 194.59,
+       "rt": 76110
+      },
+      {
+       "k": "data",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 16842.14,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 198.79,
+       "rt": 76679
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.625643058883011,
+       "steady": false,
+       "t": 203.32,
+       "rt": 77258
+      },
+      {
+       "k": "gpu",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 678.98,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 204.08,
+       "rt": 77405
+      },
+      {
+       "snap": {
+        "money": 866.68,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 16.5,
+        "p": 8.72,
+        "pend": 1.28,
+        "power": 5456.5,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         24.88,
+         24.81,
+         18.86
+        ]
+       },
+       "type": "snapshot",
+       "t": 204.84,
+       "rt": 77458
+      },
+      {
+       "name": "光刻胶断供",
+       "option": "联合采购",
+       "idx": 0,
+       "riskBefore": 17.3,
+       "riskAfter": 17.3,
+       "type": "event_choice",
+       "t": 209.04,
+       "rt": 87258
+      },
+      {
+       "snap": {
+        "money": 2712.87,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 18.4,
+        "p": 8.72,
+        "pend": 2.97,
+        "power": 5456.5,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         24.88,
+         24.81,
+         18.86
+        ]
+       },
+       "type": "snapshot",
+       "t": 215.12,
+       "rt": 88011
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 6.384957463814924,
+       "steady": false,
+       "t": 221.94,
+       "rt": 88909
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇸🇬 鱼尾狮",
+       "t": 221.94,
+       "rt": 88909
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.114560524910638,
+       "steady": false,
+       "t": 223.46,
+       "rt": 89108
+      },
+      {
+       "snap": {
+        "money": 5244.92,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 20.3,
+        "p": 8.72,
+        "pend": 4.65,
+        "power": 5456.5,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.99,
+         24.81,
+         25.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 225.38,
+       "rt": 89361
+      },
+      {
+       "snap": {
+        "money": 7770.97,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 22.3,
+        "p": 8.72,
+        "pend": 6.32,
+        "power": 5456.5,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.99,
+         24.81,
+         25.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 235.62,
+       "rt": 90708
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.647542363942832,
+       "steady": false,
+       "t": 237.9,
+       "rt": 91008
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "r3",
+        "b13",
+        "b9"
+       ],
+       "picked": "r3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 240.01,
+       "rt": 98932
+      },
+      {
+       "snap": {
+        "money": 10253.05,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 24.1,
+        "p": 8.72,
+        "pend": 8.02,
+        "power": 5783.9,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.99,
+         30.46,
+         25.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 245.68,
+       "rt": 99658
+      },
+      {
+       "type": "release",
+       "g": 13.228208043337178,
+       "b": 1.4895953645813276,
+       "cash": 4618.6841581769095,
+       "auto": false,
+       "t": 250.62,
+       "rt": 100323
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.174070603689578,
+       "steady": false,
+       "t": 253.66,
+       "rt": 100708
+      },
+      {
+       "snap": {
+        "money": 17408.85,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 26.1,
+        "p": 21.95,
+        "pend": 0.93,
+        "power": 5783.9,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.99,
+         30.46,
+         30.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 255.97,
+       "rt": 101011
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.625018326191562,
+       "steady": false,
+       "t": 258.63,
+       "rt": 101362
+      },
+      {
+       "name": "越狱丑闻",
+       "option": "公开修复",
+       "idx": 0,
+       "riskBefore": 27.6,
+       "riskAfter": 19.6,
+       "type": "event_choice",
+       "t": 263.95,
+       "rt": 108723
+      },
+      {
+       "snap": {
+        "money": 19249.6,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 20,
+        "p": 21.95,
+        "pend": 2.71,
+        "power": 5783.9,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         37.62,
+         30.46,
+         30.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 266.23,
+       "rt": 109011
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.208005293337711,
+       "steady": false,
+       "t": 267.75,
+       "rt": 109212
+      },
+      {
+       "snap": {
+        "money": 21780.9,
+        "net": 246.734,
+        "inc": 259.17,
+        "risk": 21.9,
+        "p": 21.95,
+        "pend": 4.49,
+        "power": 5783.9,
+        "bal": 0.876,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         37.62,
+         35.67,
+         30.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 276.49,
+       "rt": 110361
+      },
+      {
+       "k": "lab",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 916.12,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 278.39,
+       "rt": 110647
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.202259631405531,
+       "steady": false,
+       "t": 283.68,
+       "rt": 111308
+      },
+      {
+       "snap": {
+        "money": 2962.49,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 23.2,
+        "p": 21.95,
+        "pend": 7.13,
+        "power": 9229.1,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         37.62,
+         35.67,
+         35.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 286.72,
+       "rt": 111708
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 7.6091238607661635,
+       "steady": false,
+       "t": 296.24,
+       "rt": 112961
+      },
+      {
+       "snap": {
+        "money": 5486.92,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 24.3,
+        "p": 21.95,
+        "pend": 9.97,
+        "power": 9229.1,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         45.23,
+         35.67,
+         35.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 297,
+       "rt": 113061
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "k4",
+        "b9",
+        "c2"
+       ],
+       "picked": "c2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 300.05,
+       "rt": 119007
+      },
+      {
+       "snap": {
+        "money": 8014.14,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 25.4,
+        "p": 21.95,
+        "pend": 13.13,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         45.23,
+         43.01,
+         35.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 307.3,
+       "rt": 119912
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 7.339285765899309,
+       "steady": false,
+       "t": 307.3,
+       "rt": 119912
+      },
+      {
+       "name": "镓锗出口管制",
+       "option": "走第三国渠道",
+       "idx": 0,
+       "riskBefore": 26.1,
+       "riskAfter": 32.1,
+       "type": "event_choice",
+       "t": 313.17,
+       "rt": 128490
+      },
+      {
+       "snap": {
+        "money": 9963.6,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 32.5,
+        "p": 21.95,
+        "pend": 16.33,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         45.23,
+         43.01,
+         35.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 317.35,
+       "rt": 129012
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 6.375182892281979,
+       "steady": false,
+       "t": 318.11,
+       "rt": 129111
+      },
+      {
+       "snap": {
+        "money": 12482.24,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 33.6,
+        "p": 21.95,
+        "pend": 19.6,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         45.23,
+         43.01,
+         42
+        ]
+       },
+       "type": "snapshot",
+       "t": 327.61,
+       "rt": 130361
+      },
+      {
+       "snap": {
+        "money": 15001.44,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 34.7,
+        "p": 21.95,
+        "pend": 22.87,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         45.23,
+         43.01,
+         42
+        ]
+       },
+       "type": "snapshot",
+       "t": 337.87,
+       "rt": 131711
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.155502366740638,
+       "steady": false,
+       "t": 339.77,
+       "rt": 131962
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 9.917705529186708,
+       "steady": false,
+       "t": 341.67,
+       "rt": 132211
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 341.67,
+       "rt": 132211
+      },
+      {
+       "snap": {
+        "money": 17518.77,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 35.8,
+        "p": 21.95,
+        "pend": 26.14,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         55.14,
+         43.01,
+         46.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 348.12,
+       "rt": 133061
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 8.814584144256008,
+       "steady": false,
+       "t": 351.17,
+       "rt": 133462
+      },
+      {
+       "snap": {
+        "money": 20032.94,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 36.9,
+        "p": 21.95,
+        "pend": 29.41,
+        "power": 10628.7,
+        "bal": 1,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         55.14,
+         51.82,
+         46.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 358.36,
+       "rt": 134408
+      },
+      {
+       "type": "release",
+       "g": 40.43246922495885,
+       "b": 1.3636137137840967,
+       "cash": 4240.893194417092,
+       "auto": false,
+       "t": 359.12,
+       "rt": 134524
+      },
+      {
+       "name": "光模块降价",
+       "option": "趁低价扩容",
+       "idx": 0,
+       "riskBefore": 37.1,
+       "riskAfter": 37.1,
+       "type": "event_choice",
+       "t": 359.72,
+       "rt": 141798
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "c5",
+        "b4",
+        "c7"
+       ],
+       "picked": "c7",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.1,
+       "rt": 149015
+      },
+      {
+       "snap": {
+        "money": 26233.64,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 18,
+        "p": 62.38,
+        "pend": 3.46,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         55.14,
+         51.82,
+         46.15
+        ]
+       },
+       "type": "snapshot",
+       "t": 368.45,
+       "rt": 150111
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.989400452924424,
+       "steady": false,
+       "t": 369.21,
+       "rt": 150211
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 8.854101400213056,
+       "steady": false,
+       "t": 377.19,
+       "rt": 151261
+      },
+      {
+       "snap": {
+        "money": 28752.66,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 19.1,
+        "p": 62.38,
+        "pend": 7.32,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         64,
+         51.82,
+         52.14
+        ]
+       },
+       "type": "snapshot",
+       "t": 378.71,
+       "rt": 151461
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 7.041127929304201,
+       "steady": false,
+       "t": 384.03,
+       "rt": 152161
+      },
+      {
+       "snap": {
+        "money": 31272.04,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 20.2,
+        "p": 62.38,
+        "pend": 11.18,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         64,
+         58.86,
+         52.14
+        ]
+       },
+       "type": "snapshot",
+       "t": 388.98,
+       "rt": 152812
+      },
+      {
+       "snap": {
+        "money": 33790.69,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 21.3,
+        "p": 62.38,
+        "pend": 15.04,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         64,
+         58.86,
+         52.14
+        ]
+       },
+       "type": "snapshot",
+       "t": 399.23,
+       "rt": 154161
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 7.31876513069859,
+       "steady": false,
+       "t": 403.8,
+       "rt": 154762
+      },
+      {
+       "type": "release",
+       "g": 23.035612714425273,
+       "b": 1.3179936979174924,
+       "cash": 3182.0720832866637,
+       "auto": false,
+       "t": 405.7,
+       "rt": 155049
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 1,
+       "t": 405.7,
+       "rt": 155049
+      },
+      {
+       "name": "DDoS 攻击",
+       "option": "买高防服务",
+       "idx": 0,
+       "riskBefore": 12.1,
+       "riskAfter": 12.1,
+       "type": "event_choice",
+       "t": 406.08,
+       "rt": 161582
+      },
+      {
+       "snap": {
+        "money": 38627.13,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 12.5,
+        "p": 85.42,
+        "pend": 1.43,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         64,
+         58.86,
+         59.46
+        ]
+       },
+       "type": "snapshot",
+       "t": 409.49,
+       "rt": 162010
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 1.7822443228702893,
+       "steady": false,
+       "t": 412.54,
+       "rt": 162411
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 2.3929834179947393,
+       "steady": false,
+       "t": 416.34,
+       "rt": 162911
+      },
+      {
+       "snap": {
+        "money": 41147.07,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 13.6,
+        "p": 85.42,
+        "pend": 5.29,
+        "power": 12545.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.78,
+         61.26,
+         59.46
+        ]
+       },
+       "type": "snapshot",
+       "t": 419.75,
+       "rt": 163361
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "c9",
+        "r4",
+        "b6"
+       ],
+       "picked": "b6",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.14,
+       "rt": 170174
+      },
+      {
+       "snap": {
+        "money": 43665.34,
+        "net": 245.518,
+        "inc": 259.17,
+        "risk": 14.7,
+        "p": 85.42,
+        "pend": 9.72,
+        "power": 14455.4,
+        "bal": 0.981,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.78,
+         61.26,
+         59.46
+        ]
+       },
+       "type": "snapshot",
+       "t": 430.01,
+       "rt": 171461
+      },
+      {
+       "type": "release",
+       "g": 14.626408608313724,
+       "b": 1.3987664583319173,
+       "cash": 1886.5539492753028,
+       "auto": true,
+       "t": 431.72,
+       "rt": 171711
+      },
+      {
+       "why": "win",
+       "type": "level_end",
+       "t": 431.72,
+       "rt": 171712
+      },
+      {
+       "offered": [
+        "p3",
+        "p10",
+        "p6"
+       ],
+       "picked": "p10",
+       "type": "perk_pick",
+       "t": 431.72,
+       "rt": 182140
+      }
+     ],
+     "result": {
+      "why": "win",
+      "ending": "biz",
+      "title": "商业帝国",
+      "t": 431.72,
+      "rels": 5,
+      "nodes": [
+       2,
+       0,
+       "me"
+      ],
+      "picks": [
+       "a10",
+       "a9",
+       "k3",
+       "r3",
+       "c2",
+       "c7",
+       "b6"
+      ],
+      "incidents": [],
+      "crises": 0,
+      "skips": 0,
+      "snap": {
+       "money": 45970.98,
+       "net": 245.518,
+       "inc": 259.17,
+       "risk": 14.9,
+       "p": 100,
+       "pend": 0,
+       "power": 14455.4,
+       "bal": 0.981,
+       "b": {
+        "gpu": 50,
+        "data": 50,
+        "lab": 50,
+        "prod": 30
+       },
+       "rv": [
+        65.78,
+        61.26,
+        59.46
+       ]
+      }
+     }
+    },
+    {
+     "mode": "ch",
+     "ch": "surface",
+     "level": 3,
+     "dailyKey": null,
+     "founder": "f0",
+     "diff": 0,
+     "mod": "wave",
+     "mod2": null,
+     "perks": [
+      "p9",
+      "p10"
+     ],
+     "rivals": [
+      "🇺🇸 星门 AI",
+      "🇰🇷 韩光 AI",
+      "🇸🇬 鱼尾狮"
+     ],
+     "tech": {},
+     "seed": 2051641027,
+     "newGameOpt": {
+      "level": 3,
+      "ch": "surface",
+      "tech": {
+       "prog": 1,
+       "cash": 1
+      },
+      "perks": [
+       "p9",
+       "p10"
+      ],
+      "founder": "f0",
+      "diff": 0,
+      "mod": "wave",
+      "mod2": null,
+      "boss": false,
+      "rivals": [
+       2,
+       7,
+       13
+      ],
+      "locked": [
+       "r2",
+       "r10",
+       "r5",
+       "k5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 200,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 10.8,
+        "bal": 0.939,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 214.58,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 10.8,
+        "bal": 0.939,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.06,
+       "rt": 1755
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 2.133054479360036,
+       "steady": false,
+       "t": 19.18,
+       "rt": 2955
+      },
+      {
+       "snap": {
+        "money": 229.46,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 10.8,
+        "bal": 0.939,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.13,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.32,
+       "rt": 3105
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 1.89912409452755,
+       "steady": false,
+       "t": 20.7,
+       "rt": 3155
+      },
+      {
+       "snap": {
+        "money": 244.34,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 10.8,
+        "bal": 0.939,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.13,
+         0,
+         1.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.58,
+       "rt": 4455
+      },
+      {
+       "kind": "tap",
+       "score": 0.467,
+       "type": "minigame",
+       "t": 40.08,
+       "rt": 31597
+      },
+      {
+       "name": "越狱丑闻",
+       "option": "🎮 亲自带队修补",
+       "idx": 2,
+       "mgScore": 0.467,
+       "riskBefore": 5.1,
+       "riskAfter": 1.4,
+       "type": "event_choice",
+       "t": 40.08,
+       "rt": 31597
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.257773548839146,
+       "steady": false,
+       "t": 40.46,
+       "rt": 31606
+      },
+      {
+       "snap": {
+        "money": 254.94,
+        "net": 1.45,
+        "inc": 1.99,
+        "risk": 1.4,
+        "p": 0,
+        "pend": 0.01,
+        "power": 10.8,
+        "bal": 0.939,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.13,
+         4.26,
+         1.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.84,
+       "rt": 31655
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 2.7912339825546253,
+       "steady": false,
+       "t": 41.98,
+       "rt": 31805
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 162.1,
+       "type": "build",
+       "t": 43.12,
+       "rt": 31970
+      },
+      {
+       "snap": {
+        "money": 159.88,
+        "net": -0.278,
+        "inc": 1.99,
+        "risk": 1.8,
+        "p": 0,
+        "pend": 0.02,
+        "power": 22.7,
+        "bal": 0.45,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         4.92,
+         4.26,
+         1.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 51.1,
+       "rt": 33005
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 3.6027881899134875,
+       "steady": false,
+       "t": 55.66,
+       "rt": 33605
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "a6",
+        "r3",
+        "a4",
+        "a9"
+       ],
+       "picked": "r3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.03,
+       "rt": 35156
+      },
+      {
+       "snap": {
+        "money": 157.08,
+        "net": -0.278,
+        "inc": 1.99,
+        "risk": 2.2,
+        "p": 0,
+        "pend": 0.03,
+        "power": 24.1,
+        "bal": 0.45,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         4.92,
+         4.26,
+         5.5
+        ]
+       },
+       "type": "snapshot",
+       "t": 61.16,
+       "rt": 35305
+      },
+      {
+       "snap": {
+        "money": 154.23,
+        "net": -0.278,
+        "inc": 1.99,
+        "risk": 2.7,
+        "p": 0,
+        "pend": 0.03,
+        "power": 24.1,
+        "bal": 0.45,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         4.92,
+         4.26,
+         5.5
+        ]
+       },
+       "type": "snapshot",
+       "t": 71.42,
+       "rt": 36655
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.548721827690519,
+       "steady": false,
+       "t": 75.98,
+       "rt": 37255
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.623188688498033,
+       "steady": false,
+       "t": 78.64,
+       "rt": 37605
+      },
+      {
+       "snap": {
+        "money": 151.38,
+        "net": -0.278,
+        "inc": 1.99,
+        "risk": 3.2,
+        "p": 0,
+        "pend": 0.04,
+        "power": 24.1,
+        "bal": 0.45,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         9.47,
+         8.88,
+         5.5
+        ]
+       },
+       "type": "snapshot",
+       "t": 81.68,
+       "rt": 38005
+      },
+      {
+       "snap": {
+        "money": 148.53,
+        "net": -0.278,
+        "inc": 1.99,
+        "risk": 3.7,
+        "p": 0,
+        "pend": 0.05,
+        "power": 24.1,
+        "bal": 0.45,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         9.47,
+         8.88,
+         5.5
+        ]
+       },
+       "type": "snapshot",
+       "t": 91.94,
+       "rt": 39355
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.296133638441479,
+       "steady": false,
+       "t": 93.08,
+       "rt": 39505
+      },
+      {
+       "name": "黑客松爆满",
+       "option": "收购最佳作品",
+       "idx": 1,
+       "riskBefore": 4,
+       "riskAfter": 4,
+       "type": "event_choice",
+       "t": 97.45,
+       "rt": 55473
+      },
+      {
+       "snap": {
+        "money": 152.5,
+        "net": 1.204,
+        "inc": 3.53,
+        "risk": 4.2,
+        "p": 0,
+        "pend": 0.06,
+        "power": 24.1,
+        "bal": 0.454,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         9.47,
+         8.88,
+         9.8
+        ]
+       },
+       "type": "snapshot",
+       "t": 102.02,
+       "rt": 56056
+      },
+      {
+       "k": "prod",
+       "n": 8,
+       "count": 10,
+       "moneyAfter": 21.62,
+       "type": "build",
+       "t": 104.29,
+       "rt": 56365
+      },
+      {
+       "snap": {
+        "money": 249.5,
+        "net": 28.55,
+        "inc": 31.25,
+        "risk": 4.8,
+        "p": 0,
+        "pend": 0.06,
+        "power": 23.7,
+        "bal": 0.506,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         9.47,
+         8.88,
+         9.8
+        ]
+       },
+       "type": "snapshot",
+       "t": 112.27,
+       "rt": 57405
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.62519959049301,
+       "steady": false,
+       "t": 112.65,
+       "rt": 57455
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 217.92,
+       "type": "build",
+       "t": 113.41,
+       "rt": 57587
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.765153057520758,
+       "steady": false,
+       "t": 114.56,
+       "rt": 57705
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 271.2,
+       "type": "build",
+       "t": 118.36,
+       "rt": 58210
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a4",
+        "r9",
+        "a5",
+        "a2"
+       ],
+       "picked": "a4",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.07,
+       "rt": 65834
+      },
+      {
+       "snap": {
+        "money": 377.6,
+        "net": 26.66,
+        "inc": 31.25,
+        "risk": 5.3,
+        "p": 0,
+        "pend": 0.1,
+        "power": 215.1,
+        "bal": 0.975,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         15.24,
+         13.51,
+         9.8
+        ]
+       },
+       "type": "snapshot",
+       "t": 122.35,
+       "rt": 66105
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 524.05,
+       "trig": {
+        "dm": 184.08,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 129.57,
+       "rt": 67067
+      },
+      {
+       "snap": {
+        "money": 603.52,
+        "net": 26.103,
+        "inc": 31.25,
+        "risk": 5.6,
+        "p": 0,
+        "pend": 0.17,
+        "power": 283.6,
+        "bal": 0.677,
+        "b": {
+         "gpu": 10,
+         "data": 20,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         15.24,
+         13.51,
+         9.8
+        ]
+       },
+       "type": "snapshot",
+       "t": 132.61,
+       "rt": 67456
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 298.01,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 134.13,
+       "rt": 67687
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 5.411847578525552,
+       "steady": false,
+       "t": 134.89,
+       "rt": 67756
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 90.49,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 139.07,
+       "rt": 68310
+      },
+      {
+       "snap": {
+        "money": 180.91,
+        "net": 23.79,
+        "inc": 31.25,
+        "risk": 6.2,
+        "p": 0,
+        "pend": 0.37,
+        "power": 916.1,
+        "bal": 0.987,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 10
+        },
+        "rv": [
+         15.24,
+         13.51,
+         15.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 142.87,
+       "rt": 68806
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.965937183627013,
+       "steady": false,
+       "t": 144.77,
+       "rt": 69056
+      },
+      {
+       "name": "开发者大会刷屏",
+       "option": "开放 API 内测",
+       "idx": 1,
+       "riskBefore": 6.4,
+       "riskAfter": 6.4,
+       "type": "event_choice",
+       "t": 148.19,
+       "rt": 75801
+      },
+      {
+       "snap": {
+        "money": 633.33,
+        "net": 23.79,
+        "inc": 31.25,
+        "risk": 6.6,
+        "p": 0,
+        "pend": 0.65,
+        "power": 916.1,
+        "bal": 0.987,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 10
+        },
+        "rv": [
+         20.2,
+         13.51,
+         15.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 153.13,
+       "rt": 76406
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.456593600883429,
+       "steady": false,
+       "t": 155.79,
+       "rt": 76755
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 137.24,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 157.69,
+       "rt": 77011
+      },
+      {
+       "snap": {
+        "money": 797.66,
+        "net": 115.847,
+        "inc": 123.65,
+        "risk": 7.2,
+        "p": 0,
+        "pend": 0.92,
+        "power": 881,
+        "bal": 0.981,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         20.2,
+         19.96,
+         15.21
+        ]
+       },
+       "type": "snapshot",
+       "t": 163.39,
+       "rt": 77756
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.691435181196596,
+       "steady": false,
+       "t": 167.58,
+       "rt": 78306
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 1125.95,
+       "trig": {
+        "dm": 624.87,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 167.58,
+       "rt": 78307
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 480.79,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 172.13,
+       "rt": 78925
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.94276087089446,
+       "steady": false,
+       "t": 172.9,
+       "rt": 79007
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 172.9,
+       "rt": 79007
+      },
+      {
+       "snap": {
+        "money": 655.36,
+        "net": 114.56,
+        "inc": 123.65,
+        "risk": 7.8,
+        "p": 0,
+        "pend": 1.27,
+        "power": 1777.5,
+        "bal": 0.858,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         25.15,
+         19.96,
+         19.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 173.66,
+       "rt": 79107
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "b1",
+        "r7",
+        "b4",
+        "r9"
+       ],
+       "picked": "b4",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.12,
+       "rt": 86701
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 4.363914953553401,
+       "steady": false,
+       "t": 182.41,
+       "rt": 86957
+      },
+      {
+       "snap": {
+        "money": 1832.3,
+        "net": 114.56,
+        "inc": 123.65,
+        "risk": 9,
+        "p": 0,
+        "pend": 1.87,
+        "power": 2219.4,
+        "bal": 0.855,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         25.15,
+         24.33,
+         19.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 183.93,
+       "rt": 87156
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 827.29,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 185.83,
+       "rt": 87417
+      },
+      {
+       "type": "release",
+       "g": 3.420175999919797,
+       "b": 1.365274579255551,
+       "cash": 2025.7944206993864,
+       "auto": false,
+       "t": 190.77,
+       "rt": 88074
+      },
+      {
+       "snap": {
+        "money": 3805.02,
+        "net": 113.93,
+        "inc": 123.65,
+        "risk": 9.7,
+        "p": 3.42,
+        "pend": 0.35,
+        "power": 3444.5,
+        "bal": 0.991,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 20
+        },
+        "rv": [
+         25.15,
+         24.33,
+         19.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 194.19,
+       "rt": 88506
+      },
+      {
+       "type": "release",
+       "g": 0.5101705993930293,
+       "b": 1.3,
+       "cash": 122.09290027708973,
+       "auto": false,
+       "t": 194.57,
+       "rt": 88561
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 4.170459489716195,
+       "steady": false,
+       "t": 194.95,
+       "rt": 88607
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.011319851599498,
+       "steady": false,
+       "t": 197.99,
+       "rt": 89006
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 2563.62,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 203.69,
+       "rt": 89792
+      },
+      {
+       "snap": {
+        "money": 2841.13,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 10.5,
+        "p": 3.93,
+        "pend": 1.02,
+        "power": 3379.3,
+        "bal": 0.989,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.16,
+         24.33,
+         24.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 204.46,
+       "rt": 89857
+      },
+      {
+       "name": "机房过热",
+       "option": "临时加装空调",
+       "idx": 1,
+       "riskBefore": 11.1,
+       "riskAfter": 11.1,
+       "type": "event_choice",
+       "t": 211.48,
+       "rt": 96652
+      },
+      {
+       "snap": {
+        "money": 5479.59,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 11.4,
+        "p": 3.93,
+        "pend": 2.04,
+        "power": 3379.3,
+        "bal": 0.989,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         30.16,
+         24.33,
+         24.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 214.52,
+       "rt": 97007
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.85000480692236,
+       "steady": false,
+       "t": 220.98,
+       "rt": 97856
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.172779535711344,
+       "steady": false,
+       "t": 222.5,
+       "rt": 98057
+      },
+      {
+       "snap": {
+        "money": 9173.68,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 12.3,
+        "p": 3.93,
+        "pend": 3.08,
+        "power": 3379.3,
+        "bal": 0.989,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         35.33,
+         31.18,
+         24.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 224.78,
+       "rt": 98356
+      },
+      {
+       "snap": {
+        "money": 12868.59,
+        "net": 360.101,
+        "inc": 370.05,
+        "risk": 13.2,
+        "p": 3.93,
+        "pend": 4.12,
+        "power": 3379.3,
+        "bal": 0.989,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         35.33,
+         31.18,
+         24.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 235.04,
+       "rt": 99706
+      },
+      {
+       "k": "data",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 11496.88,
+       "trig": {
+        "dm": 9321.61,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 237.7,
+       "rt": 100066
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "b5",
+        "b12",
+        "a1",
+        "k2"
+       ],
+       "picked": "b12",
+       "skip": false,
+       "type": "card_pick",
+       "t": 240.18,
+       "rt": 108527
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 8.017446353314563,
+       "steady": false,
+       "t": 242.83,
+       "rt": 108856
+      },
+      {
+       "snap": {
+        "money": 28964.5,
+        "net": 359.383,
+        "inc": 370.05,
+        "risk": 17.1,
+        "p": 3.93,
+        "pend": 5.38,
+        "power": 4426.3,
+        "bal": 0.761,
+        "b": {
+         "gpu": 30,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         35.33,
+         31.18,
+         32.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 245.12,
+       "rt": 109157
+      },
+      {
+       "k": "gpu",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 11621.13,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 245.5,
+       "rt": 109243
+      },
+      {
+       "snap": {
+        "money": 15156.26,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 19,
+        "p": 3.93,
+        "pend": 7.53,
+        "power": 7092.8,
+        "bal": 0.835,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         35.33,
+         31.18,
+         32.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 255.38,
+       "rt": 110507
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.798151468289713,
+       "steady": false,
+       "t": 256.52,
+       "rt": 110657
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 8.169285541265925,
+       "steady": false,
+       "t": 258.8,
+       "rt": 110957
+      },
+      {
+       "snap": {
+        "money": 18824.84,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 21,
+        "p": 3.93,
+        "pend": 9.71,
+        "power": 7092.8,
+        "bal": 0.835,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         43.5,
+         37.97,
+         32.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 265.64,
+       "rt": 111857
+      },
+      {
+       "name": "先进封装告急",
+       "option": "预付两年产能",
+       "idx": 0,
+       "riskBefore": 21.1,
+       "riskAfter": 21.1,
+       "type": "event_choice",
+       "t": 266.4,
+       "rt": 118353
+      },
+      {
+       "snap": {
+        "money": 21259.91,
+        "net": 357.614,
+        "inc": 370.05,
+        "risk": 22.9,
+        "p": 3.93,
+        "pend": 11.89,
+        "power": 7092.8,
+        "bal": 0.835,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         43.5,
+         37.97,
+         32.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 275.9,
+       "rt": 119557
+      },
+      {
+       "k": "lab",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 1149.38,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 279.32,
+       "rt": 120026
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 6.778452955184089,
+       "steady": false,
+       "t": 280.09,
+       "rt": 120108
+      },
+      {
+       "snap": {
+        "money": 3588.22,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 24.3,
+        "p": 3.93,
+        "pend": 14.99,
+        "power": 11545.3,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         43.5,
+         37.97,
+         38.87
+        ]
+       },
+       "type": "snapshot",
+       "t": 286.16,
+       "rt": 120907
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 6.687123582405602,
+       "steady": false,
+       "t": 289.2,
+       "rt": 121308
+      },
+      {
+       "snap": {
+        "money": 7243.51,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 25.4,
+        "p": 3.93,
+        "pend": 18.54,
+        "power": 11545.3,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         43.5,
+         44.66,
+         38.87
+        ]
+       },
+       "type": "snapshot",
+       "t": 296.42,
+       "rt": 122257
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 9.871537119464495,
+       "steady": false,
+       "t": 299.46,
+       "rt": 122657
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 299.46,
+       "rt": 122658
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "c8",
+        "k3",
+        "b11",
+        "b5"
+       ],
+       "picked": "c8",
+       "skip": false,
+       "type": "card_pick",
+       "t": 300.03,
+       "rt": 129186
+      },
+      {
+       "type": "release",
+       "g": 29.945673584841103,
+       "b": 1.3632070878065967,
+       "cash": 6053.457394113972,
+       "auto": false,
+       "t": 305.73,
+       "rt": 129908
+      },
+      {
+       "snap": {
+        "money": 16886.84,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 26.1,
+        "p": 33.88,
+        "pend": 0.29,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         53.37,
+         44.66,
+         38.87
+        ]
+       },
+       "type": "snapshot",
+       "t": 306.49,
+       "rt": 130007
+      },
+      {
+       "type": "release",
+       "g": 1.693908576599037,
+       "b": 1.3,
+       "cash": 329.0484599999851,
+       "auto": false,
+       "t": 309.15,
+       "rt": 130394
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 6.923563100384436,
+       "steady": false,
+       "t": 315.61,
+       "rt": 131207
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 5.877262467453475,
+       "steady": false,
+       "t": 316.37,
+       "rt": 131308
+      },
+      {
+       "snap": {
+        "money": 20872.54,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 26.5,
+        "p": 35.57,
+        "pend": 2.9,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         53.37,
+         50.54,
+         45.79
+        ]
+       },
+       "type": "snapshot",
+       "t": 316.75,
+       "rt": 131357
+      },
+      {
+       "name": "开源社区爆款",
+       "option": "请社区帮忙测试",
+       "idx": 1,
+       "riskBefore": 26.6,
+       "riskAfter": 16.6,
+       "type": "event_choice",
+       "t": 318.84,
+       "rt": 137766
+      },
+      {
+       "snap": {
+        "money": 24458.62,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 17,
+        "p": 35.57,
+        "pend": 6.73,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         53.37,
+         50.54,
+         45.79
+        ]
+       },
+       "type": "snapshot",
+       "t": 326.81,
+       "rt": 138805
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 7.753149636103076,
+       "steady": false,
+       "t": 327.58,
+       "rt": 138907
+      },
+      {
+       "snap": {
+        "money": 28119.6,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 17.5,
+        "p": 35.57,
+        "pend": 10.64,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         61.12,
+         50.54,
+         45.79
+        ]
+       },
+       "type": "snapshot",
+       "t": 337.09,
+       "rt": 140157
+      },
+      {
+       "snap": {
+        "money": 31775.43,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 18,
+        "p": 35.57,
+        "pend": 14.55,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         61.12,
+         50.54,
+         45.79
+        ]
+       },
+       "type": "snapshot",
+       "t": 347.34,
+       "rt": 141507
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 7.229286691561818,
+       "steady": false,
+       "t": 348.1,
+       "rt": 141607
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 8.271240551667157,
+       "steady": false,
+       "t": 355.32,
+       "rt": 142557
+      },
+      {
+       "snap": {
+        "money": 35432.07,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 18.4,
+        "p": 35.57,
+        "pend": 18.46,
+        "power": 12699.9,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         61.12,
+         57.77,
+         54.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 357.6,
+       "rt": 142857
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "r8",
+        "b2",
+        "b8",
+        "b3"
+       ],
+       "picked": "b2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.07,
+       "rt": 149694
+      },
+      {
+       "name": "冷却液停产",
+       "option": "囤一批冷却液",
+       "idx": 0,
+       "riskBefore": 19,
+       "riskAfter": 19,
+       "type": "event_choice",
+       "t": 364.25,
+       "rt": 156658
+      },
+      {
+       "snap": {
+        "money": 38031.22,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 19.5,
+        "p": 35.57,
+        "pend": 22.87,
+        "power": 15239.8,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         61.12,
+         57.77,
+         54.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 367.66,
+       "rt": 157106
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 12.966923987471707,
+       "steady": false,
+       "t": 372.22,
+       "rt": 157706
+      },
+      {
+       "snap": {
+        "money": 41687.86,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 20.7,
+        "p": 35.57,
+        "pend": 27.56,
+        "power": 15239.8,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         74.09,
+         57.77,
+         54.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 377.92,
+       "rt": 158457
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 8.183041091357833,
+       "steady": false,
+       "t": 382.1,
+       "rt": 159006
+      },
+      {
+       "snap": {
+        "money": 45343.69,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 21.9,
+        "p": 35.57,
+        "pend": 32.25,
+        "power": 15239.8,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         74.09,
+         65.95,
+         54.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 388.18,
+       "rt": 159806
+      },
+      {
+       "snap": {
+        "money": 48999.53,
+        "net": 356.398,
+        "inc": 370.05,
+        "risk": 23.2,
+        "p": 35.57,
+        "pend": 36.94,
+        "power": 15239.8,
+        "bal": 0.992,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         74.09,
+         65.95,
+         54.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 398.44,
+       "rt": 161156
+      },
+      {
+       "type": "rival_release",
+       "r": "🇸🇬 鱼尾狮",
+       "g": 9.660429108109774,
+       "steady": false,
+       "t": 398.83,
+       "rt": 161207
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 11.055136449779408,
+       "steady": false,
+       "t": 407.56,
+       "rt": 162356
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 407.56,
+       "rt": 162356
+      },
+      {
+       "k": "prod",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 2463.72,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 407.94,
+       "rt": 162416
+      },
+      {
+       "snap": {
+        "money": 3392.45,
+        "net": 1218.356,
+        "inc": 1232.45,
+        "risk": 24.4,
+        "p": 35.57,
+        "pend": 41.63,
+        "power": 15023.8,
+        "bal": 0.991,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         85.15,
+         65.95,
+         63.72
+        ]
+       },
+       "type": "snapshot",
+       "t": 408.71,
+       "rt": 162507
+      },
+      {
+       "type": "rival_release",
+       "r": "🇰🇷 韩光 AI",
+       "g": 8.395513903353434,
+       "steady": false,
+       "t": 415.17,
+       "rt": 163358
+      },
+      {
+       "type": "release",
+       "g": 59.02529390883513,
+       "b": 1.3,
+       "cash": 19226.22,
+       "auto": false,
+       "t": 417.08,
+       "rt": 163637
+      },
+      {
+       "name": "电力短缺",
+       "option": "购买绿电",
+       "idx": 0,
+       "riskBefore": 25.9,
+       "riskAfter": 25.9,
+       "type": "event_choice",
+       "t": 417.46,
+       "rt": 169337
+      },
+      {
+       "snap": {
+        "money": 31022.87,
+        "net": 1218.356,
+        "inc": 1232.45,
+        "risk": 26.1,
+        "p": 94.6,
+        "pend": 0.86,
+        "power": 15023.8,
+        "bal": 0.991,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         85.15,
+         74.35,
+         63.72
+        ]
+       },
+       "type": "snapshot",
+       "t": 418.98,
+       "rt": 169507
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "k4",
+        "b6",
+        "c3",
+        "c6"
+       ],
+       "picked": "c6",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.12,
+       "rt": 174486
+      },
+      {
+       "type": "release",
+       "g": 5.440747460673693,
+       "b": 1.3,
+       "cash": 2308.68449759992,
+       "auto": true,
+       "t": 424.28,
+       "rt": 175006
+      },
+      {
+       "why": "win",
+       "type": "level_end",
+       "t": 424.28,
+       "rt": 175007
+      }
+     ],
+     "result": {
+      "why": "win",
+      "ending": "eff",
+      "title": "以小博大",
+      "t": 424.28,
+      "rels": 6,
+      "nodes": [
+       0,
+       0,
+       0
+      ],
+      "picks": [
+       "r3",
+       "a4",
+       "b4",
+       "b12",
+       "c8",
+       "b2",
+       "c6"
+      ],
+      "incidents": [],
+      "crises": 0,
+      "skips": 0,
+      "snap": {
+       "money": 39795.62,
+       "net": 1218.356,
+       "inc": 1232.45,
+       "risk": 27,
+       "p": 100,
+       "pend": 0,
+       "power": 22535.7,
+       "bal": 0.991,
+       "b": {
+        "gpu": 50,
+        "data": 50,
+        "lab": 50,
+        "prod": 50
+       },
+       "rv": [
+        85.15,
+        74.35,
+        63.72
+       ]
+      }
+     }
+    },
+    {
+     "mode": "daily",
+     "ch": "sea",
+     "level": 1,
+     "dailyKey": "2026-12-15",
+     "founder": "f1",
+     "diff": 1,
+     "mod": "migr",
+     "mod2": null,
+     "perks": [
+      "p6",
+      "p7"
+     ],
+     "rivals": [
+      "🇺🇸 前沿纪元",
+      "🇫🇷 流明 AI",
+      "🇦🇪 蜃景 AI"
+     ],
+     "tech": {},
+     "seed": 367859883,
+     "newGameOpt": {
+      "daily": {
+       "key": "2026-12-15",
+       "ch": "sea",
+       "founder": "f1",
+       "perks": [
+        "p6",
+        "p7"
+       ],
+       "mod": "migr",
+       "rivals": [
+        0,
+        4,
+        10
+       ],
+       "seed": 367859883,
+       "gi": 2,
+       "diff": 1,
+       "level": 1
+      }
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 130,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 142.16,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.07,
+       "rt": 2639
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 2.687001708584712,
+       "steady": false,
+       "t": 19.76,
+       "rt": 4088
+      },
+      {
+       "snap": {
+        "money": 154.33,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.69,
+         0,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.14,
+       "rt": 4139
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 2.253029776820681,
+       "steady": false,
+       "t": 20.14,
+       "rt": 4139
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 3.5230318775845664,
+       "steady": false,
+       "t": 28.12,
+       "rt": 5189
+      },
+      {
+       "type": "tide",
+       "cash": 9.79665,
+       "t": 30.02,
+       "rt": 5439
+      },
+      {
+       "snap": {
+        "money": 176.52,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.69,
+         3.52,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.4,
+       "rt": 5489
+      },
+      {
+       "name": "并网审批暂停",
+       "option": "自建燃气轮机",
+       "idx": 0,
+       "riskBefore": 5.2,
+       "riskAfter": 9.2,
+       "type": "event_choice",
+       "t": 40.09,
+       "rt": 14997
+      },
+      {
+       "snap": {
+        "money": 179.68,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 9.2,
+        "p": 0,
+        "pend": 0.02,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.69,
+         3.52,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.47,
+       "rt": 15038
+      },
+      {
+       "snap": {
+        "money": 192.08,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 9.2,
+        "p": 0,
+        "pend": 0.02,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.69,
+         3.52,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 50.73,
+       "rt": 16389
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 5.396760239856603,
+       "steady": false,
+       "t": 55.29,
+       "rt": 16989
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 4.511612133572136,
+       "steady": false,
+       "t": 60.04,
+       "rt": 17639
+      },
+      {
+       "type": "tide",
+       "cash": 9.79665,
+       "t": 60.04,
+       "rt": 17639
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "r9",
+        "a10",
+        "a1"
+       ],
+       "picked": "a10",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.04,
+       "rt": 25997
+      },
+      {
+       "snap": {
+        "money": 214.04,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 9.2,
+        "p": 0,
+        "pend": 0.02,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         8.08,
+         8.03,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 60.8,
+       "rt": 26089
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.463079332413339,
+       "steady": false,
+       "t": 63.08,
+       "rt": 26389
+      },
+      {
+       "snap": {
+        "money": 226.43,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 9.3,
+        "p": 0,
+        "pend": 0.03,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         8.08,
+         8.03,
+         7.72
+        ]
+       },
+       "type": "snapshot",
+       "t": 71.06,
+       "rt": 27438
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 4.311769864527125,
+       "steady": false,
+       "t": 80.95,
+       "rt": 28740
+      },
+      {
+       "snap": {
+        "money": 238.83,
+        "net": 1.208,
+        "inc": 1.633,
+        "risk": 9.3,
+        "p": 0,
+        "pend": 0.03,
+        "power": 12.4,
+        "bal": 0.964,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         12.4,
+         8.03,
+         7.72
+        ]
+       },
+       "type": "snapshot",
+       "t": 81.33,
+       "rt": 28789
+      },
+      {
+       "k": "prod",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 196.27,
+       "trig": {
+        "dm": 133.2,
+        "dp": 1.35,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 82.84,
+       "rt": 28995
+      },
+      {
+       "type": "tide",
+       "cash": 144.63299999999998,
+       "t": 90.06,
+       "rt": 29938
+      },
+      {
+       "snap": {
+        "money": 543.97,
+        "net": 23.249,
+        "inc": 24.105,
+        "risk": 9.6,
+        "p": 1.35,
+        "pend": 0.03,
+        "power": 0.5,
+        "bal": 0.139,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         12.4,
+         8.03,
+         7.72
+        ]
+       },
+       "type": "snapshot",
+       "t": 91.58,
+       "rt": 30138
+      },
+      {
+       "name": "冷却液停产",
+       "option": "囤一批冷却液",
+       "idx": 0,
+       "riskBefore": 9.7,
+       "riskAfter": 9.7,
+       "type": "event_choice",
+       "t": 93.67,
+       "rt": 37997
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 6.134513901755178,
+       "steady": false,
+       "t": 99,
+       "rt": 38689
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.482587900141569,
+       "steady": false,
+       "t": 101.28,
+       "rt": 38989
+      },
+      {
+       "snap": {
+        "money": 713.99,
+        "net": 23.249,
+        "inc": 24.105,
+        "risk": 9.9,
+        "p": 1.35,
+        "pend": 0.03,
+        "power": 0.5,
+        "bal": 0.139,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         12.4,
+         14.17,
+         13.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 101.66,
+       "rt": 39039
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 4.8366927454846556,
+       "steady": false,
+       "t": 107.36,
+       "rt": 39789
+      },
+      {
+       "snap": {
+        "money": 952.5,
+        "net": 23.249,
+        "inc": 24.105,
+        "risk": 10.2,
+        "p": 1.35,
+        "pend": 0.03,
+        "power": 0.5,
+        "bal": 0.139,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         17.23,
+         14.17,
+         13.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 111.92,
+       "rt": 40389
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 938.39,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 116.48,
+       "rt": 40995
+      },
+      {
+       "type": "tide",
+       "cash": 144.63299999999998,
+       "t": 120.08,
+       "rt": 41488
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a9",
+        "a4",
+        "a2"
+       ],
+       "picked": "a9",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.08,
+       "rt": 50996
+      },
+      {
+       "snap": {
+        "money": 1849,
+        "net": 22.385,
+        "inc": 24.105,
+        "risk": 10.8,
+        "p": 1.35,
+        "pend": 0.04,
+        "power": 24.8,
+        "bal": 0.481,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         17.23,
+         14.17,
+         13.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 121.98,
+       "rt": 51238
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 5.393876972384307,
+       "steady": false,
+       "t": 129.97,
+       "rt": 52289
+      },
+      {
+       "snap": {
+        "money": 2078.79,
+        "net": 22.385,
+        "inc": 24.105,
+        "risk": 11.5,
+        "p": 1.35,
+        "pend": 0.04,
+        "power": 24.8,
+        "bal": 0.481,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         17.23,
+         19.56,
+         13.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 132.25,
+       "rt": 52589
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.756871562945845,
+       "steady": false,
+       "t": 137.19,
+       "rt": 53239
+      },
+      {
+       "snap": {
+        "money": 2308.45,
+        "net": 22.385,
+        "inc": 24.105,
+        "risk": 12.3,
+        "p": 1.35,
+        "pend": 0.05,
+        "power": 24.8,
+        "bal": 0.481,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         17.23,
+         19.56,
+         18.96
+        ]
+       },
+       "type": "snapshot",
+       "t": 142.51,
+       "rt": 53939
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 2236.83,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 142.89,
+       "rt": 53995
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.519110558606864,
+       "steady": false,
+       "t": 145.17,
+       "rt": 54289
+      },
+      {
+       "type": "tide",
+       "cash": 144.63299999999998,
+       "t": 150.11,
+       "rt": 54939
+      },
+      {
+       "name": "鲸群迁徙",
+       "option": "开源这份数据",
+       "idx": 0,
+       "riskBefore": 13.1,
+       "riskAfter": 13.1,
+       "type": "event_choice",
+       "t": 152.39,
+       "rt": 63996
+      },
+      {
+       "snap": {
+        "money": 2595.67,
+        "net": 21.683,
+        "inc": 24.105,
+        "risk": 13.1,
+        "p": 1.35,
+        "pend": 0.07,
+        "power": 72.1,
+        "bal": 0.579,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         24.75,
+         19.56,
+         18.96
+        ]
+       },
+       "type": "snapshot",
+       "t": 152.77,
+       "rt": 64038
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 4.704573862590098,
+       "steady": false,
+       "t": 155.05,
+       "rt": 64338
+      },
+      {
+       "snap": {
+        "money": 2818.23,
+        "net": 21.683,
+        "inc": 24.105,
+        "risk": 13.9,
+        "p": 1.35,
+        "pend": 0.09,
+        "power": 72.1,
+        "bal": 0.579,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         24.75,
+         24.27,
+         18.96
+        ]
+       },
+       "type": "snapshot",
+       "t": 163.03,
+       "rt": 65388
+      },
+      {
+       "snap": {
+        "money": 3040.75,
+        "net": 21.683,
+        "inc": 24.105,
+        "risk": 14.6,
+        "p": 1.35,
+        "pend": 0.12,
+        "power": 72.1,
+        "bal": 0.579,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         24.75,
+         24.27,
+         25.34
+        ]
+       },
+       "type": "snapshot",
+       "t": 173.29,
+       "rt": 66739
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.388134210750005,
+       "steady": false,
+       "t": 173.29,
+       "rt": 66739
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇦🇪 蜃景 AI",
+       "t": 173.29,
+       "rt": 66739
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 3013.36,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 175.19,
+       "rt": 66994
+      },
+      {
+       "type": "tide",
+       "cash": 144.63299999999998,
+       "t": 180.13,
+       "rt": 67639
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "k2",
+        "k1",
+        "b5"
+       ],
+       "picked": "k2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.13,
+       "rt": 75996
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.755856842713535,
+       "steady": false,
+       "t": 180.89,
+       "rt": 76089
+      },
+      {
+       "snap": {
+        "money": 3329.27,
+        "net": 20.495,
+        "inc": 24.105,
+        "risk": 15.1,
+        "p": 1.35,
+        "pend": 0.18,
+        "power": 243.4,
+        "bal": 0.986,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         32.51,
+         24.27,
+         25.34
+        ]
+       },
+       "type": "snapshot",
+       "t": 183.55,
+       "rt": 76439
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 6.500125811146861,
+       "steady": false,
+       "t": 187.35,
+       "rt": 76938
+      },
+      {
+       "snap": {
+        "money": 3539.53,
+        "net": 20.495,
+        "inc": 24.105,
+        "risk": 15.5,
+        "p": 1.35,
+        "pend": 0.26,
+        "power": 243.4,
+        "bal": 0.986,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         32.51,
+         30.77,
+         25.34
+        ]
+       },
+       "type": "snapshot",
+       "t": 193.81,
+       "rt": 77789
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.385624388589813,
+       "steady": false,
+       "t": 200.27,
+       "rt": 78638
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 4028.7,
+       "trig": {
+        "dm": 906.82,
+        "dp": 3,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 202.93,
+       "rt": 78994
+      },
+      {
+       "snap": {
+        "money": 4132.43,
+        "net": 91.118,
+        "inc": 95.072,
+        "risk": 15.9,
+        "p": 4.35,
+        "pend": 0.33,
+        "power": 185.6,
+        "bal": 0.9,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         32.51,
+         30.77,
+         30.73
+        ]
+       },
+       "type": "snapshot",
+       "t": 204.06,
+       "rt": 79138
+      },
+      {
+       "name": "海底光缆被拖断",
+       "option": "租卫星链路",
+       "idx": 0,
+       "riskBefore": 15.9,
+       "riskAfter": 15.9,
+       "type": "event_choice",
+       "t": 204.26,
+       "rt": 87996
+      },
+      {
+       "type": "tide",
+       "cash": 570.432,
+       "t": 210.34,
+       "rt": 88788
+      },
+      {
+       "snap": {
+        "money": 5303.94,
+        "net": 91.118,
+        "inc": 95.072,
+        "risk": 16.6,
+        "p": 4.35,
+        "pend": 0.39,
+        "power": 185.6,
+        "bal": 0.9,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         32.51,
+         30.77,
+         30.73
+        ]
+       },
+       "type": "snapshot",
+       "t": 214.14,
+       "rt": 89289
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.953144987489008,
+       "steady": false,
+       "t": 214.52,
+       "rt": 89339
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 6.702083032370004,
+       "steady": false,
+       "t": 218.32,
+       "rt": 89839
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 5443.47,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 219.46,
+       "rt": 89996
+      },
+      {
+       "snap": {
+        "money": 5890.35,
+        "net": 90.433,
+        "inc": 95.072,
+        "risk": 17.6,
+        "p": 4.35,
+        "pend": 0.47,
+        "power": 371.5,
+        "bal": 0.866,
+        "b": {
+         "gpu": 20,
+         "data": 10,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         40.46,
+         37.47,
+         30.73
+        ]
+       },
+       "type": "snapshot",
+       "t": 224.4,
+       "rt": 90639
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.052001796916329,
+       "steady": false,
+       "t": 228.58,
+       "rt": 91189
+      },
+      {
+       "snap": {
+        "money": 6818.12,
+        "net": 90.433,
+        "inc": 95.072,
+        "risk": 18.8,
+        "p": 4.35,
+        "pend": 0.58,
+        "power": 371.5,
+        "bal": 0.866,
+        "b": {
+         "gpu": 20,
+         "data": 10,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         40.46,
+         37.47,
+         36.78
+        ]
+       },
+       "type": "snapshot",
+       "t": 234.66,
+       "rt": 91989
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 6588.02,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 234.66,
+       "rt": 91995
+      },
+      {
+       "type": "tide",
+       "cash": 570.432,
+       "t": 240.17,
+       "rt": 92739
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "r3",
+        "a3",
+        "b7"
+       ],
+       "picked": "r3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 240.17,
+       "rt": 99996
+      },
+      {
+       "snap": {
+        "money": 8063.98,
+        "net": 89.876,
+        "inc": 95.072,
+        "risk": 20,
+        "p": 4.35,
+        "pend": 0.77,
+        "power": 618.2,
+        "bal": 0.852,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         40.46,
+         37.47,
+         36.78
+        ]
+       },
+       "type": "snapshot",
+       "t": 244.73,
+       "rt": 100589
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.099248089320271,
+       "steady": false,
+       "t": 251.19,
+       "rt": 101439
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 10.112178817040459,
+       "steady": false,
+       "t": 253.85,
+       "rt": 101789
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 前沿纪元",
+       "t": 253.85,
+       "rt": 101789
+      },
+      {
+       "snap": {
+        "money": 8986.11,
+        "net": 89.876,
+        "inc": 95.072,
+        "risk": 21.2,
+        "p": 4.35,
+        "pend": 0.96,
+        "power": 618.2,
+        "bal": 0.852,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 20
+        },
+        "rv": [
+         50.57,
+         37.47,
+         41.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 254.99,
+       "rt": 101939
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 10242.79,
+       "trig": {
+        "dm": 3668.61,
+        "dp": 3,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 255.37,
+       "rt": 101994
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 8.711940096071345,
+       "steady": false,
+       "t": 255.75,
+       "rt": 102039
+      },
+      {
+       "name": "藤壶附着",
+       "option": "派潜水员清理",
+       "idx": 0,
+       "riskBefore": 21.9,
+       "riskAfter": 21.9,
+       "type": "event_choice",
+       "t": 260.12,
+       "rt": 115996
+      },
+      {
+       "snap": {
+        "money": 12283.43,
+        "net": 278.891,
+        "inc": 284.316,
+        "risk": 22.7,
+        "p": 7.35,
+        "pend": 1.13,
+        "power": 575.3,
+        "bal": 0.855,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 30
+        },
+        "rv": [
+         50.57,
+         46.18,
+         41.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 265.07,
+       "rt": 116639
+      },
+      {
+       "type": "tide",
+       "cash": 1705.8959999999997,
+       "t": 270.39,
+       "rt": 117339
+      },
+      {
+       "snap": {
+        "money": 16850.54,
+        "net": 278.891,
+        "inc": 284.316,
+        "risk": 24.2,
+        "p": 7.35,
+        "pend": 1.31,
+        "power": 575.3,
+        "bal": 0.855,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 30
+        },
+        "rv": [
+         50.57,
+         46.18,
+         41.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 275.33,
+       "rt": 117988
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 16636.2,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 275.33,
+       "rt": 117995
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 8.670419827160606,
+       "steady": false,
+       "t": 283.69,
+       "rt": 119089
+      },
+      {
+       "snap": {
+        "money": 19488.8,
+        "net": 277.949,
+        "inc": 284.316,
+        "risk": 25.3,
+        "p": 7.35,
+        "pend": 1.61,
+        "power": 972.7,
+        "bal": 0.974,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         59.24,
+         46.18,
+         41.88
+        ]
+       },
+       "type": "snapshot",
+       "t": 285.59,
+       "rt": 119339
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 9.193770015036442,
+       "steady": false,
+       "t": 289.39,
+       "rt": 119839
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 20080.35,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 290.53,
+       "rt": 119996
+      },
+      {
+       "snap": {
+        "money": 21557.9,
+        "net": 277.577,
+        "inc": 284.316,
+        "risk": 26.4,
+        "p": 7.35,
+        "pend": 1.95,
+        "power": 1260.4,
+        "bal": 0.787,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         59.24,
+         46.18,
+         51.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 295.85,
+       "rt": 120689
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 10.967610129981315,
+       "steady": false,
+       "t": 299.27,
+       "rt": 121139
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "b10",
+        "c5",
+        "r8"
+       ],
+       "picked": "b10",
+       "skip": false,
+       "type": "card_pick",
+       "t": 300.03,
+       "rt": 130996
+      },
+      {
+       "type": "tide",
+       "cash": 2642.6538,
+       "t": 300.41,
+       "rt": 131038
+      },
+      {
+       "snap": {
+        "money": 27999.3,
+        "net": 433.703,
+        "inc": 440.442,
+        "risk": 27.5,
+        "p": 7.35,
+        "pend": 2.36,
+        "power": 1386.4,
+        "bal": 0.787,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         59.24,
+         57.15,
+         51.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 306.11,
+       "rt": 131789
+      },
+      {
+       "snap": {
+        "money": 32448.1,
+        "net": 433.703,
+        "inc": 440.442,
+        "risk": 28.6,
+        "p": 7.35,
+        "pend": 2.79,
+        "power": 1386.4,
+        "bal": 0.787,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         59.24,
+         57.15,
+         51.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 316.37,
+       "rt": 133139
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 7.017747115701783,
+       "steady": false,
+       "t": 317.13,
+       "rt": 133239
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 11.401706892460522,
+       "steady": false,
+       "t": 320.55,
+       "rt": 133689
+      },
+      {
+       "name": "发现海底热泉",
+       "option": "建温差电站",
+       "idx": 0,
+       "riskBefore": 29.2,
+       "riskAfter": 29.2,
+       "type": "event_choice",
+       "t": 322.26,
+       "rt": 147996
+      },
+      {
+       "snap": {
+        "money": 36818.48,
+        "net": 434.377,
+        "inc": 440.442,
+        "risk": 29.7,
+        "p": 7.35,
+        "pend": 3.21,
+        "power": 1386.4,
+        "bal": 0.787,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         70.64,
+         64.46,
+         58.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 326.44,
+       "rt": 148539
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 7.308025018098009,
+       "steady": false,
+       "t": 326.44,
+       "rt": 148539
+      },
+      {
+       "type": "tide",
+       "cash": 2642.6538,
+       "t": 330.24,
+       "rt": 149038
+      },
+      {
+       "snap": {
+        "money": 43919.49,
+        "net": 434.377,
+        "inc": 440.442,
+        "risk": 30.8,
+        "p": 7.35,
+        "pend": 3.64,
+        "power": 1386.4,
+        "bal": 0.787,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         70.64,
+         64.46,
+         58.09
+        ]
+       },
+       "type": "snapshot",
+       "t": 336.7,
+       "rt": 149889
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 7.418736279246246,
+       "steady": false,
+       "t": 344.68,
+       "rt": 150939
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 46378.26,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 345.06,
+       "rt": 150995
+      },
+      {
+       "snap": {
+        "money": 47203.12,
+        "net": 433.965,
+        "inc": 440.442,
+        "risk": 32,
+        "p": 7.35,
+        "pend": 4.12,
+        "power": 2339.1,
+        "bal": 0.899,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         70.64,
+         64.46,
+         65.51
+        ]
+       },
+       "type": "snapshot",
+       "t": 346.96,
+       "rt": 151239
+      },
+      {
+       "snap": {
+        "money": 51654.94,
+        "net": 433.965,
+        "inc": 440.442,
+        "risk": 33.6,
+        "p": 7.35,
+        "pend": 4.84,
+        "power": 2339.1,
+        "bal": 0.899,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         70.64,
+         64.46,
+         65.51
+        ]
+       },
+       "type": "snapshot",
+       "t": 357.22,
+       "rt": 152589
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 9.201234251571078,
+       "steady": false,
+       "t": 359.12,
+       "rt": 152838
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "b3",
+        "c2",
+        "b12"
+       ],
+       "picked": "c2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.07,
+       "rt": 171996
+      },
+      {
+       "type": "tide",
+       "cash": 2642.6538,
+       "t": 360.45,
+       "rt": 172039
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 13.457034963990168,
+       "steady": false,
+       "t": 361.21,
+       "rt": 172138
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 0,
+       "r": "🇺🇸 前沿纪元",
+       "t": 361.21,
+       "rt": 172138
+      },
+      {
+       "snap": {
+        "money": 58664.82,
+        "net": 433.965,
+        "inc": 440.442,
+        "risk": 35.2,
+        "p": 7.35,
+        "pend": 5.62,
+        "power": 2703,
+        "bal": 0.899,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 30
+        },
+        "rv": [
+         84.1,
+         73.66,
+         65.51
+        ]
+       },
+       "type": "snapshot",
+       "t": 367.29,
+       "rt": 172938
+      },
+      {
+       "k": "prod",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 87089.86,
+       "trig": {
+        "dm": 74884,
+        "dp": 6,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 375.27,
+       "rt": 175995
+      },
+      {
+       "k": "gpu",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 69611.84,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 375.27,
+       "rt": 177994
+      },
+      {
+       "k": "data",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 57959.82,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 375.27,
+       "rt": 179996
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 57165.19,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 375.27,
+       "rt": 181994
+      },
+      {
+       "k": "lab",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 43298.37,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 375.27,
+       "rt": 183118
+      },
+      {
+       "snap": {
+        "money": 46615.05,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 36.9,
+        "p": 13.35,
+        "pend": 7.21,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         84.1,
+         73.66,
+         65.51
+        ]
+       },
+       "type": "snapshot",
+       "t": 377.54,
+       "rt": 185288
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 10.128005180780715,
+       "steady": false,
+       "t": 380.59,
+       "rt": 185689
+      },
+      {
+       "name": "台风过境",
+       "option": "提前囤货",
+       "idx": 0,
+       "riskBefore": 37.9,
+       "riskAfter": 37.9,
+       "type": "event_choice",
+       "t": 382.48,
+       "rt": 194997
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 7.6728815898932705,
+       "steady": false,
+       "t": 384.76,
+       "rt": 195288
+      },
+      {
+       "snap": {
+        "money": 57163.75,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 38.9,
+        "p": 13.35,
+        "pend": 11.46,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         84.1,
+         81.33,
+         75.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 387.8,
+       "rt": 195689
+      },
+      {
+       "type": "tide",
+       "cash": 8802.546000000002,
+       "t": 390.46,
+       "rt": 196039
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 13.415011025749008,
+       "steady": false,
+       "t": 397.3,
+       "rt": 196939
+      },
+      {
+       "snap": {
+        "money": 80906.3,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 40.9,
+        "p": 13.35,
+        "pend": 15.71,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         97.52,
+         81.33,
+         75.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 398.06,
+       "rt": 197038
+      },
+      {
+       "snap": {
+        "money": 95865.13,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 42.9,
+        "p": 13.35,
+        "pend": 19.96,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         97.52,
+         81.33,
+         75.64
+        ]
+       },
+       "type": "snapshot",
+       "t": 408.32,
+       "rt": 198389
+      },
+      {
+       "snap": {
+        "money": 110806.24,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 44.9,
+        "p": 13.35,
+        "pend": 24.2,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         97.52,
+         81.33,
+         86.94
+        ]
+       },
+       "type": "snapshot",
+       "t": 418.58,
+       "rt": 199738
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 11.303390466503279,
+       "steady": false,
+       "t": 418.58,
+       "rt": 199738
+      },
+      {
+       "type": "rival_release",
+       "r": "🇫🇷 流明 AI",
+       "g": 10.653857432503564,
+       "steady": false,
+       "t": 418.96,
+       "rt": 199789
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "r4",
+        "k4",
+        "b7"
+       ],
+       "picked": "b7",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.1,
+       "rt": 206997
+      },
+      {
+       "type": "tide",
+       "cash": 8802.546000000002,
+       "t": 420.48,
+       "rt": 207038
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 9.294441426786685,
+       "steady": false,
+       "t": 420.87,
+       "rt": 207089
+      },
+      {
+       "snap": {
+        "money": 134564.3,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 46.9,
+        "p": 13.35,
+        "pend": 28.45,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         98.81,
+         91.99,
+         86.94
+        ]
+       },
+       "type": "snapshot",
+       "t": 428.84,
+       "rt": 208138
+      },
+      {
+       "snap": {
+        "money": 149519.81,
+        "net": 1457.112,
+        "inc": 1467.091,
+        "risk": 48.9,
+        "p": 13.35,
+        "pend": 32.7,
+        "power": 13803.3,
+        "bal": 0.996,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         98.81,
+         91.99,
+         86.94
+        ]
+       },
+       "type": "snapshot",
+       "t": 439.1,
+       "rt": 209489
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 9.940371224831752,
+       "steady": false,
+       "t": 445.37,
+       "rt": 210338
+      },
+      {
+       "why": "rival",
+       "type": "level_end",
+       "t": 445.37,
+       "rt": 210339
+      }
+     ],
+     "result": {
+      "why": "rival",
+      "ending": "rival",
+      "title": "被抢先一步",
+      "t": 445.37,
+      "rels": 0,
+      "nodes": [
+       2,
+       0,
+       0
+      ],
+      "picks": [
+       "a10",
+       "a9",
+       "k2",
+       "r3",
+       "b10",
+       "c2",
+       "b7"
+      ],
+      "incidents": [],
+      "crises": 0,
+      "skips": 0,
+      "snap": {
+       "money": 158651.7,
+       "net": 1455.667,
+       "inc": 1465.645,
+       "risk": 50.1,
+       "p": 13.35,
+       "pend": 35.3,
+       "power": 13803.3,
+       "bal": 0.996,
+       "b": {
+        "gpu": 50,
+        "data": 50,
+        "lab": 50,
+        "prod": 50
+       },
+       "rv": [
+        108.75,
+        91.99,
+        86.94
+       ]
+      },
+      "dailyScore": {
+       "prog": 134,
+       "nodes": 0,
+       "win": 0,
+       "speed": 0,
+       "total": 134
+      }
+     }
+    },
+    {
+     "mode": "ch",
+     "ch": "sea",
+     "level": 1,
+     "dailyKey": null,
+     "founder": "f1",
+     "diff": 0,
+     "mod": "calm",
+     "mod2": null,
+     "perks": [],
+     "rivals": [
+      "🇺🇸 螺旋心智",
+      "🇯🇵 狐火智研",
+      "🇦🇪 蜃景 AI"
+     ],
+     "tech": {
+      "prog": 1,
+      "cash": 1
+     },
+     "seed": 2052646255,
+     "newGameOpt": {
+      "level": 1,
+      "ch": "sea",
+      "tech": {
+       "prog": 1,
+       "cash": 1
+      },
+      "perks": [],
+      "founder": "f1",
+      "diff": 0,
+      "mod": "calm",
+      "boss": false,
+      "rivals": [
+       1,
+       6,
+       10
+      ],
+      "locked": [
+       "r10",
+       "r5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 230,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 11.7,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 243.44,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 11.7,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.07,
+       "rt": 13639
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 1.6017040045546003,
+       "steady": false,
+       "t": 17.1,
+       "rt": 15489
+      },
+      {
+       "snap": {
+        "money": 256.87,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5,
+        "p": 0,
+        "pend": 0.01,
+        "power": 11.7,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         1.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.14,
+       "rt": 27289
+      },
+      {
+       "type": "rival_release",
+       "r": "🇯🇵 狐火智研",
+       "g": 2.7700674369732323,
+       "steady": false,
+       "t": 26.41,
+       "rt": 28939
+      },
+      {
+       "type": "tide",
+       "cash": 10.553999999999998,
+       "t": 30.02,
+       "rt": 29889
+      },
+      {
+       "snap": {
+        "money": 280.86,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5,
+        "p": 0,
+        "pend": 0.01,
+        "power": 11.7,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         2.77,
+         1.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.21,
+       "rt": 29940
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 螺旋心智",
+       "g": 4.5777544440071996,
+       "steady": false,
+       "t": 38.57,
+       "rt": 42139
+      },
+      {
+       "name": "鲸群迁徙",
+       "option": "开源这份数据",
+       "idx": 0,
+       "riskBefore": 5.1,
+       "riskAfter": 5.1,
+       "type": "event_choice",
+       "t": 40.09,
+       "rt": 53998
+      },
+      {
+       "snap": {
+        "money": 294.3,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 12.2,
+        "bal": 0.958,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         4.58,
+         2.77,
+         1.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.28,
+       "rt": 54039
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 3.2937547946510213,
+       "steady": false,
+       "t": 49.21,
+       "rt": 63389
+      },
+      {
+       "snap": {
+        "money": 307.73,
+        "net": 1.334,
+        "inc": 1.759,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.02,
+        "power": 12.2,
+        "bal": 0.958,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         4.58,
+         2.77,
+         4.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 50.35,
+       "rt": 63689
+      }
+     ],
+     "result": null
+    }
+   ],
+   "techBuys": [
+    {
+     "id": "prog",
+     "level": 1,
+     "cost": 30,
+     "at": "2026-12-15T15:31:25.307Z"
+    },
+    {
+     "id": "cash",
+     "level": 1,
+     "cost": 20,
+     "at": "2026-12-15T15:31:28.314Z"
+    }
+   ]
+  }
+ ]
+}
