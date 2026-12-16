@@ -115,7 +115,7 @@ function tierWeights(y){return y<=2?[1,0,0]:y<=4?[.3,.7,0]:[.1,.45,.45]}
 function gamble(s,p,win,lose){const ok=rnd(s)<p;(ok?win:lose)(s);s.lastRoll={ok,p}}
 // 🎮 事件里的 10 秒小操作：选项第 4 项是玩法（slice 切 / tap 消 / align 对准），效果函数的第 2 个参数是得分 0–1
 // 规则透明：效果写清楚“× 得分”。不想玩也有普通选项。模拟机器人不选它（不影响平衡统计）。
-const MG={slice:{name:'切',how:'手指划过飞来的目标把它切开'},tap:{name:'消',how:'点掉亮起来的格子'},align:{name:'对准',how:'光标扫到绿区时点一下，共 5 次'}};
+const MG={slice:{name:'切',how:'手指划过飞来的目标把它切开'},tap:{name:'消',how:'点掉亮起来的格子'},align:{name:'对准',how:'从左向右，进入绿区时点击 · 5 轮'}};
 function mgOpt(kind,label,desc,f){return ['🎮 '+label,'10 秒小游戏：'+desc,f,kind]}
 const EVENTS=[
  // ---- 好事和机会 ----
@@ -129,7 +129,7 @@ const EVENTS=[
  {name:'神秘的天使投资',txt:'一位不愿透露身份的投资人想给你一大笔钱，条款有点奇怪。',opts:[['接下','50%：融资：资金 +60；否则：风险 +15',s=>gamble(s,.5,s=>fund(s,60),s=>s.risk+=15)],['婉拒','无事发生',s=>{}]]},
  {name:'超算中心闲置',txt:'国家超算中心夜间有一批算力闲置，价格很低，但随时可能被收回。',opts:[['包下夜间时段','70%：免费获得 3 台算力集群；否则：资金 -10',s=>gamble(s,.7,s=>s.b.gpu+=3,s=>s.money-=10*econ(s))],['不用了','无事发生',s=>{}]]},
  {name:'芯片禁运',txt:'高端 AI 芯片和 EUV 光刻机突然被限制出口。',opts:[['高价囤货','资金 -18',s=>s.money-=18*econ(s)],['硬扛过去','失去 2 台算力集群',s=>s.b.gpu=Math.max(0,s.b.gpu-2)],['找走私渠道','50%：无事发生；否则：风险 +25',s=>gamble(s,.5,s=>{},s=>s.risk+=25)]]},
- {name:'核心研究员被挖',txt:'对手开出三倍年薪。',opts:[['加薪挽留','资金 -14',s=>s.money-=14*econ(s)],['放手','你失去 1 所研究院；所有对手进度 +3',s=>{s.b.lab=Math.max(0,s.b.lab-1);lead(s).p+=3}]]},
+ {name:'核心研究员被挖',txt:'对手开出三倍年薪。',opts:[['加薪挽留','资金 -14',s=>s.money-=14*econ(s)],['放手','你失去 1 所研究院；所有对手进度 +3',s=>{s.b.lab=Math.max(0,s.b.lab-1);s.rv.forEach(r=>r.p+=3)}]]},
  {name:'国会听证',txt:'监管机构要求你解释模型的能力。',opts:[['全力配合','研发进度 -3，风险 -15',s=>{s.p=Math.max(0,s.p-3);s.risk-=15}],['强硬回应','风险 +15',s=>s.risk+=15]]},
  {name:'数据版权诉讼',txt:'一群作者起诉你使用了他们的作品。',opts:[['和解','资金 -16',s=>s.money-=16*econ(s)],['应诉','风险 +10，失去 1 座数据工厂',s=>{s.risk+=10;s.b.data=Math.max(0,s.b.data-1)}],['拖着不理','50%：无事发生；否则：资金 -30',s=>gamble(s,.5,s=>{},s=>s.money-=30*econ(s))]]},
  {name:'对手发布新模型',txt:'发布会刷屏，你的用户开始动摇。',opts:[['紧急跟进','资金 -12，研发进度 +4',s=>{s.money-=12*econ(s);s.p+=4}],['专注自己','无事发生',s=>{}]]},
@@ -357,8 +357,16 @@ const REL={max:+(ENV.RMAX||.5),hold:+(ENV.RHOLD||24),inc:+(ENV.RINC||.2),rival:1
 function relBonus(s){return Math.max(s.m.relMin||1,1+(REL.max+(s.m.relMax||0))*Math.min(1,(s.hold||0)/(REL.hold*(s.m.holdT||1))))}
 function relFull(s){return (s.hold||0)>=REL.hold*(s.m.holdT||1)}
 function news(s,x){s.news=s.news||[];x.t=s.t;s.news.push(x);if(s.news.length>30)s.news.shift()}
+// Opt-in. Never change the baseline finish assist or the A/B experiment.
+function assistReason(s){
+ if(!s.assist||s.over||s.choice||s.pend<=.01)return '';
+ const landing=s.p+s.pend*relBonus(s);
+ if(NODES.some((n,i)=>s.nodes[i]==null&&s.p<n.at&&landing>=n.at))return 'node';
+ if(relFull(s))return 'full';
+ return s.t-(s.lastRel||0)>=30.4?'timer':''
+}
 function release(s,auto){if(s.over||(s.choice&&!auto)||!(s.pend>0))return 0;const b=relBonus(s),g=s.pend*b;s.p+=g;s.pend=0;s.hold=0;
- const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto});checkNodes(s);
+ const cash=REL.inc*stats(s).inc*Math.min(60,s.t-(s.lastRel||0))*b;s.lastRel=s.t;s.money+=cash;s.rels=(s.rels||0)+1;runTrig(s,'release',g,b);news(s,{type:'rel',g,b,cash,auto:!!auto,reason:typeof auto==='string'?auto:auto?'finish':'manual'});checkNodes(s);
  if(s.p>=100){s.p=100;end(s,'win')}return g}
 // 抢先节点：谁的公开进度先到，谁拿奖励
 const NODES=[{at:25,name:'首个多模态模型',txt:'获得 25 秒的产品收入'},{at:50,name:'首个自主智能体',txt:'本关研发力 +10%'},{at:75,name:'首个自我改进系统',txt:'所有对手攒的训练量清零，风险 -10'}];
@@ -379,6 +387,7 @@ function step(s,dt){
   s.nextRisk=(s.nextRisk??10)-dt;if(s.nextRisk<=0){s.nextRisk=10;if(rnd(s)<incidentChance(s)){const it=INCIDENTS[Math.floor(rnd(s)*INCIDENTS.length)];it.f(s);s.incidents=(s.incidents||[]);s.incidents.push(it.name);s.lastIncident={name:it.name,txt:it.txt,t:s.t}}}
   // 训练量已经够实现 AGI：自动发布
   if(s.p+s.pend*relBonus(s)>=100){release(s,1);if(s.over)return}
+  else if(s.assist){const reason=assistReason(s);if(reason){release(s,reason);if(s.over)return}}
   if(s.p>=100){s.p=100;return end(s,'win')}
   const L=lead(s); if(L.p>=100)return end(s,'rival');
   if(s.broke>=15)return end(s,'broke');
@@ -418,4 +427,4 @@ function end(s,why){
   const e=ENDINGS[key];
   s.over={why,key,title:e[0],txt:e[1].replace('{r}',lead(s).name),year:START_YEAR+Math.floor(s.t/YEAR_SEC),q:Math.floor((s.t%YEAR_SEC)/15)+1};
 }
-if(typeof module!=='undefined')module.exports={CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
+if(typeof module!=='undefined')module.exports={assistReason,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
