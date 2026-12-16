@@ -1,6 +1,40 @@
 {
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Inline line icons keep the offline edition independent of font glyphs.
+const symbols={
+ gpu:'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+ data:'M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+ lab:'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8M11 17h.1',
+ prod:'M3 8l2-5h14l2 5a3 3 0 0 1-6 0a3 3 0 0 1-6 0a3 3 0 0 1-6 0M5 12v9h14v-9m-9 9v-6h4v6',
+ map:'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18',
+ person:'M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21q0-7 8-7t8 7',
+ level:'M4 20v-5h3v5zm7 0V9h3v11zm7 0V3h3v17z',
+ book:'M3 4q6-1 9 2q3-3 9-2v15q-6-1-9 2q-3-3-9-2z M12 6v15',
+ play:'M7 3l14 9L7 21z',
+ aim:'M19 12a7 7 0 1 1-14 0a7 7 0 1 1 14 0M2 12h5m10 0h5M12 2v5m0 10v5M12 12h.1',
+ time:'M3 5h18v16H3z M3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+ safe:'M12 2l8 4v6q0 6-8 10q-8-4-8-10V6zM8 12l3 3 5-6',
+ eff:'M14 2L4 14h7l-1 8 10-12h-7z',
+ open:'M12 17V9M4 7v4q0 2 3 2h10q3 0 3-2V7M2 3h4v4H2zm16 0h4v4h-4zm-8 14h4v4h-4z',
+ award:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 14v6m-5 1h10'
+};
+function glyph(k){return `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[k]||symbols[k==='scale'?'gpu':'prod']}"/></svg>`}
+function skyline(){
+ const towers=[38,54,32,78,62,40,90,54,64,36,46,72,100,56,35,62,49,78,42];
+ return `<svg class="sky" aria-hidden="true" viewBox="0 0 420 155" preserveAspectRatio="xMaxYMid slice">
+ <defs><linearGradient id="sun3" x2="0" y2="1"><stop stop-color="#ffc484"/><stop offset=".52" stop-color="#ff599d"/><stop offset="1" stop-color="#b328fa"/></linearGradient>
+ <radialGradient id="air3"><stop stop-color="#b529b5" stop-opacity=".66"/><stop offset="1" stop-color="#392c88" stop-opacity="0"/></radialGradient>
+ <pattern id="glass3" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h3" stroke="#43d8fa" opacity=".5"/></pattern></defs>
+ <ellipse cx="270" cy="83" rx="172" ry="133" fill="url(#air3)"/>
+ <circle cx="265" cy="85" r="65" fill="url(#sun3)"/>
+ <path stroke="#521955" stroke-width="3" d="M200 80h130m-130 9h130m-128 9h126m-124 9h122"/>
+ <g fill="none" stroke="#65d7ff" opacity=".55"><ellipse cx="257" cy="74" rx="146" ry="28" transform="rotate(-19 257 74)"/><path d="M103 59l40-16m193-22 33-13"/></g>
+ <circle cx="380" cy="25" r="3" fill="#afffff"/>
+ ${towers.map((h,i)=>`<g transform="translate(${65+i*19} ${155-h})"><path d="M0 0h15v${h}H0z" fill="#100f35"/><path d="M0 ${h}V0h15" stroke="${i%3?'#626df9':'#ff62c6'}" fill="none"/><path d="M3 4h11v${h-4}H3z" fill="url(#glass3)"/>${h>=72?'<path d="M7 0v-15" stroke="#77e9ff"/><circle cx="7" cy="-16" r="1.6" fill="#fff"/>':''}</g>`).join('')}
+ <path d="M36 151L420 118v37H36z" fill="#100c2c"/><path d="M36 151L420 118" stroke="#64e7ff" stroke-width="2"/><path d="M200 147l220-18" stroke="#ff56c9"/></svg>`
+}
 const TAGCOL={scale:'#0091ff',eff:'#12a66a',open:'#e06a00',safe:'#7a4dff',biz:'#e0187a'};
 const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke','risk'];
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
@@ -65,8 +99,8 @@ function dispatchUI(){
  button.disabled=!!S.choice;
  const seconds=Math.max(0,Math.ceil((30.4-S.t+(S.lastRel||0))/GSPD));
  $('dispatchHint').textContent=active?
-   (S.pend<=.01?'积累训练量中':seconds?'约 '+seconds+' 秒内发布（1×）':'等待可发布的训练量')+' · 满蓄或可抢点时提前发布，仍可手动':
-   '手动发布：点下方按钮或按空格，把训练量变成公开进度。';
+   (S.pend<=.01?'积累训练量中':seconds?'约 '+seconds+' 秒内发布（1×）':'等待可发布的训练量')+' · 蓄满或抢点时提前发':
+   '点击发布或按空格，兑现训练量。';
 }
 $('assist').onclick=()=>{
  if(study||!started||!S||S.choice||S.over)return;
@@ -94,7 +128,7 @@ function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.spli
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${{gpu:'▦',data:'◉',lab:'✦',prod:'¥'}[k]}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
 // Isolate on-build effects, including free buildings and maintenance milestones.
@@ -112,11 +146,11 @@ function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=
   const delta={gpu:'算力',data:'数据',lab:'人才',prod:'算力'}[k];
   const stat={gpu:'C',data:'D',lab:'T',prod:'C'}[k];
   const change=next[stat]-current[stat];
-  desc.textContent='买 '+n+' '+BLD[k].unit+' · '+(k==='prod'?'可用':'')+delta+' '+(change>0?'+':'')+change.toFixed(0)+(k==='lab'?' · 降风险':'');
+  desc.textContent=(n>1?'×'+n+' · ':'')+delta+' '+(change>0?'+':'')+change.toFixed(0)+(k==='lab'?' · 降风险':'');
   el.title='单座基础效果 · '+BLD[k].desc;
   const forecast=el.querySelector('.forecast');
-  forecast.textContent=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'建后研发 '+fmtP(next.power)+' · 净收 '+fmtR(next.net);
-  const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`再建 ${nm-S.b[k]} ${BLD[k].unit}（到 ${nm}）：产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
+  forecast.innerHTML=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'研发 → '+fmtP(next.power)+' <span class="moneyNext">净收 '+fmtR(next.net)+'</span>';
+  const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]} / ${nm}　产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
 $('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled)return;e.preventDefault();doBuy(b)});
 $('blds').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.bld');if(b){e.preventDefault();doBuy(b)}}});
 function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=buyN(S,k,howMany(k));if(!n)return;const bf=drainFx()||[];let bm=0,bp=0,br=0,dbl=false;bf.forEach(f=>{bm+=f.dm;bp+=f.dp;br+=f.dr;dbl=dbl||f.n>1});
@@ -134,11 +168,11 @@ function milestones(){const st=stats(S);
 function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p);
  const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${racePct(S.p)}%</span></div>`;
  const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${racePct(r.p)}%</span></div>`}).join('');
- const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span class="${o==='me'?'me':o!=null?'lost':''}">${n.at}% ${n.name}：${o==='me'?'你拿下了':o!=null?esc(S.rv[o].name)+' 抢到':'先到先得 · '+n.txt}</span>`}).join('')}</div>`;
+ const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'][i]}</span>`}).join('')}</div>`;
  $('lanes').innerHTML=me+rv+nd}
 function drawStats(){const st=stats(S);const rk=Math.min(100,S.risk);
  $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${st.C.toFixed(0)}</b></div><div class="st"><span>数据</span><b>${st.D.toFixed(0)}</b></div><div class="st"><span>人才</span><b>${st.T.toFixed(0)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；到 100 会失控：资金 -25%、研发进度 -6，风险回落到 60"><span>风险 ${rk.toFixed(0)} · ${riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
-function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
+function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${glyph(k)}${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
 function runInfo(){const r=R();if(!r||!S){$('runinfo').innerHTML='';return}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);const key=r.level+'|'+r.mod+'|'+r.perks.join(',');if($('runinfo').dataset.k===key)return;$('runinfo').dataset.k=key;
  $('runinfo').innerHTML=`<p class="ri"><b>${runTag(r)} · 第 ${r.level}${r.endless?'':'/'+RUNLEN} 关</b> · ${esc(fd.name)} · 难度${DIFFS[r.diff]}</p>${r.ch?`<p class="ri"><span class="chip mod">章节规则</span> ${esc(chOf(r.ch).feat)}</p>`:''}<p class="ri"><span class="chip mod">本关规则</span> <b>${esc(md.name)}</b>：${sj(esc(md.txt))}</p><p class="ri"><span class="chip">创始人</span> ${sj(esc(fd.txt))}</p><div class="ri"><span class="chip">天赋</span>${r.perks.length?r.perks.map(id=>{const p=PERKS.find(x=>x.id===id);return `<span class="pk" title="${esc(p.txt)}"><b>${esc(p.name)}</b> ${esc(p.txt)}</span>`}).join(''):' 还没有，过关后选一个'}</div>`}
 function render(){dispatchUI();runInfo();const y=START_YEAR+Math.floor(S.t/YEAR_SEC),q=Math.min(4,Math.floor((S.t%YEAR_SEC)/15)+1);
@@ -156,12 +190,12 @@ const lvName=L=>{const r=R();if(r&&r.mode==='ch')return chOf(r.ch).levels[L-1]||
 const runTag=r=>r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章「'+chOf(r.ch).name+'」':r.mode==='daily'?'📅 每日挑战 '+r.key:(r.endless?'无尽模式':'单局');
 function fundNote(c){const m=c.txt.match(/融资[：:][^¥]*¥(\d+)/);if(!m)return '';return `<b class="fn">（现在融资实际 ¥${(fundAmt(S,+m[1])*(c.id==='k3'&&!(S.m.dFund>1)?2:1)).toFixed(0)}）</b>`}
 function kwLine(){const t=S.trig||{year:[],build:[],event:[]};const parts=[['year','每年',S.m.dYear],['build','建造时',S.m.dBuild],['event','事件后',S.m.dEvent]].filter(x=>t[x[0]].length).map(x=>`${x[1]}×${t[x[0]].length}${x[2]>1?' <b>(触发两次)</b>':''}`);if(S.m.dFund>1)parts.push('融资 <b>翻倍</b>');return parts.length?'<div class="kwl">关键词：'+parts.join(' · ')+'</div>':''}
-function peekBar(){const st=stats(S);return `<div class="peekrow"><span>当前资金 <b>${fmt(S.money)}</b> · 每秒净收入 <b style="color:${st.net<0?'var(--cor)':'var(--lime,#3dff9a)'}">${fmtR(st.net)}</b> · 风险 <b>${S.risk.toFixed(0)}</b></span><button class="ghost sm" id="peek">👁 先看看局面</button></div>`}
-function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'立刻：无变化，效果在之后触发'}</span>`}
+function peekBar(){const st=stats(S);return `<div class="peekrow"><span>资金 <b>${fmt(S.money)}</b> · 净收 <b> style="color:${st.net<0?'var(--cor)':'var(--lime,#3dff9a)'}">${fmtR(st.net)}</b> · 风险 <b>${S.risk.toFixed(0)}</b></span><button class="ghost sm" id="peek">查看局面</button></div>`}
+function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
 function showChoice(){const ch=S.choice;
  if(ch.kind==='pick'){const y=START_YEAR+Math.floor(S.t/YEAR_SEC);
-  dlg(peekBar()+`<h2>${y} 年度战略</h2><p>新的一年，董事会给你 ${ch.cards.length} 个方向，选一个。</p><div class="hint"><span class="hl">提示</span>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。T1 前两年出现，T2 第 3 年起，T3 第 5 年起。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。卡上的金额按现在公司规模折算，绿字是选它之后立刻的实际变化。</div><div class="opts">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id);return `<button class="opt${c.key?' key':''}" data-i="${i}"><span class="chips"><span class="tier t${c.tier}">T${c.tier}</span>${c.kw?`<span class="kw">${KW[c.kw]}</span>`:''}${c.key?'<span class="kw ks">核心</span>':''}${c.rule?'<span class="kw rl">规则</span>':''}<span class="k" style="background:${TAGCOL[c.tag]}">${TAGS[c.tag]}路线 ${(S.tags[c.tag]||0)}/3</span></span><span class="n">${c.name}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span>${pvHtml(id)}${c.fl?`<span class="flav">${c.fl}</span>`:''}</button>`}).join('')}</div><div class="row">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（科技「情报网」，本关还剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">都不要：跳过，领 ${fmt(skipReward(S))}（约 20 秒收入）</button></div>`)}
- else{const e=EVENTS[ch.ev];dlg(peekBar()+`<h2>${e.good?'好消息':'突发'}：${e.name}</h2><p>${e.txt}</p><div class="hint"><span class="hl">提示</span>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。🎮 选项是 10 秒小游戏（不想玩就选别的），效果按你的得分算。</div><div class="opts">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}"${o[3]?` data-mg="${o[3]}"`:''}>${o[3]?`<span class="chips"><span class="kw mgk">小游戏 · ${MG[o[3]].name}</span></span>`:''}<span class="n">${o[0]}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div>`)}}
+  dlg(peekBar()+`<h2>${y} 年度战略</h2><details class="fold"><summary>效果说明</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。T1 前两年出现，T2 第 3 年起，T3 第 5 年起。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。卡上的金额按现在公司规模折算，绿字显示即时变化。</p></details><div class="opts">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id);return `<button class="opt${c.key?' key':''}" data-i="${i}"><span class="chips"><span class="tier t${c.tier}">T${c.tier}</span>${c.kw?`<span class="kw">${KW[c.kw]}</span>`:''}${c.key?'<span class="kw ks">核心</span>':''}${c.rule?'<span class="kw rl">规则</span>':''}<span class="k" style="background:${TAGCOL[c.tag]}">${TAGS[c.tag]}路线 ${(S.tags[c.tag]||0)}/3</span></span><span class="n cardname" style="--glow:${TAGCOL[c.tag]}">${glyph(c.tag)}${c.name}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span>${pvHtml(id)}</button>`}).join('')}</div><div class="row">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（科技「情报网」，本关还剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">跳过 · 领取 ${fmt(skipReward(S))}</button></div>`)}
+ else{const e=EVENTS[ch.ev];dlg(peekBar()+`<h2>${e.good?'好消息':'突发'}：${e.name}</h2><p>${e.txt}</p><details class="fold"><summary>效果说明</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。🎮 选项是 10 秒小游戏（不想玩就选别的），效果按得分算。</p></details><div class="opts">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}"${o[3]?` data-mg="${o[3]}"`:''}>${o[3]?`<span class="chips"><span class="kw mgk">小游戏 · ${MG[o[3]].name}</span></span>`:''}<span class="n cardname">${glyph(o[3]?"aim":e.good?"award":"eff")}${o[0]}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div>`)}}
 let perkOffer=[];
 let lockUntil=0;const LOCK_MS=900;
 function lockDlg(){lockUntil=performance.now()+LOCK_MS;const d=$('dlg');d.classList.remove('locked');void d.offsetWidth;d.classList.add('locked');setTimeout(()=>d.classList.remove('locked'),LOCK_MS)}
@@ -287,7 +321,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'2026-12-16-rc2';
+const BUILD_ID=study?'003.2':'2026-12-16-rc3';
 const logStore=study?'agi-study-003':'agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
@@ -314,12 +348,13 @@ function offerPerk(bonus){const r=R();const pool=PERKS.filter(p=>!r.perks.includ
 function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).env:locOf(r.level))}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);
  const c=r.ch?chOf(r.ch):null,dd=r.mode==='daily'?dailySetup(r.key):null;
  const mult=c?chMult(c,r.level,dd?dd.gi:undefined):rivalMult(r.level);
- const place=c?`<div class="locb"><span class="k" style="background:#00a3ff">${c.icon} 第 ${c.n} 章 · ${c.name}</span><span>${c.txt}</span><span class="chr"><b>章节规则</b>：${sj(esc(c.feat))}</span></div>`:(lc=>`<div class="locb"><span class="k" style="background:#00a3ff">选址</span><b>${lc.name}</b><span>${lc.txt}</span></div>`)(LOCS[locOf(r.level)]);
+ const place=c?`<div class="locb"><span class="k" style="background:#00a3ff">${c.icon} 第 ${c.n} 章 · ${c.name}</span><span class="chr"><b>章节规则</b>：${sj(esc(c.feat))}</span></div>`:(lc=>`<div class="locb"><span class="k" style="background:#00a3ff">选址</span><b>${lc.name}</b><span>${lc.txt}</span></div>`)(LOCS[locOf(r.level)]);
  const tl=r.mode==='daily'?'':techLine();
- dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)+'（'+RIVAL_POOL[i].city+'）').join('、')}</p>`:''}<p>对手研发速度是“普通难度、第 1 章第 1 关”的 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p><div class="opts"><div class="opt" style="cursor:default"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
+ dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}<details class="fold"><summary>对手与速度</summary>${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)+'（'+RIVAL_POOL[i].city+'）').join('、')}</p>`:''}<p>相对普通首关速度 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p></details><div class="opts"><div class="opt" style="cursor:default"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
-function collHtml(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
+function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}
+function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
 function showEnd(){if(S._endShown)return;S._endShown=1;
  if(study){
    probe.tick(S);PL.end();paint003();
@@ -378,15 +413,15 @@ function lesson(phase=0){
  const s=training;
  const finished=phase===3;
  const heading=['先建一台算力集群','研发正在积累训练量','现在，把模型发布出去','你拿下了第一个节点'][phase];
- const body=['购买建筑能提高研发力。试着建一台算力集群，看看公开进度会不会变。','研发力提高了，斜纹正在增长。你还没有发布，所以公开进度仍是 20%。','训练量已经够了。点击发布模型或按空格，把斜纹变成实线，抢下 25% 节点。','建设提高研发力，训练积累成果，发布才会推进比赛。选一种发布方式，正式比赛中随时可以切换。'][phase];
+ const body=['买一台，看看研发力的变化。','斜纹是待发布的训练量。公开进度仍是 20%。','点击发布或按空格，把斜纹变成实线。','选择发布方式，局内可切换。'][phase];
  dlg(`<section class="lesson"><small>新手试玩　/　${finished?'完成':(phase+1)+' · 3'}</small>
- <h2>${heading}</h2><p>${body}</p>
+ <div class="steps">${['建造','训练','发布'].map((label,i)=>`<span class="${i<phase?'done':i===phase?'now':''}">${glyph(['gpu','eff','play'][i])}${label}</span>`).join('')}</div><h2>${heading}</h2><p>${body}</p>
  <div class="readout"><span>研发力 <b>${phase?'10 → ':''}${fmtP(stats(s).power)}</b></span><span>公开进度 <b>${racePct(s.p)}%</b></span><span>目标 25%</span></div>
  <div class="meter"><span class="pending" id="pendingDemo" style="width:${phase===2?100:s.p*4}%"></span><span style="width:${s.p*4}%"></span></div>
  <div class="caption" id="demoGain">${['练习从 20% 开始，不影响正式存档。','加速演示中…','现在发布：20% → 25%','<b class="result">✓ 多模态模型首发 · 获得 25 秒产品收入</b>'][phase]}</div>
  <div class="row">${['<button class="big" id="trainBuy">建造算力集群</button>','<button class="big" disabled>正在训练…</button>','<button class="big" id="trainRelease">🚀 发布模型</button>','<button class="big" id="trainManual">手动发布</button><button class="ghost" id="trainAuto">自动发布</button>'][phase]}
  ${finished?'':'<button class="ghost" id="trainSkip">跳过教程</button>'}</div>
- ${finished?'<p class="caption">手动适合自己选时机。自动会在蓄满、可抢节点或约 8 秒时发布，你仍可随时手动抢发。</p>':''}</section>`);
+ ${finished?'<p class="caption">自动：蓄满、可抢节点或约 8 秒发布。也能手动抢发。</p>':''}</section>`);
  $('dlg').scrollTop=0;
  if(phase===2)$('trainRelease').focus();
  if(phase===1){
@@ -407,13 +442,17 @@ function intro(){if(study)return welcome003();syncRunLen();if(!meta.lessonDone&&
  const chBtn=c=>{const open=chOpen(c.id,ms),cl=meta.chClear[c.id],sel=!setup.endless&&setup.ch===c.id;
   return `<button class="opt chb${sel?' sel':''}" ${open&&c.ready?`data-ch="${c.id}"`:'disabled'}><span class="chips"><span class="kw">第 ${c.n} 章</span>${c.ready===1?'<span class="kw rl">草稿</span>':''}${cl!=null?`<span class="kw ok">✓ 已通关 · ${DIFFS[cl]}</span>`:''}</span><span class="n">${c.icon} ${open||!c.ready?'':'🔒 '}${c.name}</span><span class="x">${!c.ready?'敬请期待':open?esc(c.levels.join(' → ')):'通关「'+CHAPTERS[c.n-2].name+'」解锁'}</span></button>`};
  const cur=setup.endless?null:chOf(setup.ch);
- dlg(`<h2>AGI 竞速</h2><div class="row"><button class="ghost" id="trainStart">新手试玩</button><button class="ghost" id="quickAlign" data-mgtry="align">练习对准</button></div><p>建造算力、数据、人才设施推进研发，用产品线赚钱，每年三选一战略卡，抢在三家对手之前实现 AGI。<b>一章 3 关，约 5 分钟</b>；每关都拿「专利」，换成永久科技，下一局更强。</p>
- <div class="hometop"><button class="daily" id="dailyb"><b>📅 每日挑战</b><span>${d.key.slice(5)} · ${dc.icon}${dc.name} · ${FOUNDERS.find(f=>f.id===d.founder).name}</span><span>${drec.tries?'今日最佳 '+drec.best:'今天还没挑战 · 首次挑战 📜+10'}</span></button><button class="daily tk" id="techb"><b>🔬 科技树</b><span>📜 专利 ${meta.patents}</span><span>${canTech()?'有科技可以升级':'局外永久成长'}</span></button></div>
- <p style="color:var(--ink);margin-top:12px">章节（按科技发展从地面走向太空）</p><div class="opts chs">${CHAPTERS.map(chBtn).join('')}<button class="opt chb${setup.endless?' sel':''}" data-ch="endless"><span class="chips"><span class="kw">无尽</span></span><span class="n">♾ 无尽模式</span><span class="x">关卡一直延续，对手越来越强。最高纪录 ${meta.bestEndless} 关。</span></button></div>
- ${cur?`<div class="locb"><span class="k" style="background:#00a3ff">${cur.icon} ${cur.name}</span><span>${cur.txt}</span><span class="chr"><b>章节规则</b>：${sj(esc(cur.feat))}</span></div>`:''}
- <p style="color:var(--ink);margin-top:10px">创始人</p><div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>
- <p style="color:var(--ink);margin-top:10px">难度</p><div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">${dn}（通关上一难度解锁）</button>`).join('')}</div>
- <div class="row"><button class="big" id="newrun">${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}<p class="note">原型版本，数值仍在调整。第 3–5 章是草稿，规则和事件还会改。</p>`)}
+ const founder=FOUNDERS.find(f=>f.id===setup.founder);
+ const selector=(icon,label,value,body)=>`<details class="switcher" name="setup"><summary>${glyph(icon)}<span>${label}</span><b>${value}</b></summary>${body}</details>`;
+ dlg(`<section class="hub"><div class="horizon">${skyline()}<div><small>LAB / ${cur?String(cur.n).padStart(2,'0'):'∞'}</small><h2>AGI 竞速</h2><span>${cur?'3 关 · 约 5 分钟':'无尽挑战'}</span></div></div>
+ ${selector('map','章节',cur?cur.name:'无尽模式',`<div class="opts chs">${CHAPTERS.map(chBtn).join('')}<button class="opt chb" data-ch="endless"><span class="n">∞ 无尽模式</span><span class="x">最高 ${meta.bestEndless} 关</span></button></div>${cur?`<p>${esc(cur.feat)}</p>`:''}`)}
+ ${selector('person','创始人',founder.name,`<div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>`)}
+ ${selector('level','难度',DIFFS[setup.diff],`<div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">🔒 ${dn}</button>`).join('')}</div><p>通关当前难度可解锁下一档。</p>`)}
+ <button class="big launch" id="newrun">${glyph('play')}${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}</button>
+ <div class="shortcuts"><button id="dailyb">${glyph('time')}每日挑战<small>${drec.tries?'最佳 '+drec.best:dc.name+' · 首次 +10'}</small></button>
+ <button id="techb">${glyph('lab')}科技树<small>${meta.patents} 专利${canTech()?' · 可升级':''}</small></button></div>
+ <div class="tools"><button id="trainStart">${glyph('gpu')}新手试玩</button><button id="quickAlign" data-mgtry="align">${glyph('aim')}练习对准</button><button id="help">${glyph('book')}玩法说明</button><button id="logb">${glyph('list')}试玩日志</button></div>
+ ${collHtml()}</section>`);$('dlg').scrollTop=0}
 function start(){syncRunLen();const r=R();if(!r.rivals){r.rivals=pickRivals();saveMeta()}let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});S.assist=!study&&!!meta.assist;PL.startLevel(r,_opt,S.seed);PL.lv.assistAtStart=S.assist;dispatchUI();if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
 const KWN={release:'发布时',year:'每年',build:'建造时',event:'事件后'},KEYN={release:'★发布会之王',year:'★复利效应',build:'★流水线',event:'★话题制造机'};
 function fxText(f){const parts=[];if(Math.abs(f.dm)>=.5)parts.push((f.dm>0?'+':'')+fmt(f.dm));if(Math.abs(f.dp)>=.05)parts.push('进度 +'+f.dp.toFixed(1)+'%');if(Math.abs(f.dr)>=.5)parts.push('风险 '+f.dr.toFixed(0));return parts.join(' ')}
