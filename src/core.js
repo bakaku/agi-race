@@ -391,7 +391,15 @@ function step(s,dt){
   if(s.p>=100){s.p=100;return end(s,'win')}
   const L=lead(s); if(L.p>=100)return end(s,'rival');
   if(s.broke>=15)return end(s,'broke');
-  if(s.risk>=100){s.crises=(s.crises||0)+1;const lost=s.money>0?s.money*.25:0;s.money-=lost;s.p=Math.max(0,s.p-6);s.risk=60;s.lastIncident={name:'风险失控',txt:'资金 -25%，研发进度 -6，风险回落到 60',t:s.t};s.incidents=(s.incidents||[]);s.incidents.push('风险失控')}
+  if(s.risk>=100){
+    s.crises=(s.crises||0)+1;
+    if(s.crises>=3)return end(s,'risk');
+    const lost=Math.max(0,s.money)*.25;
+    s.money-=lost;s.p=Math.max(0,s.p-6);s.risk=60;
+    s.lastIncident={name:s.crises===2?'最后警告：再失控将被监管叫停':'首次失控：本关第 3 次将被叫停',
+      txt:(lost?'资金 -25%，':'')+'进度 -6，风险回落到 60',t:s.t};
+    (s.incidents||(s.incidents=[])).push('风险失控')
+  }
   if(s.m.tide){s.nextTide=(s.nextTide??s.m.tide)-dt;if(s.nextTide<=0){s.nextTide=s.m.tide;const c=s.m.tideSec*st.inc;s.money+=c;news(s,{type:'tide',cash:c})}}
   if(s.t>=s.nextYear){s.nextYear+=YEAR_SEC;runTrig(s,'year');s.choice={kind:'pick',cards:draw3(s)};return}
   if(s.t>=s.nextEvent){s.nextEvent+=(45+rnd(s)*20)*(s.m.evGap||1);const okE=i=>!EVENTS[i].loc||(LOC_EV[s.loc]||[]).includes(EVENTS[i].loc);let pool=EVENTS.map((e,i)=>i).filter(i=>okE(i)&&!s.usedEv.includes(i));if(!pool.length){s.usedEv=[];pool=EVENTS.map((e,i)=>i).filter(okE)}const own=pool.filter(i=>EVENTS[i].loc);if(own.length&&rnd(s)<.45)pool=own;const i=pool[Math.floor(rnd(s)*pool.length)];s.usedEv.push(i);s.choice={kind:'event',ev:i}}
@@ -419,7 +427,7 @@ const ENDINGS={
   danger:['危险的胜利','你赢了，但风险表已经接近红线。没人确定接下来会发生什么。'],
   rival:['被抢先一步','{r} 抢先宣布实现 AGI。你的实验室成了历史书里的一个脚注。'],
   broke:['资金链断裂','账上连续一个季度是负数，董事会按下了停止键。'],
-  risk:['监管叫停','风险失控，监管部门连夜叫停了你的全部训练任务。']
+  risk:['监管叫停','本关第 3 次风险失控，监管部门叫停了全部训练。下次可建研究院或选安全卡降低风险。']
 };
 function end(s,why){
   let key=why;
