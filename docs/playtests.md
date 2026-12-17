@@ -4,7 +4,7 @@
 
 /rc3/ 在线试玩，build rc3.2-mobile，Antigravity 内置浏览器，2× 速手操约 41 分钟。非真人玩家样本。
 
-- 材料：[完整报告](rc3-playtest-report-2026-12-16.md)、[竖屏日志](../playtests/2026-12-16-rc3-mobile-390x844.json)（会话 mxqhloaa17h5，2 关）、[连续推进日志](../playtests/2026-12-16-rc3-progression-1280x800.json)（共 11 关，其中 sessions[0] 就是竖屏那 2 关，统计时请只取 sessions[1] 的 9 关）、截图 `playtests/screenshots/rc3-*.png`。
+- 材料：[Gemini 12-17 阶段汇总](gemini-rc3-summary-for-team.md)（另提出败局按进度给 1–4 专利、结局图鉴加方向提示、加清档按钮；RC3.4 尚未实玩）、[完整报告](rc3-playtest-report-2026-12-16.md)、[竖屏日志](../playtests/2026-12-16-rc3-mobile-390x844.json)（会话 mxqhloaa17h5，2 关）、[连续推进日志](../playtests/2026-12-16-rc3-progression-1280x800.json)（共 11 关，其中 sessions[0] 就是竖屏那 2 关，统计时请只取 sessions[1] 的 9 关）、截图 `playtests/screenshots/rc3-*.png`。
 - 结果：第 1 章简单通关约 11 分 35 秒，专利 14 → 91；普通难度 S1 四局里赢了一局，S2 败；每日挑战 12-16 败，485 分。41 分钟后结局 4/10、内容解锁 4/7，未能解锁地狱难度。Gemini 估计从零存档打到地狱要 1.5–2.5 小时，全解锁要 2.5–4 小时。
 - 已确认修好：🚀 按住约 100 毫秒的点击 100% 触发；390×844 一屏不滚动；败局保底 +1 专利生效，但对比最低 20 专利的科技仍偏慢。
 - 新问题：竖屏自动发布 Toast 文字截断，关闭图标短暂挡住 ×10；单关仍有 13–20 次弹窗、31–42 次对手发布；无硬件加速时小游戏 10 秒倒计时走得偏慢，需确认是否按真实时间计时。
