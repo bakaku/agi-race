@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC3.2 试玩</title>
+<title>AGI 竞速 · RC3.3 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="一款可在浏览器里直接玩的 AI 实验室经营小游戏原型，赛博朋克霓虹风格，2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家选择创始人和难度，在单局 5 关（约 10 分钟）或无尽模式中连闯关卡；关内建造算力、数据、人才和产品设施，每年三选一战略卡（分 T1/T2/T3 三档，带每年、建造时、融资、事件后等关键词和可联动的核心卡，类似酒馆战棋），与三家对手竞速实现 AGI。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5171,9 +5171,17 @@ function playMG(kind,title,done){
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);addEventListener('pointerup',onUp);
  function score(){return kind==='align'?al.res.reduce((a,b)=>a+b,0)/5:Math.min(1,hits/need)}
  function finish(){if(fin)return;fin=true;const sc=score();const rate=sc>=.9?'完美！':sc>=.6?'漂亮！':sc>=.3?'还行':'下次加油';(sc>=.6?SFX.combo:SFX.coin)(4);
-  setTimeout(()=>{cancelAnimationFrame(raf);removeEventListener('pointerup',onUp);document.removeEventListener('keydown',alignKey,true);wrap.remove();done(sc)},1300);fx.rate=rate;fx.sc=sc}
+  setTimeout(()=>{cancelAnimationFrame(raf);document.removeEventListener("visibilitychange",resetClock);removeEventListener('pointerup',onUp);document.removeEventListener('keydown',alignKey,true);wrap.remove();done(sc)},1300);fx.rate=rate;fx.sc=sc}
  const fx={};
- function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(!fin&&t>=0){spawn(dt)}
+ // Count elapsed foreground time. Limit only large physics jumps after a stall.
+ function resetClock(){last=performance.now()}
+ document.addEventListener("visibilitychange",resetClock);
+ function frame(now){
+  if(document.hidden){raf=requestAnimationFrame(frame);return}
+  const elapsed=Math.max(0,now-last)/1000;last=Math.max(last,now);
+  const prev=t;t+=elapsed;if(Math.abs(t-DUR)<1e-8)t=DUR;
+  const dt=Math.min(.5,Math.max(0,t)-Math.max(0,prev));
+  if(!fin&&t>=0&&t<DUR){spawn(dt)}
   if(!fin&&(kind==='align'?al.round>=5&&al.wait<=0:t>=DUR))finish();
   tEl.textContent=t<0?'准备':fin?'结束':kind==='align'?Math.min(5,al.round+1)+' / 5':Math.max(0,DUR-t).toFixed(1);
   ctx.save();if(shake>0){shake-=dt;ctx.translate((Math.random()-.5)*6,(Math.random()-.5)*6)}
@@ -5199,7 +5207,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'rc3.2-mobile';
+const BUILD_ID=study?'003.2':'rc3.3-mobile';
 const logStore=study?'rc3-agi-study-003':'rc3-agi-race-playlog';
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
