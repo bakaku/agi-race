@@ -274,7 +274,9 @@ const TECH=[
 function techCost(id,l){const t=TECH.find(x=>x.id===id);return l<t.max?t.cost[l]:null}
 function applyTech(s,tl){TECH.forEach(t=>{const l=Math.min(t.max,(tl||{})[t.id]||0);if(l)t.f(s,l)})}
 // 专利收入：过一关 6 + 3×章节序号，抢先节点每个 +2；首次通关一章 +30 + 10×章节序号，再次通关 +8；难度越高 ×(1 + 0.25×难度)
-function patentGain(o){const c=chOf(o.ch);let g=o.win?6+3*c.n:1;/* 输局保底 1（2026-12-15.1 修正：原来 0 节点输局拿 0，和「专利照拿」矛盾） */g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
+// 输局基础专利：进度 <25% 给 1，25–49% 给 2，50–74% 给 3，≥75% 给 4（再算节点和难度倍率）
+function lossPatents(p){return 1+Math.max(0,Math.min(3,Math.floor((p||0)/25)))}
+function patentGain(o){const c=chOf(o.ch);let g=o.win?6+3*c.n:lossPatents(o.p);/* 输局按进度给 1–4（RC3.5，Gemini 反馈：原来保底 1，打到 80–90% 也只拿 1，不如回头刷简单） */g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
 function reroll(s){if(!s.choice||s.choice.kind!=='pick'||!(s.rerolls>0))return false;s.rerolls--;const old=s.choice.cards;s.choice.cards=draw3(s,old);return true}
 
 // ===== 每日挑战：同一天所有人同一个种子（同一章节、创始人、天赋、规则、对手、卡牌和事件序列），只打 1 关 =====
@@ -435,4 +437,4 @@ function end(s,why){
   const e=ENDINGS[key];
   s.over={why,key,title:e[0],txt:e[1].replace('{r}',lead(s).name),year:START_YEAR+Math.floor(s.t/YEAR_SEC),q:Math.floor((s.t%YEAR_SEC)/15)+1};
 }
-if(typeof module!=='undefined')module.exports={assistReason,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
+if(typeof module!=='undefined')module.exports={lossPatents,assistReason,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};

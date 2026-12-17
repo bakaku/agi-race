@@ -86,6 +86,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .end-t{font-size:clamp(40px,10vw,64px)!important;color:var(--cor)}
 .coll{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .coll span{font-size:13px;padding:2px 8px;border-radius:8px;border:1px dashed var(--line);color:var(--mute)}
+.coll span small{display:block;font-size:11px;opacity:.8;font-style:italic}
 .coll span.got{border-style:solid;color:var(--ink);background:color-mix(in srgb,var(--sun) 35%,var(--panel))}
 .note{font-size:13px;color:var(--mute)}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.hd h2{margin:0!important}
@@ -98,6 +99,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .bld.pop{animation:pop .25s ease-out}@keyframes pop{40%{transform:scale(1.06);box-shadow:0 0 26px rgba(0,240,255,.7)}}
 .toasts{position:absolute;right:10px;top:10px;display:grid;gap:6px;justify-items:end;pointer-events:none;z-index:2;max-width:70%}
 .toast{background:rgba(15,13,34,.88);border:1px solid var(--sun);color:var(--sun);padding:6px 12px;border-radius:10px;font-size:14px;animation:tin 2.8s ease forwards;text-shadow:0 0 6px rgba(249,248,113,.5)}
+@keyframes tinP{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
 @keyframes tin{0%{opacity:0;transform:translateX(20px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
 .perks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .perks span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(255,43,214,.15);border:1px solid rgba(255,43,214,.5)}
@@ -522,7 +524,8 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
  .app .bld .fl{font-size:12px}
  .app .race .lane.zone .nm:before{content:'▲';margin-right:2px}
  .app .race .lane.zone .nm{font-size:11px}
- .app .scene .toast{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .app .scene .toasts{left:4px;right:4px;max-width:none;align-items:flex-end}
+ .app .scene .toast{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;animation-name:tinP}
  .app .scene .toast *{display:inline}
  .app .scene:has(.toast) .lbl{visibility:hidden}
  .app .stats .st:nth-child(5){display:none}

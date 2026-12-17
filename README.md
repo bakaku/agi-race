@@ -7,9 +7,9 @@
 
 - **在线试玩（免登录）**：https://bakaku.github.io/agi-race/
 - **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动）。第一轮玩法实验在[独立分支](https://github.com/bakaku/agi-race/tree/experiment/round1-contracts)进行，尚未合入线上版。
-- **RC3.2 手机竖屏试玩**：https://bakaku.github.io/agi-race/rc3/ （存档、排行和试玩日志与正式版分开）。说明见 [docs/rc3.md](docs/rc3.md)、[docs/rc2.md](docs/rc2.md)、[docs/exp-003.md](docs/exp-003.md)。
+- **RC3.5 手机竖屏试玩**：https://bakaku.github.io/agi-race/rc3/ （存档、排行和试玩日志与正式版分开）。说明见 [docs/rc3.md](docs/rc3.md)、[docs/rc2.md](docs/rc2.md)、[docs/exp-003.md](docs/exp-003.md)。
 
-> **版本对应**：根目录 `index.html` 是正式版，冻结为 `baseline-2026-12-15.1` 的构建，源码在那个分支。main 的 `src/` 现在是 RC3.2 源码，`src/build.sh` 会覆盖根目录 `index.html`，**发布 RC 时不要直接提交它**：生成后改成 `rc3/index.html`（标题加“RC3.2 试玩”和 noindex，`vendor/`、`skins/` 改为 `../`，localStorage 键加 `rc3-` 前缀），再把根目录 `index.html` 还原。
+> **版本对应**：根目录 `index.html` 是正式版，冻结为 `baseline-2026-12-15.1` 的构建，源码在那个分支。main 的 `src/` 现在是 RC3.5 源码。**发布 RC 用 `sh src/build-rc3.sh 3.5`**，它只生成 `rc3/index.html`（标题加版本和 noindex，`vendor/`、`skins/` 改为 `../`，localStorage 键加 `rc3-` 前缀）。`src/build.sh` 会覆盖根目录正式版 `index.html`，不要用它发布 RC。
 
 ## 文档
 | 文档 | 内容 |
