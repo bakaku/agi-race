@@ -1,0 +1,4457 @@
+{
+ "format": "agi-race-playlog/1",
+ "build": "rc3.2-mobile",
+ "exported": "2026-12-16T19:02:22.957Z",
+ "note": "每关一条 levels[]；events 里 t=游戏秒，rt=真实毫秒。seed+newGameOpt 可在 Node 用 core.js 的 newGame(seed,opt) 复现开局。",
+ "sessions": [
+  {
+   "id": "mxqhloaa17h5",
+   "build": "rc3.2-mobile",
+   "started": "2026-12-16T18:51:52.498Z",
+   "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36 Antigravity/2.41.1",
+   "screen": "390x844",
+   "meta0": {
+    "patents": 0,
+    "tech": {},
+    "chClear": {}
+   },
+   "levels": [
+    {
+     "mode": "ch",
+     "ch": "surface",
+     "level": 1,
+     "dailyKey": null,
+     "founder": "f0",
+     "diff": 1,
+     "mod": "calm",
+     "mod2": null,
+     "perks": [],
+     "rivals": [
+      "🇺🇸 星门 AI",
+      "🇦🇪 蜃景 AI",
+      "🇨🇳 北辰智能"
+     ],
+     "tech": {},
+     "seed": 3300797,
+     "newGameOpt": {
+      "level": 1,
+      "ch": "surface",
+      "tech": {},
+      "perks": [],
+      "founder": "f0",
+      "diff": 1,
+      "mod": "calm",
+      "boss": false,
+      "rivals": [
+       2,
+       10,
+       9
+      ],
+      "locked": [
+       "r2",
+       "r10",
+       "r5",
+       "r8",
+       "k5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 130,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 141.25,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.05,
+       "rt": 2604
+      },
+      {
+       "snap": {
+        "money": 152.53,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.11,
+       "rt": 5254
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 2.42447925060042,
+       "steady": false,
+       "t": 24.68,
+       "rt": 6455
+      },
+      {
+       "snap": {
+        "money": 163.81,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.2,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         2.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.18,
+       "rt": 7904
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 3.7677945505631034,
+       "steady": false,
+       "t": 31.13,
+       "rt": 8154
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 3.8275221834062796,
+       "steady": false,
+       "t": 34.75,
+       "rt": 9105
+      },
+      {
+       "name": "投资人加注",
+       "option": "接受",
+       "idx": 0,
+       "riskBefore": 5.2,
+       "riskAfter": 13.2,
+       "type": "event_choice",
+       "t": 40.07,
+       "rt": 24126
+      },
+      {
+       "snap": {
+        "money": 205.2,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 13.2,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         3.77,
+         3.83,
+         2.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.35,
+       "rt": 24180
+      },
+      {
+       "snap": {
+        "money": 216.57,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 13.3,
+        "p": 0,
+        "pend": 0.02,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         3.77,
+         3.83,
+         2.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 50.51,
+       "rt": 26853
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 3.192349492812703,
+       "steady": false,
+       "t": 54.13,
+       "rt": 27354
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 3.835913462076803,
+       "steady": false,
+       "t": 59.83,
+       "rt": 28103
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "r3",
+        "a6",
+        "r6"
+       ],
+       "picked": "r3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.02,
+       "rt": 40209
+      },
+      {
+       "snap": {
+        "money": 228.09,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 13.4,
+        "p": 0,
+        "pend": 0.02,
+        "power": 10.5,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         7.6,
+         3.83,
+         5.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 60.79,
+       "rt": 40305
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 4.428154182168521,
+       "steady": false,
+       "t": 70.28,
+       "rt": 41553
+      },
+      {
+       "snap": {
+        "money": 239.57,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 13.4,
+        "p": 0,
+        "pend": 0.02,
+        "power": 10.5,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         7.6,
+         8.26,
+         5.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 71.04,
+       "rt": 41654
+      },
+      {
+       "k": "prod",
+       "n": 1,
+       "count": 2,
+       "moneyAfter": 235.05,
+       "type": "build",
+       "t": 75.22,
+       "rt": 42210
+      },
+      {
+       "snap": {
+        "money": 248.88,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 13.5,
+        "p": 0,
+        "pend": 0.02,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         7.6,
+         8.26,
+         5.62
+        ]
+       },
+       "type": "snapshot",
+       "t": 81.31,
+       "rt": 43004
+      },
+      {
+       "kind": "tap",
+       "score": 0.333,
+       "type": "minigame",
+       "t": 89.66,
+       "rt": 157042
+      },
+      {
+       "name": "越狱丑闻",
+       "option": "🎮 亲自带队修补",
+       "idx": 2,
+       "mgScore": 0.333,
+       "riskBefore": 13.6,
+       "riskAfter": 10.9,
+       "type": "event_choice",
+       "t": 89.66,
+       "rt": 157042
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 4.4539091513527485,
+       "steady": false,
+       "t": 91.19,
+       "rt": 157204
+      },
+      {
+       "snap": {
+        "money": 266.87,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 10.9,
+        "p": 0,
+        "pend": 0.03,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         7.6,
+         8.26,
+         10.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 91.57,
+       "rt": 157254
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 2.955772909431854,
+       "steady": false,
+       "t": 91.95,
+       "rt": 157303
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.08528499177874,
+       "steady": false,
+       "t": 100.31,
+       "rt": 158404
+      },
+      {
+       "snap": {
+        "money": 290.18,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 11,
+        "p": 0,
+        "pend": 0.03,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         13.69,
+         11.21,
+         10.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 101.83,
+       "rt": 158604
+      },
+      {
+       "snap": {
+        "money": 313.49,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 11.1,
+        "p": 0,
+        "pend": 0.03,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         13.69,
+         11.21,
+         10.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 112.09,
+       "rt": 159953
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 3.5191281519663398,
+       "steady": false,
+       "t": 116.26,
+       "rt": 160503
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a6",
+        "a9",
+        "a8"
+       ],
+       "picked": "a6",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.07,
+       "rt": 172314
+      },
+      {
+       "snap": {
+        "money": 336.8,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 11.2,
+        "p": 0,
+        "pend": 0.03,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         13.69,
+         14.73,
+         10.07
+        ]
+       },
+       "type": "snapshot",
+       "t": 122.35,
+       "rt": 172604
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 4.695129740121347,
+       "steady": false,
+       "t": 126.15,
+       "rt": 173104
+      },
+      {
+       "snap": {
+        "money": 360.11,
+        "net": 2.272,
+        "inc": 2.87,
+        "risk": 11.3,
+        "p": 0,
+        "pend": 0.04,
+        "power": 8.4,
+        "bal": 0.89,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         13.69,
+         14.73,
+         14.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 132.6,
+       "rt": 173953
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 255.59,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 132.6,
+       "rt": 173963
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.357085039598511,
+       "steady": false,
+       "t": 137.93,
+       "rt": 174654
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 188.81,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 137.93,
+       "rt": 174686
+      },
+      {
+       "snap": {
+        "money": 188.03,
+        "net": -0.158,
+        "inc": 2.87,
+        "risk": 12,
+        "p": 0,
+        "pend": 0.05,
+        "power": 61.5,
+        "bal": 0.567,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 1,
+         "prod": 2
+        },
+        "rv": [
+         20.05,
+         14.73,
+         14.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 142.86,
+       "rt": 175303
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 96.22,
+       "trig": {
+        "dm": 0,
+        "dp": 2.25,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 143.63,
+       "rt": 175419
+      },
+      {
+       "kind": "align",
+       "score": 0,
+       "type": "minigame",
+       "t": 145.72,
+       "rt": 193617
+      },
+      {
+       "name": "黑客松爆满",
+       "option": "🎮 亲自上台评审",
+       "idx": 2,
+       "mgScore": 0,
+       "riskBefore": 12.2,
+       "riskAfter": 12.2,
+       "type": "event_choice",
+       "t": 145.72,
+       "rt": 193617
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.211606789185926,
+       "steady": false,
+       "t": 149.14,
+       "rt": 194054
+      },
+      {
+       "snap": {
+        "money": 83.69,
+        "net": -1.346,
+        "inc": 2.87,
+        "risk": 12.4,
+        "p": 2.25,
+        "pend": 0.11,
+        "power": 211.3,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 2
+        },
+        "rv": [
+         20.05,
+         19.94,
+         14.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 152.94,
+       "rt": 194554
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 4.469944590385096,
+       "steady": false,
+       "t": 162.44,
+       "rt": 195803
+      },
+      {
+       "snap": {
+        "money": 69.88,
+        "net": -1.346,
+        "inc": 2.87,
+        "risk": 12.8,
+        "p": 2.25,
+        "pend": 0.17,
+        "power": 211.3,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 2
+        },
+        "rv": [
+         24.52,
+         19.94,
+         14.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 163.2,
+       "rt": 195904
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.0035396786352715,
+       "steady": false,
+       "t": 166.62,
+       "rt": 196353
+      },
+      {
+       "snap": {
+        "money": 56.08,
+        "net": -1.346,
+        "inc": 2.87,
+        "risk": 13.2,
+        "p": 2.25,
+        "pend": 0.24,
+        "power": 211.3,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 2
+        },
+        "rv": [
+         24.52,
+         19.94,
+         20.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 173.46,
+       "rt": 197254
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "b3",
+        "k3",
+        "r7"
+       ],
+       "picked": "k3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.11,
+       "rt": 210577
+      },
+      {
+       "snap": {
+        "money": 194.54,
+        "net": -1.346,
+        "inc": 2.87,
+        "risk": 13.5,
+        "p": 2.25,
+        "pend": 0.3,
+        "power": 211.3,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 2
+        },
+        "rv": [
+         24.52,
+         19.94,
+         20.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 183.53,
+       "rt": 211003
+      },
+      {
+       "type": "release",
+       "g": 0.4954469970405756,
+       "b": 1.5,
+       "cash": 51.66000000000002,
+       "auto": false,
+       "reason": "manual",
+       "t": 187.71,
+       "rt": 211601
+      },
+      {
+       "snap": {
+        "money": 232.39,
+        "net": -1.346,
+        "inc": 2.87,
+        "risk": 13.9,
+        "p": 2.75,
+        "pend": 0.04,
+        "power": 211.3,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 2
+        },
+        "rv": [
+         24.52,
+         19.94,
+         20.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 193.79,
+       "rt": 212354
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 8.554391042244882,
+       "steady": false,
+       "t": 198.35,
+       "rt": 212954
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇦🇪 蜃景 AI",
+       "t": 198.35,
+       "rt": 212954
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 5.648559540586691,
+       "steady": false,
+       "t": 201.39,
+       "rt": 213354
+      },
+      {
+       "k": "prod",
+       "n": 1,
+       "count": 3,
+       "moneyAfter": 211.58,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 201.39,
+       "rt": 213401
+      },
+      {
+       "name": "机房过热",
+       "option": "临时加装空调",
+       "idx": 1,
+       "riskBefore": 14.2,
+       "riskAfter": 14.2,
+       "type": "event_choice",
+       "t": 201.6,
+       "rt": 220720
+      },
+      {
+       "snap": {
+        "money": 200.22,
+        "net": -0.193,
+        "inc": 4.08,
+        "risk": 14.3,
+        "p": 2.75,
+        "pend": 0.1,
+        "power": 210.2,
+        "bal": 1,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 3
+        },
+        "rv": [
+         24.52,
+         28.5,
+         26.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 203.88,
+       "rt": 221003
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 9.524007654074635,
+       "steady": false,
+       "t": 210.34,
+       "rt": 221854
+      },
+      {
+       "k": "prod",
+       "n": 7,
+       "count": 10,
+       "moneyAfter": 63.73,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 213.38,
+       "rt": 222263
+      },
+      {
+       "snap": {
+        "money": 79.13,
+        "net": 20.06,
+        "inc": 24.65,
+        "risk": 14.7,
+        "p": 2.75,
+        "pend": 0.17,
+        "power": 196.5,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         34.04,
+         28.5,
+         26.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 214.15,
+       "rt": 222354
+      },
+      {
+       "snap": {
+        "money": 284.88,
+        "net": 20.06,
+        "inc": 24.65,
+        "risk": 15.3,
+        "p": 2.75,
+        "pend": 0.23,
+        "power": 196.5,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         34.04,
+         28.5,
+         26.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 224.4,
+       "rt": 223703
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.752051873886351,
+       "steady": false,
+       "t": 231.62,
+       "rt": 224653
+      },
+      {
+       "snap": {
+        "money": 490.75,
+        "net": 20.06,
+        "inc": 24.65,
+        "risk": 15.9,
+        "p": 2.75,
+        "pend": 0.29,
+        "power": 196.5,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         34.04,
+         35.25,
+         26.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 234.67,
+       "rt": 225054
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 6.247048193021037,
+       "steady": false,
+       "t": 239.22,
+       "rt": 225653
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "b4",
+        "r1",
+        "b6"
+       ],
+       "picked": "r1",
+       "skip": false,
+       "type": "card_pick",
+       "t": 240.17,
+       "rt": 232922
+      },
+      {
+       "snap": {
+        "money": 692.68,
+        "net": 20.06,
+        "inc": 24.65,
+        "risk": 16.5,
+        "p": 2.75,
+        "pend": 0.35,
+        "power": 196.5,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         40.29,
+         35.25,
+         26.42
+        ]
+       },
+       "type": "snapshot",
+       "t": 244.73,
+       "rt": 233503
+      },
+      {
+       "type": "release",
+       "g": 0.5064529914799264,
+       "b": 1.3958058723866318,
+       "cash": 410.71231082578726,
+       "auto": false,
+       "reason": "manual",
+       "t": 247.39,
+       "rt": 233899
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 8.48812835387554,
+       "steady": false,
+       "t": 248.92,
+       "rt": 234054
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 911.18,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 253.85,
+       "rt": 234752
+      },
+      {
+       "snap": {
+        "money": 937.72,
+        "net": 23.162,
+        "inc": 29.49,
+        "risk": 17.2,
+        "p": 3.25,
+        "pend": 0.05,
+        "power": 321.8,
+        "bal": 0.835,
+        "b": {
+         "gpu": 20,
+         "data": 10,
+         "lab": 12,
+         "prod": 12
+        },
+        "rv": [
+         40.29,
+         35.25,
+         34.91
+        ]
+       },
+       "type": "snapshot",
+       "t": 255,
+       "rt": 234854
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 793.11,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 259.55,
+       "rt": 235478
+      },
+      {
+       "name": "神秘的天使投资",
+       "option": "接下",
+       "idx": 0,
+       "roll": {
+        "ok": false,
+        "p": 0.5
+       },
+       "riskBefore": 17.8,
+       "riskAfter": 32.8,
+       "type": "event_choice",
+       "t": 259.74,
+       "rt": 245330
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 5.556377519538538,
+       "steady": false,
+       "t": 263.55,
+       "rt": 245803
+      },
+      {
+       "snap": {
+        "money": 917.79,
+        "net": 22.605,
+        "inc": 29.49,
+        "risk": 33.5,
+        "p": 3.25,
+        "pend": 0.18,
+        "power": 522.6,
+        "bal": 0.879,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 12,
+         "prod": 12
+        },
+        "rv": [
+         45.84,
+         35.25,
+         34.91
+        ]
+       },
+       "type": "snapshot",
+       "t": 265.07,
+       "rt": 246004
+      },
+      {
+       "k": "lab",
+       "n": 8,
+       "count": 20,
+       "moneyAfter": 616.12,
+       "trig": {
+        "dm": 0,
+        "dp": 2,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 265.82,
+       "rt": 246154
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 7.659786222666827,
+       "steady": false,
+       "t": 266.59,
+       "rt": 246204
+      },
+      {
+       "k": "prod",
+       "n": 8,
+       "count": 20,
+       "moneyAfter": 153.69,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 271.53,
+       "rt": 246872
+      },
+      {
+       "snap": {
+        "money": 492.98,
+        "net": 89.447,
+        "inc": 97.25,
+        "risk": 34.6,
+        "p": 5.25,
+        "pend": 0.43,
+        "power": 803.5,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         45.84,
+         42.91,
+         34.91
+        ]
+       },
+       "type": "snapshot",
+       "t": 275.32,
+       "rt": 247353
+      },
+      {
+       "snap": {
+        "money": 1411.32,
+        "net": 89.447,
+        "inc": 97.25,
+        "risk": 35.8,
+        "p": 5.25,
+        "pend": 0.67,
+        "power": 803.5,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         45.84,
+         42.91,
+         34.91
+        ]
+       },
+       "type": "snapshot",
+       "t": 285.59,
+       "rt": 248704
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 7.983245095116078,
+       "steady": false,
+       "t": 290.15,
+       "rt": 249304
+      },
+      {
+       "snap": {
+        "money": 2328.84,
+        "net": 89.447,
+        "inc": 97.25,
+        "risk": 37.1,
+        "p": 5.25,
+        "pend": 0.92,
+        "power": 803.5,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         45.84,
+         42.91,
+         42.89
+        ]
+       },
+       "type": "snapshot",
+       "t": 295.85,
+       "rt": 250054
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 7.937649501484652,
+       "steady": false,
+       "t": 296.61,
+       "rt": 250154
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 296.61,
+       "rt": 250154
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "c9",
+        "b3",
+        "k4"
+       ],
+       "picked": "b3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 300.02,
+       "rt": 258834
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 8.242531313189199,
+       "steady": false,
+       "t": 301.92,
+       "rt": 259053
+      },
+      {
+       "snap": {
+        "money": 3246.23,
+        "net": 89.447,
+        "inc": 97.25,
+        "risk": 38.3,
+        "p": 5.25,
+        "pend": 1.17,
+        "power": 803.5,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         53.78,
+         51.15,
+         42.89
+        ]
+       },
+       "type": "snapshot",
+       "t": 306.1,
+       "rt": 259604
+      },
+      {
+       "type": "release",
+       "g": 1.5645198061846974,
+       "b": 1.3,
+       "cash": 1517.1000000000004,
+       "auto": false,
+       "reason": "manual",
+       "t": 307.62,
+       "rt": 259803
+      },
+      {
+       "name": "开发者大会刷屏",
+       "option": "开放 API 内测",
+       "idx": 1,
+       "riskBefore": 39,
+       "riskAfter": 39,
+       "type": "event_choice",
+       "t": 311.8,
+       "rt": 270420
+      },
+      {
+       "snap": {
+        "money": 6977.72,
+        "net": 89.447,
+        "inc": 97.25,
+        "risk": 39.5,
+        "p": 6.82,
+        "pend": 0.21,
+        "power": 803.5,
+        "bal": 0.997,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         53.78,
+         51.15,
+         42.89
+        ]
+       },
+       "type": "snapshot",
+       "t": 316.36,
+       "rt": 271003
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 6222.49,
+       "trig": {
+        "dm": 382.05,
+        "dp": 0,
+        "dr": -15
+       },
+       "type": "build",
+       "t": 317.89,
+       "rt": 271243
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 5931.21,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 323.58,
+       "rt": 271963
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 7.542737206456637,
+       "steady": false,
+       "t": 326.25,
+       "rt": 272304
+      },
+      {
+       "snap": {
+        "money": 6227.99,
+        "net": 97.527,
+        "inc": 106.93,
+        "risk": 26.4,
+        "p": 6.82,
+        "pend": 0.6,
+        "power": 1707.8,
+        "bal": 0.912,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 22,
+         "prod": 22
+        },
+        "rv": [
+         53.78,
+         51.15,
+         50.43
+        ]
+       },
+       "type": "snapshot",
+       "t": 326.63,
+       "rt": 272354
+      },
+      {
+       "k": "lab",
+       "n": 8,
+       "count": 30,
+       "moneyAfter": 5268.3,
+       "trig": {
+        "dm": 0,
+        "dp": 2,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 328.9,
+       "rt": 272680
+      },
+      {
+       "k": "prod",
+       "n": 8,
+       "count": 30,
+       "moneyAfter": 3408.18,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 334.22,
+       "rt": 273396
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 10.374000917516327,
+       "steady": false,
+       "t": 334.6,
+       "rt": 273403
+      },
+      {
+       "snap": {
+        "money": 4156.44,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 28.1,
+        "p": 8.82,
+        "pend": 1.31,
+        "power": 2450.4,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         64.16,
+         51.15,
+         50.43
+        ]
+       },
+       "type": "snapshot",
+       "t": 336.89,
+       "rt": 273704
+      },
+      {
+       "enabled": true,
+       "type": "assist_toggle",
+       "t": 339.93,
+       "rt": 274114
+      },
+      {
+       "type": "release",
+       "g": 2.0199704091093182,
+       "b": 1.301852604169026,
+       "cash": 2460.9168147130654,
+       "auto": true,
+       "reason": "timer",
+       "t": 340.3,
+       "rt": 274153
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 9.816775067024539,
+       "steady": false,
+       "t": 341.44,
+       "rt": 274303
+      },
+      {
+       "snap": {
+        "money": 9497.49,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 29.9,
+        "p": 10.84,
+        "pend": 0.52,
+        "power": 2450.4,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         64.16,
+         60.97,
+         50.43
+        ]
+       },
+       "type": "snapshot",
+       "t": 347.14,
+       "rt": 275053
+      },
+      {
+       "snap": {
+        "money": 12379.96,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 31.8,
+        "p": 10.84,
+        "pend": 1.27,
+        "power": 2450.4,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         64.16,
+         60.97,
+         50.43
+        ]
+       },
+       "type": "snapshot",
+       "t": 357.4,
+       "rt": 276403
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 7.335134371863091,
+       "steady": false,
+       "t": 359.3,
+       "rt": 276653
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "c5",
+        "k1",
+        "c10"
+       ],
+       "picked": "c5",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.07,
+       "rt": 284678
+      },
+      {
+       "snap": {
+        "money": 16033.27,
+        "net": 382.541,
+        "inc": 392.49,
+        "risk": 33.6,
+        "p": 10.84,
+        "pend": 2.05,
+        "power": 2572.9,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         64.16,
+         67.89,
+         57.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 367.66,
+       "rt": 285653
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.917442734143824,
+       "steady": false,
+       "t": 367.66,
+       "rt": 285653
+      },
+      {
+       "type": "release",
+       "g": 2.955681233130485,
+       "b": 1.3,
+       "cash": 3102.8614081550245,
+       "auto": true,
+       "reason": "timer",
+       "t": 370.71,
+       "rt": 286054
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 40,
+       "moneyAfter": 17564.44,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 371.09,
+       "rt": 286119
+      },
+      {
+       "name": "芯片禁运",
+       "option": "高价囤货",
+       "idx": 0,
+       "riskBefore": 34.3,
+       "riskAfter": 34.3,
+       "type": "event_choice",
+       "t": 371.46,
+       "rt": 297011
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 10.957332972893047,
+       "steady": false,
+       "t": 372.22,
+       "rt": 297103
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 0,
+       "r": "🇺🇸 星门 AI",
+       "t": 372.22,
+       "rt": 297103
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 40,
+       "moneyAfter": 14648.27,
+       "trig": {
+        "dm": 1296.91,
+        "dp": 0,
+        "dr": -15
+       },
+       "type": "build",
+       "t": 377.54,
+       "rt": 297827
+      },
+      {
+       "snap": {
+        "money": 14822.47,
+        "net": 406.422,
+        "inc": 418.626,
+        "risk": 20.5,
+        "p": 13.79,
+        "pend": 0.63,
+        "power": 3204.8,
+        "bal": 0.996,
+        "b": {
+         "gpu": 40,
+         "data": 40,
+         "lab": 32,
+         "prod": 32
+        },
+        "rv": [
+         75.11,
+         67.89,
+         57.77
+        ]
+       },
+       "type": "snapshot",
+       "t": 377.97,
+       "rt": 297860
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 42,
+       "moneyAfter": 10409.28,
+       "trig": {
+        "dm": 0,
+        "dp": 2.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 382.86,
+       "rt": 298546
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.289693265556062,
+       "steady": false,
+       "t": 386.28,
+       "rt": 298954
+      },
+      {
+       "snap": {
+        "money": 12564.42,
+        "net": 405.449,
+        "inc": 418.626,
+        "risk": 22.8,
+        "p": 16.29,
+        "pend": 1.66,
+        "power": 3513.2,
+        "bal": 0.998,
+        "b": {
+         "gpu": 40,
+         "data": 40,
+         "lab": 42,
+         "prod": 32
+        },
+        "rv": [
+         75.11,
+         67.89,
+         64.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 388.18,
+       "rt": 299203
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 50,
+       "moneyAfter": 2936.21,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 388.56,
+       "rt": 299288
+      },
+      {
+       "snap": {
+        "money": 6940.62,
+        "net": 405.306,
+        "inc": 418.626,
+        "risk": 25,
+        "p": 16.29,
+        "pend": 3.04,
+        "power": 4526,
+        "bal": 0.9,
+        "b": {
+         "gpu": 40,
+         "data": 50,
+         "lab": 42,
+         "prod": 32
+        },
+        "rv": [
+         75.11,
+         67.89,
+         64.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 398.44,
+       "rt": 300553
+      },
+      {
+       "type": "release",
+       "g": 4.993568505041214,
+       "b": 1.4671051041694978,
+       "cash": 3756.688406842589,
+       "auto": true,
+       "reason": "timer",
+       "t": 401.1,
+       "rt": 300904
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 10.885497855964925,
+       "steady": false,
+       "t": 406.8,
+       "rt": 301653
+      },
+      {
+       "snap": {
+        "money": 14854.83,
+        "net": 405.306,
+        "inc": 418.626,
+        "risk": 27.1,
+        "p": 21.29,
+        "pend": 1.03,
+        "power": 4526,
+        "bal": 0.9,
+        "b": {
+         "gpu": 40,
+         "data": 50,
+         "lab": 42,
+         "prod": 32
+        },
+        "rv": [
+         75.11,
+         78.77,
+         64.06
+        ]
+       },
+       "type": "snapshot",
+       "t": 408.7,
+       "rt": 301903
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 12.791281974863102,
+       "steady": false,
+       "t": 410.98,
+       "rt": 302203
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.232773616695481,
+       "steady": false,
+       "t": 411.74,
+       "rt": 302304
+      },
+      {
+       "snap": {
+        "money": 19013.57,
+        "net": 405.306,
+        "inc": 418.626,
+        "risk": 29.2,
+        "p": 21.29,
+        "pend": 2.42,
+        "power": 4526,
+        "bal": 0.9,
+        "b": {
+         "gpu": 40,
+         "data": 50,
+         "lab": 42,
+         "prod": 32
+        },
+        "rv": [
+         87.9,
+         78.77,
+         70.29
+        ]
+       },
+       "type": "snapshot",
+       "t": 418.96,
+       "rt": 303253
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "c12",
+        "b9",
+        "c3"
+       ],
+       "picked": "c12",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.1,
+       "rt": 310795
+      },
+      {
+       "name": "先进封装告急",
+       "option": "预付两年产能",
+       "idx": 0,
+       "riskBefore": 33.8,
+       "riskAfter": 33.8,
+       "type": "event_choice",
+       "t": 426.55,
+       "rt": 319870
+      },
+      {
+       "snap": {
+        "money": 83173.52,
+        "net": 405.306,
+        "inc": 418.626,
+        "risk": 34.4,
+        "p": 21.29,
+        "pend": 3.82,
+        "power": 4526,
+        "bal": 0.9,
+        "b": {
+         "gpu": 40,
+         "data": 50,
+         "lab": 42,
+         "prod": 32
+        },
+        "rv": [
+         87.9,
+         78.77,
+         70.29
+        ]
+       },
+       "type": "snapshot",
+       "t": 429.21,
+       "rt": 320203
+      },
+      {
+       "type": "release",
+       "g": 6.065683453441497,
+       "b": 1.4606075000014154,
+       "cash": 3740.2829074091715,
+       "auto": true,
+       "reason": "timer",
+       "t": 431.87,
+       "rt": 320553
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 50,
+       "moneyAfter": 79876.08,
+       "trig": {
+        "dm": 4402.45,
+        "dp": 0,
+        "dr": -15
+       },
+       "type": "build",
+       "t": 437.19,
+       "rt": 321302
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.7209607116650405,
+       "steady": false,
+       "t": 438.33,
+       "rt": 321403
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 9.372316539278472,
+       "steady": false,
+       "t": 438.72,
+       "rt": 321454
+      },
+      {
+       "snap": {
+        "money": 80858.36,
+        "net": 430.823,
+        "inc": 444.762,
+        "risk": 21.7,
+        "p": 27.35,
+        "pend": 1.19,
+        "power": 6479.8,
+        "bal": 0.938,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 44,
+         "prod": 34
+        },
+        "rv": [
+         87.9,
+         88.14,
+         77.01
+        ]
+       },
+       "type": "snapshot",
+       "t": 439.47,
+       "rt": 321553
+      },
+      {
+       "k": "lab",
+       "n": 6,
+       "count": 50,
+       "moneyAfter": 68880.94,
+       "trig": {
+        "dm": 0,
+        "dp": 1.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 443.28,
+       "rt": 322071
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 12.004320279914829,
+       "steady": false,
+       "t": 445.55,
+       "rt": 322353
+      },
+      {
+       "k": "prod",
+       "n": 16,
+       "count": 50,
+       "moneyAfter": 19717.35,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 448.97,
+       "rt": 322838
+      },
+      {
+       "snap": {
+        "money": 20708.99,
+        "net": 1293.156,
+        "inc": 1307.25,
+        "risk": 24.4,
+        "p": 28.85,
+        "pend": 3.63,
+        "power": 8674.2,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         99.91,
+         88.14,
+         77.01
+        ]
+       },
+       "type": "snapshot",
+       "t": 449.74,
+       "rt": 322904
+      },
+      {
+       "snap": {
+        "money": 33972.84,
+        "net": 1293.156,
+        "inc": 1307.25,
+        "risk": 27.5,
+        "p": 28.85,
+        "pend": 6.3,
+        "power": 8674.2,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         99.91,
+         88.14,
+         77.01
+        ]
+       },
+       "type": "snapshot",
+       "t": 460,
+       "rt": 324253
+      },
+      {
+       "type": "release",
+       "g": 9.929356020276582,
+       "b": 1.4399628125033028,
+       "cash": 11516.470503493732,
+       "auto": true,
+       "reason": "timer",
+       "t": 462.28,
+       "rt": 324554
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 8.863276756176967,
+       "steady": false,
+       "t": 467.59,
+       "rt": 325253
+      },
+      {
+       "snap": {
+        "money": 58758.07,
+        "net": 1293.156,
+        "inc": 1307.25,
+        "risk": 30.5,
+        "p": 38.78,
+        "pend": 2.08,
+        "power": 8674.2,
+        "bal": 0.999,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 50
+        },
+        "rv": [
+         99.91,
+         97.01,
+         77.01
+        ]
+       },
+       "type": "snapshot",
+       "t": 470.26,
+       "rt": 325604
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 8.778875039493863,
+       "steady": false,
+       "t": 471.78,
+       "rt": 325804
+      },
+      {
+       "name": "对手模型翻车",
+       "option": "趁机挖人",
+       "idx": 0,
+       "riskBefore": 31.5,
+       "riskAfter": 31.5,
+       "type": "event_choice",
+       "t": 473.49,
+       "rt": 332961
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 星门 AI",
+       "g": 12.057303309489473,
+       "steady": false,
+       "t": 478.63,
+       "rt": 333653
+      },
+      {
+       "why": "rival",
+       "type": "level_end",
+       "t": 478.63,
+       "rt": 333654
+      }
+     ],
+     "result": {
+      "why": "rival",
+      "ending": "rival",
+      "title": "被抢先一步",
+      "t": 478.63,
+      "rels": 8,
+      "nodes": [
+       1,
+       0,
+       0
+      ],
+      "picks": [
+       "r3",
+       "a6",
+       "k3",
+       "r1",
+       "b3",
+       "c5",
+       "c12"
+      ],
+      "incidents": [],
+      "crises": 0,
+      "skips": 0,
+      "snap": {
+       "money": 69586.05,
+       "net": 1293.156,
+       "inc": 1307.25,
+       "risk": 33,
+       "p": 38.78,
+       "pend": 4.26,
+       "power": 8674.2,
+       "bal": 0.999,
+       "b": {
+        "gpu": 50,
+        "data": 50,
+        "lab": 50,
+        "prod": 50
+       },
+       "rv": [
+        107.97,
+        97.01,
+        85.79
+       ]
+      }
+     },
+     "assistAtStart": false
+    },
+    {
+     "mode": "ch",
+     "ch": "surface",
+     "level": 1,
+     "dailyKey": null,
+     "founder": "f0",
+     "diff": 1,
+     "mod": "calm",
+     "mod2": null,
+     "perks": [],
+     "rivals": [
+      "🇺🇸 前沿纪元",
+      "🇦🇪 蜃景 AI",
+      "🇨🇳 北辰智能"
+     ],
+     "tech": {},
+     "seed": 3673780,
+     "newGameOpt": {
+      "level": 1,
+      "ch": "surface",
+      "tech": {},
+      "perks": [],
+      "founder": "f0",
+      "diff": 1,
+      "mod": "calm",
+      "boss": false,
+      "rivals": [
+       0,
+       10,
+       9
+      ],
+      "locked": [
+       "r2",
+       "r5",
+       "r8",
+       "k5"
+      ]
+     },
+     "events": [
+      {
+       "snap": {
+        "money": 130,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "level_start",
+       "t": 0,
+       "rt": 0
+      },
+      {
+       "snap": {
+        "money": 141.28,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 10.07,
+       "rt": 1776
+      },
+      {
+       "snap": {
+        "money": 152.77,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.1,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         0,
+         0,
+         0
+        ]
+       },
+       "type": "snapshot",
+       "t": 20.33,
+       "rt": 3126
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 2.5278018003285747,
+       "steady": false,
+       "t": 21.47,
+       "rt": 3276
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 2.251352457930594,
+       "steady": false,
+       "t": 22.99,
+       "rt": 3475
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 3.102995392885725,
+       "steady": false,
+       "t": 28.69,
+       "rt": 4226
+      },
+      {
+       "snap": {
+        "money": 164.26,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.2,
+        "p": 0,
+        "pend": 0.01,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.53,
+         3.1,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 30.59,
+       "rt": 4475
+      },
+      {
+       "type": "release",
+       "g": 0.01228844518051928,
+       "b": 1.2286313541697338,
+       "cash": 13.718950679317153,
+       "auto": true,
+       "reason": "timer",
+       "t": 33.63,
+       "rt": 4876
+      },
+      {
+       "name": "冷却液停产",
+       "option": "囤一批冷却液",
+       "idx": 0,
+       "riskBefore": 5.2,
+       "riskAfter": 5.2,
+       "type": "event_choice",
+       "t": 40.09,
+       "rt": 14292
+      },
+      {
+       "snap": {
+        "money": 181.47,
+        "net": 1.12,
+        "inc": 1.66,
+        "risk": 5.2,
+        "p": 0.01,
+        "pend": 0,
+        "power": 9.9,
+        "bal": 0.969,
+        "b": {
+         "gpu": 1,
+         "data": 1,
+         "lab": 1,
+         "prod": 1
+        },
+        "rv": [
+         2.53,
+         3.1,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 40.85,
+       "rt": 14375
+      },
+      {
+       "k": "prod",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 33,
+       "type": "build",
+       "t": 46.17,
+       "rt": 15081
+      },
+      {
+       "k": "gpu",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 36.28,
+       "type": "build",
+       "t": 50.73,
+       "rt": 15698
+      },
+      {
+       "snap": {
+        "money": 44.62,
+        "net": 21.95,
+        "inc": 24.65,
+        "risk": 5.5,
+        "p": 0.01,
+        "pend": 0,
+        "power": 19.5,
+        "bal": 0.469,
+        "b": {
+         "gpu": 10,
+         "data": 1,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         2.53,
+         3.1,
+         2.25
+        ]
+       },
+       "type": "snapshot",
+       "t": 51.11,
+       "rt": 15725
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 3.108627003877063,
+       "steady": false,
+       "t": 51.87,
+       "rt": 15825
+      },
+      {
+       "k": "data",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 66.67,
+       "type": "build",
+       "t": 55.29,
+       "rt": 16315
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 5.051175700141872,
+       "steady": false,
+       "t": 59.46,
+       "rt": 16824
+      },
+      {
+       "year": 2026,
+       "offered": [
+        "a6",
+        "a2",
+        "r9"
+       ],
+       "picked": "a6",
+       "skip": false,
+       "type": "card_pick",
+       "t": 60.03,
+       "rt": 23741
+      },
+      {
+       "snap": {
+        "money": 191.48,
+        "net": 21.248,
+        "inc": 24.65,
+        "risk": 6.4,
+        "p": 0.01,
+        "pend": 0.02,
+        "power": 54.8,
+        "bal": 0.581,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 1,
+         "prod": 10
+        },
+        "rv": [
+         7.58,
+         3.1,
+         5.36
+        ]
+       },
+       "type": "snapshot",
+       "t": 61.16,
+       "rt": 23875
+      },
+      {
+       "type": "release",
+       "g": 0.02687275969386672,
+       "b": 1.2728558333352207,
+       "cash": 191.8218131288281,
+       "auto": true,
+       "reason": "timer",
+       "t": 64.2,
+       "rt": 24276
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 4.604490332193344,
+       "steady": false,
+       "t": 66.1,
+       "rt": 24525
+      },
+      {
+       "k": "lab",
+       "n": 9,
+       "count": 10,
+       "moneyAfter": 404.73,
+       "trig": {
+        "dm": 0,
+        "dp": 2.25,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 66.48,
+       "rt": 24595
+      },
+      {
+       "snap": {
+        "money": 503.69,
+        "net": 20.06,
+        "inc": 24.65,
+        "risk": 7.2,
+        "p": 2.29,
+        "pend": 0.03,
+        "power": 185.4,
+        "bal": 0.993,
+        "b": {
+         "gpu": 10,
+         "data": 10,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         7.58,
+         7.71,
+         5.36
+        ]
+       },
+       "type": "snapshot",
+       "t": 71.42,
+       "rt": 25225
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 128.53,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 71.42,
+       "rt": 25249
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 48.98,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 80.54,
+       "rt": 26464
+      },
+      {
+       "snap": {
+        "money": 69.59,
+        "net": 18.132,
+        "inc": 24.65,
+        "risk": 8.6,
+        "p": 2.29,
+        "pend": 0.12,
+        "power": 456.9,
+        "bal": 0.846,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         7.58,
+         7.71,
+         5.36
+        ]
+       },
+       "type": "snapshot",
+       "t": 81.68,
+       "rt": 26575
+      },
+      {
+       "type": "release",
+       "g": 0.3425955711442491,
+       "b": 1.5,
+       "cash": 185.4834605973196,
+       "auto": true,
+       "reason": "full",
+       "t": 89.28,
+       "rt": 27576
+      },
+      {
+       "snap": {
+        "money": 441.17,
+        "net": 18.132,
+        "inc": 24.65,
+        "risk": 9.9,
+        "p": 2.63,
+        "pend": 0.04,
+        "power": 456.9,
+        "bal": 0.846,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 10,
+         "prod": 10
+        },
+        "rv": [
+         7.58,
+         7.71,
+         5.36
+        ]
+       },
+       "type": "snapshot",
+       "t": 91.94,
+       "rt": 27926
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 96.9,
+       "trig": {
+        "dm": 0,
+        "dp": 2.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 92.72,
+       "rt": 28064
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 5.326334880901873,
+       "steady": false,
+       "t": 95.36,
+       "rt": 28376
+      },
+      {
+       "name": "论文泄露",
+       "option": "发律师函",
+       "idx": 1,
+       "riskBefore": 10.7,
+       "riskAfter": 10.7,
+       "type": "event_choice",
+       "t": 100.11,
+       "rt": 34199
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.089259524437847,
+       "steady": false,
+       "t": 101.63,
+       "rt": 34375
+      },
+      {
+       "snap": {
+        "money": 207.27,
+        "net": 17.19,
+        "inc": 24.65,
+        "risk": 10.8,
+        "p": 5.13,
+        "pend": 0.27,
+        "power": 786.8,
+        "bal": 1,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 10
+        },
+        "rv": [
+         12.91,
+         7.71,
+         11.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 102.01,
+       "rt": 34426
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.833824358074909,
+       "steady": false,
+       "t": 108.11,
+       "rt": 35227
+      },
+      {
+       "snap": {
+        "money": 383.56,
+        "net": 17.19,
+        "inc": 24.65,
+        "risk": 11.8,
+        "p": 5.13,
+        "pend": 0.51,
+        "power": 786.8,
+        "bal": 1,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 10
+        },
+        "rv": [
+         12.91,
+         13.54,
+         11.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 112.27,
+       "rt": 35775
+      },
+      {
+       "type": "release",
+       "g": 0.9367800890249488,
+       "b": 1.361588802076255,
+       "cash": 205.3343355735374,
+       "auto": true,
+       "reason": "timer",
+       "t": 119.87,
+       "rt": 36776
+      },
+      {
+       "year": 2027,
+       "offered": [
+        "a5",
+        "a8",
+        "a9"
+       ],
+       "picked": "a9",
+       "skip": false,
+       "type": "card_pick",
+       "t": 120.06,
+       "rt": 42832
+      },
+      {
+       "snap": {
+        "money": 1419.59,
+        "net": 17.19,
+        "inc": 24.65,
+        "risk": 12.7,
+        "p": 6.07,
+        "pend": 0.06,
+        "power": 786.8,
+        "bal": 1,
+        "b": {
+         "gpu": 20,
+         "data": 20,
+         "lab": 20,
+         "prod": 10
+        },
+        "rv": [
+         12.91,
+         13.54,
+         11.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 122.35,
+       "rt": 43127
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 20,
+       "moneyAfter": 821.03,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 125.76,
+       "rt": 43617
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 414.84,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 130.71,
+       "rt": 44237
+      },
+      {
+       "snap": {
+        "money": 582.87,
+        "net": 89.075,
+        "inc": 97.25,
+        "risk": 13.8,
+        "p": 6.07,
+        "pend": 0.31,
+        "power": 1005.8,
+        "bal": 0.845,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         12.91,
+         13.54,
+         11.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 132.6,
+       "rt": 44475
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 4.449588558721305,
+       "steady": false,
+       "t": 134.12,
+       "rt": 44676
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.408648153679279,
+       "steady": false,
+       "t": 139.44,
+       "rt": 45375
+      },
+      {
+       "snap": {
+        "money": 1497.25,
+        "net": 89.075,
+        "inc": 97.25,
+        "risk": 15,
+        "p": 6.07,
+        "pend": 0.62,
+        "power": 1005.8,
+        "bal": 0.845,
+        "b": {
+         "gpu": 20,
+         "data": 30,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         20.31,
+         13.54,
+         15.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 142.86,
+       "rt": 45826
+      },
+      {
+       "k": "gpu",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 359,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 144.38,
+       "rt": 46037
+      },
+      {
+       "type": "release",
+       "g": 1.2724970296918885,
+       "b": 1.3563608333290864,
+       "cash": 802.0993070133754,
+       "auto": true,
+       "reason": "timer",
+       "t": 150.47,
+       "rt": 46827
+      },
+      {
+       "name": "机房过热",
+       "option": "临时加装空调",
+       "idx": 1,
+       "riskBefore": 16.6,
+       "riskAfter": 16.6,
+       "type": "event_choice",
+       "t": 151.6,
+       "rt": 52197
+      },
+      {
+       "snap": {
+        "money": 1672.61,
+        "net": 88.16,
+        "inc": 97.25,
+        "risk": 16.9,
+        "p": 7.34,
+        "pend": 0.13,
+        "power": 1549.9,
+        "bal": 0.896,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 20,
+         "prod": 20
+        },
+        "rv": [
+         20.31,
+         13.54,
+         15.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 153.12,
+       "rt": 52375
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 7.470471741134288,
+       "steady": false,
+       "t": 155.79,
+       "rt": 52726
+      },
+      {
+       "k": "lab",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 745.81,
+       "trig": {
+        "dm": 0,
+        "dp": 2.5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 157.68,
+       "rt": 52982
+      },
+      {
+       "snap": {
+        "money": 1246.26,
+        "net": 87.53,
+        "inc": 97.25,
+        "risk": 18.6,
+        "p": 9.84,
+        "pend": 0.75,
+        "power": 2360.3,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 20
+        },
+        "rv": [
+         20.31,
+         21.01,
+         15.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 163.4,
+       "rt": 53728
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 5.765905578274289,
+       "steady": false,
+       "t": 172.13,
+       "rt": 54877
+      },
+      {
+       "snap": {
+        "money": 2142.46,
+        "net": 87.53,
+        "inc": 97.25,
+        "risk": 20.1,
+        "p": 9.84,
+        "pend": 1.47,
+        "power": 2360.3,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 20
+        },
+        "rv": [
+         20.31,
+         21.01,
+         21.66
+        ]
+       },
+       "type": "snapshot",
+       "t": 173.64,
+       "rt": 55075
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.035468232471313,
+       "steady": false,
+       "t": 177.45,
+       "rt": 55576
+      },
+      {
+       "type": "node",
+       "i": 0,
+       "me": 0,
+       "r": "🇺🇸 前沿纪元",
+       "t": 177.45,
+       "rt": 55576
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 4.051518228553713,
+       "steady": false,
+       "t": 179.36,
+       "rt": 55827
+      },
+      {
+       "year": 2028,
+       "offered": [
+        "k3",
+        "b11",
+        "b3"
+       ],
+       "picked": "k3",
+       "skip": false,
+       "type": "card_pick",
+       "t": 180.1,
+       "rt": 64249
+      },
+      {
+       "type": "release",
+       "g": 2.2265613775275033,
+       "b": 1.1283276822836448,
+       "cash": 667.4077760776654,
+       "auto": true,
+       "reason": "timer",
+       "t": 180.86,
+       "rt": 64327
+      },
+      {
+       "snap": {
+        "money": 6299.99,
+        "net": 87.53,
+        "inc": 97.25,
+        "risk": 21.7,
+        "p": 12.07,
+        "pend": 0.23,
+        "power": 2360.3,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 20
+        },
+        "rv": [
+         27.35,
+         25.06,
+         21.66
+        ]
+       },
+       "type": "snapshot",
+       "t": 183.89,
+       "rt": 64725
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 30,
+       "moneyAfter": 3874.08,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 186.54,
+       "rt": 65082
+      },
+      {
+       "snap": {
+        "money": 6011.06,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 23.4,
+        "p": 12.07,
+        "pend": 0.94,
+        "power": 2311.7,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         27.35,
+         25.06,
+         21.66
+        ]
+       },
+       "type": "snapshot",
+       "t": 194.15,
+       "rt": 66075
+      },
+      {
+       "snap": {
+        "money": 8896.1,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 25.3,
+        "p": 12.07,
+        "pend": 1.65,
+        "power": 2311.7,
+        "bal": 0.999,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         27.35,
+         25.06,
+         21.66
+        ]
+       },
+       "type": "snapshot",
+       "t": 204.42,
+       "rt": 67427
+      },
+      {
+       "type": "release",
+       "g": 2.5211694322196756,
+       "b": 1.5,
+       "cash": 2103.97108953955,
+       "auto": true,
+       "reason": "full",
+       "t": 204.8,
+       "rt": 67477
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 5.78412610842172,
+       "steady": false,
+       "t": 207.45,
+       "rt": 67825
+      },
+      {
+       "name": "光模块降价",
+       "option": "趁低价扩容",
+       "idx": 0,
+       "riskBefore": 25.8,
+       "riskAfter": 25.8,
+       "type": "event_choice",
+       "t": 207.45,
+       "rt": 81140
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.58819129215243,
+       "steady": false,
+       "t": 212.76,
+       "rt": 81824
+      },
+      {
+       "snap": {
+        "money": 13295.72,
+        "net": 280.901,
+        "inc": 290.85,
+        "risk": 27.1,
+        "p": 14.59,
+        "pend": 0.7,
+        "power": 2396.5,
+        "bal": 1,
+        "b": {
+         "gpu": 30,
+         "data": 30,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         34.94,
+         25.06,
+         27.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 214.66,
+       "rt": 82075
+      },
+      {
+       "k": "data",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 1270.3,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 216.94,
+       "rt": 82396
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 8.076274269249875,
+       "steady": false,
+       "t": 222.64,
+       "rt": 83125
+      },
+      {
+       "snap": {
+        "money": 3506.58,
+        "net": 280.183,
+        "inc": 290.85,
+        "risk": 29,
+        "p": 14.59,
+        "pend": 1.65,
+        "power": 3279.3,
+        "bal": 0.84,
+        "b": {
+         "gpu": 30,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         34.94,
+         33.14,
+         27.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 224.92,
+       "rt": 83425
+      },
+      {
+       "snap": {
+        "money": 6381.26,
+        "net": 280.183,
+        "inc": 290.85,
+        "risk": 30.8,
+        "p": 14.59,
+        "pend": 2.66,
+        "power": 3279.3,
+        "bal": 0.84,
+        "b": {
+         "gpu": 30,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         34.94,
+         33.14,
+         27.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 235.18,
+       "rt": 84775
+      },
+      {
+       "type": "release",
+       "g": 3.7622789347940278,
+       "b": 1.404173541675632,
+       "cash": 2497.0940087589483,
+       "auto": true,
+       "reason": "timer",
+       "t": 235.56,
+       "rt": 84825
+      },
+      {
+       "year": 2029,
+       "offered": [
+        "r6",
+        "b13",
+        "a1"
+       ],
+       "picked": null,
+       "skip": true,
+       "type": "card_pick",
+       "t": 240.14,
+       "rt": 94007
+      },
+      {
+       "snap": {
+        "money": 17579.61,
+        "net": 280.183,
+        "inc": 290.85,
+        "risk": 32.7,
+        "p": 18.35,
+        "pend": 0.99,
+        "power": 3279.3,
+        "bal": 0.84,
+        "b": {
+         "gpu": 30,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         34.94,
+         33.14,
+         27.45
+        ]
+       },
+       "type": "snapshot",
+       "t": 245.48,
+       "rt": 94680
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.988624290399332,
+       "steady": false,
+       "t": 246.58,
+       "rt": 94825
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 8.334374030071816,
+       "steady": false,
+       "t": 248.48,
+       "rt": 95075
+      },
+      {
+       "name": "黑客松爆满",
+       "option": "收购最佳作品",
+       "idx": 1,
+       "riskBefore": 34.1,
+       "riskAfter": 34.1,
+       "type": "event_choice",
+       "t": 253.62,
+       "rt": 104223
+      },
+      {
+       "snap": {
+        "money": 20406.92,
+        "net": 289.827,
+        "inc": 300.53,
+        "risk": 34.5,
+        "p": 18.35,
+        "pend": 1.98,
+        "power": 3274.6,
+        "bal": 0.839,
+        "b": {
+         "gpu": 30,
+         "data": 50,
+         "lab": 30,
+         "prod": 31
+        },
+        "rv": [
+         43.27,
+         33.14,
+         34.44
+        ]
+       },
+       "type": "snapshot",
+       "t": 255.5,
+       "rt": 104425
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 7.0554303585777784,
+       "steady": false,
+       "t": 257.77,
+       "rt": 104724
+      },
+      {
+       "k": "gpu",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 2294.11,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 258.56,
+       "rt": 104839
+      },
+      {
+       "snap": {
+        "money": 4368.64,
+        "net": 288.059,
+        "inc": 300.53,
+        "risk": 37.4,
+        "p": 18.35,
+        "pend": 3.38,
+        "power": 5097.7,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 31
+        },
+        "rv": [
+         43.27,
+         40.2,
+         34.44
+        ]
+       },
+       "type": "snapshot",
+       "t": 265.76,
+       "rt": 105775
+      },
+      {
+       "type": "release",
+       "g": 4.463236009059486,
+       "b": 1.3085788020861644,
+       "cash": 2404.9924500527777,
+       "auto": true,
+       "reason": "timer",
+       "t": 266.14,
+       "rt": 105825
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 5.900697937445849,
+       "steady": false,
+       "t": 272.62,
+       "rt": 106677
+      },
+      {
+       "snap": {
+        "money": 9735.9,
+        "net": 288.059,
+        "inc": 300.53,
+        "risk": 40.7,
+        "p": 22.81,
+        "pend": 1.54,
+        "power": 5097.7,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 31
+        },
+        "rv": [
+         49.17,
+         40.2,
+         34.44
+        ]
+       },
+       "type": "snapshot",
+       "t": 276.04,
+       "rt": 107128
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 6.461102232405926,
+       "steady": false,
+       "t": 280.22,
+       "rt": 107678
+      },
+      {
+       "snap": {
+        "money": 12691.38,
+        "net": 288.059,
+        "inc": 300.53,
+        "risk": 44,
+        "p": 22.81,
+        "pend": 3.11,
+        "power": 5097.7,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 31
+        },
+        "rv": [
+         49.17,
+         46.33,
+         40.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 286.3,
+       "rt": 108478
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.131225022818597,
+       "steady": false,
+       "t": 286.3,
+       "rt": 108478
+      },
+      {
+       "name": "服务宕机",
+       "risk": 45.9,
+       "type": "incident",
+       "t": 292,
+       "rt": 109229
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 5.730357695449944,
+       "steady": false,
+       "t": 294.66,
+       "rt": 109577
+      },
+      {
+       "type": "node",
+       "i": 1,
+       "me": 0,
+       "r": "🇺🇸 前沿纪元",
+       "t": 294.66,
+       "rt": 109577
+      },
+      {
+       "snap": {
+        "money": 17692.1,
+        "net": 278.414,
+        "inc": 290.85,
+        "risk": 47.3,
+        "p": 28.32,
+        "pend": 0.03,
+        "power": 5099.1,
+        "bal": 0.867,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         54.9,
+         46.33,
+         40.9
+        ]
+       },
+       "type": "snapshot",
+       "t": 296.54,
+       "rt": 109825
+      },
+      {
+       "type": "release",
+       "g": 5.508976526682771,
+       "b": 1.184438046877831,
+       "cash": 2095.333967494271,
+       "auto": true,
+       "reason": "timer",
+       "t": 296.54,
+       "rt": 109825
+      },
+      {
+       "year": 2030,
+       "offered": [
+        "c7",
+        "b7",
+        "b5"
+       ],
+       "picked": "c7",
+       "skip": false,
+       "type": "card_pick",
+       "t": 300.16,
+       "rt": 122289
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 5.208522054549107,
+       "steady": false,
+       "t": 305.83,
+       "rt": 123025
+      },
+      {
+       "snap": {
+        "money": 20491.07,
+        "net": 278.414,
+        "inc": 290.85,
+        "risk": 30.5,
+        "p": 28.32,
+        "pend": 1.69,
+        "power": 5751.2,
+        "bal": 0.84,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         54.9,
+         46.33,
+         46.11
+        ]
+       },
+       "type": "snapshot",
+       "t": 306.59,
+       "rt": 123125
+      },
+      {
+       "name": "芯片禁运",
+       "option": "高价囤货",
+       "idx": 0,
+       "riskBefore": 30.6,
+       "riskAfter": 30.6,
+       "type": "event_choice",
+       "t": 306.79,
+       "rt": 140701
+      },
+      {
+       "snap": {
+        "money": 21558.38,
+        "net": 278.414,
+        "inc": 290.85,
+        "risk": 33.8,
+        "p": 28.32,
+        "pend": 3.43,
+        "power": 5751.2,
+        "bal": 0.84,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         54.9,
+         46.33,
+         46.11
+        ]
+       },
+       "type": "snapshot",
+       "t": 316.7,
+       "rt": 141978
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.991149278726054,
+       "steady": false,
+       "t": 317.08,
+       "rt": 142028
+      },
+      {
+       "snap": {
+        "money": 26839.76,
+        "net": 278.414,
+        "inc": 290.85,
+        "risk": 37,
+        "p": 35.41,
+        "pend": 0.03,
+        "power": 5751.2,
+        "bal": 0.84,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 30,
+         "prod": 30
+        },
+        "rv": [
+         54.9,
+         53.32,
+         46.11
+        ]
+       },
+       "type": "snapshot",
+       "t": 326.96,
+       "rt": 143327
+      },
+      {
+       "type": "release",
+       "g": 7.090334027769768,
+       "b": 1.3711828124976404,
+       "cash": 2424.8467360992104,
+       "auto": true,
+       "reason": "timer",
+       "t": 326.96,
+       "rt": 143327
+      },
+      {
+       "k": "lab",
+       "n": 20,
+       "count": 50,
+       "moneyAfter": 4386.37,
+       "trig": {
+        "dm": 0,
+        "dp": 5,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 329.6,
+       "rt": 143698
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 10.564608163245103,
+       "steady": false,
+       "t": 331.52,
+       "rt": 143927
+      },
+      {
+       "snap": {
+        "money": 6498.56,
+        "net": 277.198,
+        "inc": 290.85,
+        "risk": 39.7,
+        "p": 40.41,
+        "pend": 2.62,
+        "power": 9343.5,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.47,
+         53.32,
+         46.11
+        ]
+       },
+       "type": "snapshot",
+       "t": 337.22,
+       "rt": 144678
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 7.090312015216932,
+       "steady": false,
+       "t": 338.74,
+       "rt": 144878
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 5.8453749914472946,
+       "steady": false,
+       "t": 341.39,
+       "rt": 145227
+      },
+      {
+       "snap": {
+        "money": 9342.4,
+        "net": 277.198,
+        "inc": 290.85,
+        "risk": 42.2,
+        "p": 40.41,
+        "pend": 5.5,
+        "power": 9343.5,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.47,
+         59.16,
+         53.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 347.48,
+       "rt": 146027
+      },
+      {
+       "type": "release",
+       "g": 11.654121052688003,
+       "b": 1.4102763020845128,
+       "cash": 2507.884427296912,
+       "auto": true,
+       "reason": "timer",
+       "t": 357.33,
+       "rt": 147325
+      },
+      {
+       "snap": {
+        "money": 14692.44,
+        "net": 277.198,
+        "inc": 290.85,
+        "risk": 44.6,
+        "p": 52.07,
+        "pend": 0.11,
+        "power": 9343.5,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.47,
+         59.16,
+         53.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 357.73,
+       "rt": 147377
+      },
+      {
+       "year": 2031,
+       "offered": [
+        "c10",
+        "k1",
+        "r4"
+       ],
+       "picked": "c10",
+       "skip": false,
+       "type": "card_pick",
+       "t": 360.01,
+       "rt": 163014
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 6.383190015115272,
+       "steady": false,
+       "t": 367.23,
+       "rt": 163927
+      },
+      {
+       "snap": {
+        "money": 18000.12,
+        "net": 335.278,
+        "inc": 348.93,
+        "risk": 47.1,
+        "p": 52.07,
+        "pend": 3.36,
+        "power": 10894.5,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 30
+        },
+        "rv": [
+         65.47,
+         65.55,
+         53.2
+        ]
+       },
+       "type": "snapshot",
+       "t": 367.99,
+       "rt": 164027
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 11.491381906245094,
+       "steady": false,
+       "t": 368.73,
+       "rt": 164125
+      },
+      {
+       "type": "node",
+       "i": 2,
+       "me": 0,
+       "r": "🇺🇸 前沿纪元",
+       "t": 368.73,
+       "rt": 164125
+      },
+      {
+       "name": "CPO 良率爬坡",
+       "option": "砸钱包产线",
+       "idx": 0,
+       "riskBefore": 47.4,
+       "riskAfter": 47.4,
+       "type": "event_choice",
+       "t": 369.32,
+       "rt": 187148
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 7.401850478222217,
+       "steady": false,
+       "t": 371.59,
+       "rt": 187427
+      },
+      {
+       "k": "prod",
+       "n": 10,
+       "count": 40,
+       "moneyAfter": 8171.45,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 373.87,
+       "rt": 187772
+      },
+      {
+       "snap": {
+        "money": 10060.07,
+        "net": 451.084,
+        "inc": 465.09,
+        "risk": 49.6,
+        "p": 55.07,
+        "pend": 6.65,
+        "power": 10857.4,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         76.96,
+         65.55,
+         60.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 378.06,
+       "rt": 188278
+      },
+      {
+       "name": "数据泄露",
+       "risk": 50.9,
+       "type": "incident",
+       "t": 382.62,
+       "rt": 188877
+      },
+      {
+       "type": "release",
+       "g": 13.74096847967169,
+       "b": 1.4023249999929217,
+       "cash": 3895.20945910916,
+       "auto": true,
+       "reason": "timer",
+       "t": 387.94,
+       "rt": 189577
+      },
+      {
+       "snap": {
+        "money": 17086.35,
+        "net": 442.136,
+        "inc": 456.142,
+        "risk": 52.4,
+        "p": 68.81,
+        "pend": 0.18,
+        "power": 10857.4,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         76.96,
+         65.55,
+         60.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 388.31,
+       "rt": 189626
+      },
+      {
+       "snap": {
+        "money": 21573.73,
+        "net": 431.822,
+        "inc": 445.828,
+        "risk": 55.2,
+        "p": 68.81,
+        "pend": 3.53,
+        "power": 10857.4,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         76.96,
+         65.55,
+         60.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 398.58,
+       "rt": 190977
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 10.596970245928246,
+       "steady": false,
+       "t": 399.72,
+       "rt": 191127
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 10.673273006269863,
+       "steady": false,
+       "t": 407.69,
+       "rt": 192177
+      },
+      {
+       "snap": {
+        "money": 25948.16,
+        "net": 421.525,
+        "inc": 435.531,
+        "risk": 57.9,
+        "p": 68.81,
+        "pend": 6.87,
+        "power": 10857.4,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         87.56,
+         76.22,
+         60.6
+        ]
+       },
+       "type": "snapshot",
+       "t": 408.83,
+       "rt": 192326
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 9.347347009206338,
+       "steady": false,
+       "t": 410.35,
+       "rt": 192527
+      },
+      {
+       "name": "监管罚单",
+       "risk": 59.1,
+       "type": "incident",
+       "t": 413.02,
+       "rt": 192878
+      },
+      {
+       "type": "release",
+       "g": 12.628438405710446,
+       "b": 1.2672379687455173,
+       "cash": 3303.078402980995,
+       "auto": true,
+       "reason": "timer",
+       "t": 418.34,
+       "rt": 193577
+      },
+      {
+       "snap": {
+        "money": 30765.01,
+        "net": 411.21,
+        "inc": 425.215,
+        "risk": 60.7,
+        "p": 81.44,
+        "pend": 0.25,
+        "power": 10857.4,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         87.56,
+         76.22,
+         69.95
+        ]
+       },
+       "type": "snapshot",
+       "t": 419.1,
+       "rt": 193677
+      },
+      {
+       "year": 2032,
+       "offered": [
+        "c2",
+        "a3",
+        "b4"
+       ],
+       "picked": "c2",
+       "skip": false,
+       "type": "card_pick",
+       "t": 420.05,
+       "rt": 212748
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 7.82976623407854,
+       "steady": false,
+       "t": 421.57,
+       "rt": 212927
+      },
+      {
+       "name": "舆论危机",
+       "risk": 61.8,
+       "type": "incident",
+       "t": 423.08,
+       "rt": 213128
+      },
+      {
+       "snap": {
+        "money": 34854.7,
+        "net": 401.096,
+        "inc": 415.102,
+        "risk": 63.4,
+        "p": 81.44,
+        "pend": 3.98,
+        "power": 12508.3,
+        "bal": 0.994,
+        "b": {
+         "gpu": 50,
+         "data": 50,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         98.39,
+         79.22,
+         72.95
+        ]
+       },
+       "type": "snapshot",
+       "t": 429.16,
+       "rt": 213927
+      },
+      {
+       "k": "data",
+       "n": 10,
+       "count": 60,
+       "moneyAfter": 2102.24,
+       "trig": {
+        "dm": 0,
+        "dp": 0,
+        "dr": 0
+       },
+       "type": "build",
+       "t": 430.3,
+       "rt": 214107
+      },
+      {
+       "name": "氦气短缺",
+       "option": "高价采购",
+       "idx": 0,
+       "riskBefore": 64.3,
+       "riskAfter": 64.3,
+       "type": "event_choice",
+       "t": 432.39,
+       "rt": 233930
+      },
+      {
+       "type": "release",
+       "g": 10.323724390077716,
+       "b": 1.3795606249943375,
+       "cash": 2211.821940067362,
+       "auto": false,
+       "reason": "manual",
+       "t": 438.07,
+       "rt": 234695
+      },
+      {
+       "snap": {
+        "money": 6599.88,
+        "net": 390.495,
+        "inc": 404.989,
+        "risk": 66.2,
+        "p": 91.76,
+        "pend": 0.46,
+        "power": 13201.1,
+        "bal": 0.98,
+        "b": {
+         "gpu": 50,
+         "data": 60,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         98.39,
+         79.22,
+         72.95
+        ]
+       },
+       "type": "snapshot",
+       "t": 439.23,
+       "rt": 234827
+      },
+      {
+       "type": "rival_release",
+       "r": "🇨🇳 北辰智能",
+       "g": 9.367314043156075,
+       "steady": false,
+       "t": 447.21,
+       "rt": 235877
+      },
+      {
+       "snap": {
+        "money": 10554.75,
+        "net": 380.187,
+        "inc": 394.681,
+        "risk": 68.9,
+        "p": 91.76,
+        "pend": 4.52,
+        "power": 13201.1,
+        "bal": 0.98,
+        "b": {
+         "gpu": 50,
+         "data": 60,
+         "lab": 50,
+         "prod": 40
+        },
+        "rv": [
+         98.39,
+         90.85,
+         82.31
+        ]
+       },
+       "type": "snapshot",
+       "t": 449.49,
+       "rt": 236177
+      },
+      {
+       "type": "rival_release",
+       "r": "🇦🇪 蜃景 AI",
+       "g": 11.627427337672973,
+       "steady": false,
+       "t": 449.49,
+       "rt": 236177
+      },
+      {
+       "type": "rival_release",
+       "r": "🇺🇸 前沿纪元",
+       "g": 10.528822516382636,
+       "steady": false,
+       "t": 449.68,
+       "rt": 236227
+      },
+      {
+       "why": "rival",
+       "type": "level_end",
+       "t": 449.68,
+       "rt": 236228
+      }
+     ],
+     "result": {
+      "why": "rival",
+      "ending": "rival",
+      "title": "被抢先一步",
+      "t": 449.68,
+      "rels": 15,
+      "nodes": [
+       0,
+       0,
+       0
+      ],
+      "picks": [
+       "a6",
+       "a9",
+       "k3",
+       "c7",
+       "c10",
+       "c2"
+      ],
+      "incidents": [
+       "服务宕机",
+       "数据泄露",
+       "监管罚单",
+       "舆论危机"
+      ],
+      "crises": 0,
+      "skips": 1,
+      "snap": {
+       "money": 10626.98,
+       "net": 379.996,
+       "inc": 394.491,
+       "risk": 69,
+       "p": 91.76,
+       "pend": 4.6,
+       "power": 13201.1,
+       "bal": 0.98,
+       "b": {
+        "gpu": 50,
+        "data": 60,
+        "lab": 50,
+        "prod": 40
+       },
+       "rv": [
+        108.91,
+        90.85,
+        82.31
+       ]
+      }
+     },
+     "assistAtStart": true
+    }
+   ]
+  }
+ ]
+}
