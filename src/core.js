@@ -384,7 +384,7 @@ function step(s,dt){
   const st=stats(s);
   s.t+=dt; s.pend=(s.pend||0)+st.rate*dt; s.hold=(s.hold||0)+dt; s.money+=st.net*dt; s.risk=Math.max(0,s.risk+st.riskRate*dt);
   s.rv.forEach((r,ix)=>{if(!r.cyc)rivalCycle(s,r,1);r.pend=(r.pend||0)+rivalRate(s,r)*dt;r.el+=dt;
-   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady});checkNodes(s)}});
+   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);const priorBonus=relBonus(s);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady,cut:relBonus(s)<priorBonus,leading:r===lead(s)});checkNodes(s)}});
   if(s.money<0)s.broke+=dt;else s.broke=0;
   s.nextRisk=(s.nextRisk??10)-dt;if(s.nextRisk<=0){s.nextRisk=10;if(rnd(s)<incidentChance(s)){const it=INCIDENTS[Math.floor(rnd(s)*INCIDENTS.length)];it.f(s);s.incidents=(s.incidents||[]);s.incidents.push(it.name);s.lastIncident={name:it.name,txt:it.txt,t:s.t}}}
   // 训练量已经够实现 AGI：自动发布
