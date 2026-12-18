@@ -274,7 +274,9 @@ const TECH=[
 function techCost(id,l){const t=TECH.find(x=>x.id===id);return l<t.max?t.cost[l]:null}
 function applyTech(s,tl){TECH.forEach(t=>{const l=Math.min(t.max,(tl||{})[t.id]||0);if(l)t.f(s,l)})}
 // 专利收入：过一关 6 + 3×章节序号，抢先节点每个 +2；首次通关一章 +30 + 10×章节序号，再次通关 +8；难度越高 ×(1 + 0.25×难度)
-function patentGain(o){const c=chOf(o.ch);let g=o.win?6+3*c.n:1;/* 输局保底 1（2026-12-15.1 修正：原来 0 节点输局拿 0，和「专利照拿」矛盾） */g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
+// 输局基础专利：进度 <25% 给 1，25–49% 给 2，50–74% 给 3，≥75% 给 4（再算节点和难度倍率）
+function lossPatents(p){return 1+Math.max(0,Math.min(3,Math.floor((p||0)/25)))}
+function patentGain(o){const c=chOf(o.ch);let g=o.win?6+3*c.n:lossPatents(o.p);/* 输局按进度给 1–4（RC3.5，Gemini 反馈：原来保底 1，打到 80–90% 也只拿 1，不如回头刷简单） */g+=2*(o.nodes||0);if(o.chClear)g+=o.first?30+10*c.n:8;return Math.round(g*(1+.25*(o.diff||0)))}
 function reroll(s){if(!s.choice||s.choice.kind!=='pick'||!(s.rerolls>0))return false;s.rerolls--;const old=s.choice.cards;s.choice.cards=draw3(s,old);return true}
 
 // ===== 每日挑战：同一天所有人同一个种子（同一章节、创始人、天赋、规则、对手、卡牌和事件序列），只打 1 关 =====
@@ -391,7 +393,15 @@ function step(s,dt){
   if(s.p>=100){s.p=100;return end(s,'win')}
   const L=lead(s); if(L.p>=100)return end(s,'rival');
   if(s.broke>=15)return end(s,'broke');
-  if(s.risk>=100){s.crises=(s.crises||0)+1;const lost=s.money>0?s.money*.25:0;s.money-=lost;s.p=Math.max(0,s.p-6);s.risk=60;s.lastIncident={name:'风险失控',txt:'资金 -25%，研发进度 -6，风险回落到 60',t:s.t};s.incidents=(s.incidents||[]);s.incidents.push('风险失控')}
+  if(s.risk>=100){
+    s.crises=(s.crises||0)+1;
+    if(s.crises>=3)return end(s,'risk');
+    const lost=Math.max(0,s.money)*.25;
+    s.money-=lost;s.p=Math.max(0,s.p-6);s.risk=60;
+    s.lastIncident={name:s.crises===2?'最后警告：再失控将被监管叫停':'首次失控：本关第 3 次将被叫停',
+      txt:(lost?'资金 -25%，':'')+'进度 -6，风险回落到 60',t:s.t};
+    (s.incidents||(s.incidents=[])).push('风险失控')
+  }
   if(s.m.tide){s.nextTide=(s.nextTide??s.m.tide)-dt;if(s.nextTide<=0){s.nextTide=s.m.tide;const c=s.m.tideSec*st.inc;s.money+=c;news(s,{type:'tide',cash:c})}}
   if(s.t>=s.nextYear){s.nextYear+=YEAR_SEC;runTrig(s,'year');s.choice={kind:'pick',cards:draw3(s)};return}
   if(s.t>=s.nextEvent){s.nextEvent+=(45+rnd(s)*20)*(s.m.evGap||1);const okE=i=>!EVENTS[i].loc||(LOC_EV[s.loc]||[]).includes(EVENTS[i].loc);let pool=EVENTS.map((e,i)=>i).filter(i=>okE(i)&&!s.usedEv.includes(i));if(!pool.length){s.usedEv=[];pool=EVENTS.map((e,i)=>i).filter(okE)}const own=pool.filter(i=>EVENTS[i].loc);if(own.length&&rnd(s)<.45)pool=own;const i=pool[Math.floor(rnd(s)*pool.length)];s.usedEv.push(i);s.choice={kind:'event',ev:i}}
@@ -419,7 +429,7 @@ const ENDINGS={
   danger:['危险的胜利','你赢了，但风险表已经接近红线。没人确定接下来会发生什么。'],
   rival:['被抢先一步','{r} 抢先宣布实现 AGI。你的实验室成了历史书里的一个脚注。'],
   broke:['资金链断裂','账上连续一个季度是负数，董事会按下了停止键。'],
-  risk:['监管叫停','风险失控，监管部门连夜叫停了你的全部训练任务。']
+  risk:['监管叫停','本关第 3 次风险失控，监管部门叫停了全部训练。下次可建研究院或选安全卡降低风险。']
 };
 function end(s,why){
   let key=why;
@@ -427,4 +437,4 @@ function end(s,why){
   const e=ENDINGS[key];
   s.over={why,key,title:e[0],txt:e[1].replace('{r}',lead(s).name),year:START_YEAR+Math.floor(s.t/YEAR_SEC),q:Math.floor((s.t%YEAR_SEC)/15)+1};
 }
-if(typeof module!=='undefined')module.exports={assistReason,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};
+if(typeof module!=='undefined')module.exports={lossPatents,assistReason,CHAPTERS,CH_RUN,chMult,chOf,chOpen,TECH,techCost,applyTech,patentGain,reroll,dailyKey,dailySetup,dailyGame,dailyScore,MG,REL,relBonus,relFull,release,NODES,NODE_RIVAL,rivalZone,maxBuy,previewCard,UNLOCKS,lockedCards,lockedFounders,RIVAL_POOL,pickRivals,LOCS,locOf,econ,msMul,nextMs,diffMult,fundAmt,KW,tierWeights,INCIDENTS,riskTier,incidentChance,riskTrust,pickMod,MODS,FOUNDERS,DIFFS,newGame,step,buy,buyN,costN,PERKS,LEVELS,levelName,choose,stats,cost,CARDS,EVENTS,BLD,lead};

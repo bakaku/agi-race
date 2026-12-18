@@ -8,7 +8,7 @@ for(const ch of chs){const row=[];for(const [tn,tl] of Object.entries(TP)){let r
  for(let i=0;i<N;i++){const f='f'+(i%6);let L=1;
   for(;L<=G.CH_RUN;L++){const s=G.newGame(i*31+L*7+D+ch.n*101,{level:L,ch:ch.id,perks:order.slice(0,L-1),founder:f,diff:D,mod:G.pickMod(L,R()),tech:tl});
    while(!s.over&&s.t<1200){if(act(s,true,R)==='c'){if(s.choice&&s.choice.kind==='pick'&&s.rerolls>0&&R()<.3)G.reroll(s);continue}G.step(s,.25)}
-   tt.push(s.t/GSPD);const win=s.over&&s.over.why==='win';pat+=G.patentGain({ch:ch.id,win,nodes:s.nodes.filter(x=>x==='me').length,chClear:win&&L===G.CH_RUN,first:false,diff:D});if(!win)break;lw[L-1]++}
+   tt.push(s.t/GSPD);const win=s.over&&s.over.why==='win';pat+=G.patentGain({ch:ch.id,win,p:s.p,nodes:s.nodes.filter(x=>x==='me').length,chClear:win&&L===G.CH_RUN,first:false,diff:D});if(!win)break;lw[L-1]++}
   if(L>G.CH_RUN)clear++}
  tt.sort((a,b)=>a-b);row.push(`${tn}科技 ${(clear/N*100).toFixed(0)}%（关胜 ${lw.map(x=>x).join('/')}，${tt[tt.length>>1].toFixed(0)}s，专利 ${(pat/N).toFixed(0)}）`)}
  console.log(ch.icon+ch.name+' :: '+row.join(' | '))}
