@@ -234,7 +234,7 @@ const MODS=[
 
 // ===== 章节：同一个游戏里按科技发展顺序解锁（地表 → 深海 → 低空 → 太空 → 月球 → 火星…）=====
 // 一章 = 一局 3 关（约 5 分钟）。每章换一条“章节规则”和专属事件。base = 第 1 关的难度档位（对手速度 ×(1 + 0.08 × 档位)）
-// ready：2 完整，1 草稿（可玩，规则/事件还会改），0 敬请期待
+// ready：2 完整，1 草稿（可玩，规则/事件还会改），0 敬请期待。RC3.7 起低空/轨道/月球为 ready:0 + draft:1：正式入口显示敬请期待，试玩页加 ?early=1 才作为草稿开放。
 const CHAPTERS=[
  {id:'surface',n:1,icon:'🏙',name:'地球表面',env:'earth',ready:2,base:0,levels:['车库创业','种子轮','A 轮'],
   txt:'一切从城郊的一栋旧厂房开始。电网、芯片、人才，全在地面上抢。',feat:'标准规则，适合上手。地面专属事件：机房过热、黑客松。',f:s=>{}},
@@ -242,13 +242,13 @@ const CHAPTERS=[
   txt:'把机房沉进海底：海水是免费的冷却液，但每个舱都要扛住几十个大气压。',
   feat:'海水冷却：算力集群维护费 -50%，算力集群带来的风险 -30%。耐压舱：所有建筑造价 +15%。潮汐发电：每 30 秒自动获得 6 秒的产品收入。',
   f:s=>{s.m.upgpu*=.5;s.m.gpuRisk=(s.m.gpuRisk||1)*.7;s.m.costMul=(s.m.costMul||1)*1.15;s.m.tide=30;s.m.tideSec=6}},
- {id:'sky',n:3,icon:'🎈',name:'低空',env:'sky',ready:1,base:4.5,levels:['平流层飞艇','高空基站','云端舰队'],
+ {id:'sky',n:3,icon:'🎈',name:'低空',env:'sky',ready:0,draft:1,base:4.5,levels:['平流层飞艇','高空基站','云端舰队'],
   txt:'二十公里高的平流层飞艇：阳光不被云挡，稀薄的冷空气帮你散热。',feat:'全天光伏：产品线收入 +20%。高空多变：突发事件间隔缩短 25%。',
   f:s=>{s.m.inc*=1.2;s.m.evGap=(s.m.evGap||1)*.75}},
- {id:'orbit',n:4,icon:'🛰',name:'近地轨道',env:'orbit',ready:1,base:5.5,levels:['轨道试验星','算力星座','太空数据港'],
+ {id:'orbit',n:4,icon:'🛰',name:'近地轨道',env:'orbit',ready:0,draft:1,base:5.5,levels:['轨道试验星','算力星座','太空数据港'],
   txt:'太阳能全天候供电，废热靠辐射板排向太空。',feat:'太阳能全天候：全部维护费 -25%。火箭运费：算力集群造价 +25%。',
   f:s=>{s.m.up*=.75;s.m.cgpu*=1.25}},
- {id:'moon',n:5,icon:'🌕',name:'月球',env:'moon',ready:1,base:6.5,levels:['南极基地','永久阴影区','月面城市'],
+ {id:'moon',n:5,icon:'🌕',name:'月球',env:'moon',ready:0,draft:1,base:6.5,levels:['南极基地','永久阴影区','月面城市'],
   txt:'永久阴影区接近绝对零度，是天然的冷库。',feat:'天然冷库：算力产出 +20%。远离地球：数据产出 -15%。',
   f:s=>{s.m.gpu*=1.2;s.m.data*=.85}},
  {id:'mars',n:6,icon:'🔴',name:'火星',env:'mars',ready:0,base:8.5,levels:['登陆场','火星城','双星网络'],
@@ -298,6 +298,8 @@ function newGame(seed,opt){
   if(ch)ch.f(s);
   if(opt.tech)applyTech(s,opt.tech);
   if(s.m.evGap)s.nextEvent=22;
+  // 事件节奏：正式版普通对局传 evPace（>1 拉长事件间隔）；实验 003、模拟脚本不传，保持原排程
+  if(opt.evPace)s.evPace=opt.evPace;
   return s;
 }
 function pickMod(L,r,avoid){if(L===1)return 'calm';const pool=MODS.slice(1).filter(m=>!(avoid||[]).includes(m.id));return pool[Math.floor((r??Math.random())*pool.length)].id}
@@ -384,7 +386,7 @@ function step(s,dt){
   const st=stats(s);
   s.t+=dt; s.pend=(s.pend||0)+st.rate*dt; s.hold=(s.hold||0)+dt; s.money+=st.net*dt; s.risk=Math.max(0,s.risk+st.riskRate*dt);
   s.rv.forEach((r,ix)=>{if(!r.cyc)rivalCycle(s,r,1);r.pend=(r.pend||0)+rivalRate(s,r)*dt;r.el+=dt;
-   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);const priorBonus=relBonus(s);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady,cut:relBonus(s)<priorBonus,leading:r===lead(s)});checkNodes(s)}});
+   if(r.el>=r.at){const g=r.pend*REL.rival;r.p+=g;r.pend=0;rivalCycle(s,r);const priorBonus=relBonus(s);if(!s.m.steady)s.hold*=REL.cut;if(s.m.copy)s.pend+=g*s.m.copy;news(s,{type:'rrel',r:ix,g,steady:!!s.m.steady,cut:relBonus(s)<priorBonus,lost:priorBonus-relBonus(s),leading:r===lead(s)});checkNodes(s)}});
   if(s.money<0)s.broke+=dt;else s.broke=0;
   s.nextRisk=(s.nextRisk??10)-dt;if(s.nextRisk<=0){s.nextRisk=10;if(rnd(s)<incidentChance(s)){const it=INCIDENTS[Math.floor(rnd(s)*INCIDENTS.length)];it.f(s);s.incidents=(s.incidents||[]);s.incidents.push(it.name);s.lastIncident={name:it.name,txt:it.txt,t:s.t}}}
   // 训练量已经够实现 AGI：自动发布
@@ -404,7 +406,7 @@ function step(s,dt){
   }
   if(s.m.tide){s.nextTide=(s.nextTide??s.m.tide)-dt;if(s.nextTide<=0){s.nextTide=s.m.tide;const c=s.m.tideSec*st.inc;s.money+=c;news(s,{type:'tide',cash:c})}}
   if(s.t>=s.nextYear){s.nextYear+=YEAR_SEC;runTrig(s,'year');s.choice={kind:'pick',cards:draw3(s)};return}
-  if(s.t>=s.nextEvent){s.nextEvent+=(45+rnd(s)*20)*(s.m.evGap||1);const okE=i=>!EVENTS[i].loc||(LOC_EV[s.loc]||[]).includes(EVENTS[i].loc);let pool=EVENTS.map((e,i)=>i).filter(i=>okE(i)&&!s.usedEv.includes(i));if(!pool.length){s.usedEv=[];pool=EVENTS.map((e,i)=>i).filter(okE)}const own=pool.filter(i=>EVENTS[i].loc);if(own.length&&rnd(s)<.45)pool=own;const i=pool[Math.floor(rnd(s)*pool.length)];s.usedEv.push(i);s.choice={kind:'event',ev:i}}
+  if(s.t>=s.nextEvent){s.nextEvent+=(45+rnd(s)*20)*(s.m.evGap||1)*(s.evPace||1);const okE=i=>!EVENTS[i].loc||(LOC_EV[s.loc]||[]).includes(EVENTS[i].loc);let pool=EVENTS.map((e,i)=>i).filter(i=>okE(i)&&!s.usedEv.includes(i));if(!pool.length){s.usedEv=[];pool=EVENTS.map((e,i)=>i).filter(okE)}const own=pool.filter(i=>EVENTS[i].loc);if(own.length&&rnd(s)<.45)pool=own;const i=pool[Math.floor(rnd(s)*pool.length)];s.usedEv.push(i);s.choice={kind:'event',ev:i}}
 }
 // 买到最多：safe=true 时不会把每秒净收入买成负数（产品线不受限制，它本身赚钱）
 function maxBuy(s,k,safe){const b=s.b[k],m0=s.money;let n=0,t=0;while(n<200){const c=cost(s,k);if(t+c>m0)break;s.b[k]++;if(safe&&k!=='prod'&&stats(s).net<0){s.b[k]--;break}t+=c;n++}s.b[k]=b;return n}
