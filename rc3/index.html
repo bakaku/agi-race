@@ -4876,7 +4876,9 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const params003=new URLSearchParams(location.search);
+const buildLabel='rc3.7-mobile';
+const preview=/^rc/.test(buildLabel);
+const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
 const testSlot=!study&&params003.get('slot')==='test';
 // 抢先体验（RC3.7）：只有试玩页带 ?early=1 才开放草稿章节，正式入口显示敬请期待
@@ -4884,7 +4886,7 @@ if(!study&&params003.get('early')==='1')CHAPTERS.forEach(c=>{if(c.draft)c.ready=
 const slotKey=k=>testSlot?'test-'+k:k;
 if(testSlot)document.title='[测试档] '+document.title;
 function slotTools(){
- if(study||(!/^rc/.test(BUILD_ID)&&!testSlot))return '';
+ if(study||!preview)return '';
  const body=testSlot?
    '<p>当前为独立测试档。重置将删除测试进度、排行和日志，建议先导出。</p><div class="row"><button class="ghost" id="switchSlot">返回常用档</button><button class="ghost" id="wipe">重置测试档</button></div>':
    '<p>测试档单独保存进度和日志。切换会离开当前页面，未完成的关卡将重开。</p><button class="ghost" id="switchSlot">进入独立测试档</button>';
@@ -5252,7 +5254,7 @@ function playMG(kind,title,done){
  raf=requestAnimationFrame(frame)}
 
 // ===== 试玩日志：只读取状态、不改动任何规则或随机数（不调用 rnd），可导出 JSON =====
-const BUILD_ID=study?'003.2':'rc3.7-mobile';
+const BUILD_ID=study?'003.2':buildLabel;
 const logStore=study?'rc3-agi-study-003':slotKey('rc3-agi-race-playlog');
 const PL={sess:null,
  snap(){if(!S)return null;const st=stats(S);return {money:+S.money.toFixed(2),net:+st.net.toFixed(3),inc:+st.inc.toFixed(3),risk:+S.risk.toFixed(1),p:+S.p.toFixed(2),pend:+(S.pend||0).toFixed(2),power:+st.power.toFixed(1),bal:+st.bal.toFixed(3),b:{...S.b},rv:S.rv.map(r=>+r.p.toFixed(2))}},
@@ -5418,9 +5420,9 @@ function intro(){if(study)return welcome003();syncRunLen();if(!meta.lessonDone&&
  <button id="techb">${glyph('lab')}科技树<small>${meta.patents} 专利${canTech()?' · 可升级':''}</small></button></div>
  <div class="tools"><button id="trainStart">${glyph('gpu')}新手试玩</button><button id="quickAlign" data-mgtry="align">${glyph('aim')}练习对准</button><button id="help">${glyph('book')}玩法说明</button><button id="logb">${glyph('list')}试玩日志</button></div>
  ${collHtml()}</section>`);$('dlg').scrollTop=0}
-// 正式版和普通对局的事件间隔 ×1.8（约 81–117 游戏秒，原 45–65）。实验 003 不传，保持原排程。
+// 正式版和普通对局的事件间隔 ×1.8（约 81–117 游戏秒，原 45–65）。每日挑战和实验 003 不传，保持原排程。
 const EV_PACE=1.8;
-function start(){rvShowT=-99;lastBuild=-Infinity;deferredChoice=null;syncRunLen();const r=R();if(!r.rivals)r.rivals=pickRivals();r.inLevel=true;saveMeta();let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d,{evPace:EV_PACE});_opt={daily:d,evPace:EV_PACE}}else S=newGame(undefined,_opt={evPace:EV_PACE,level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});S.assist=!study&&!!meta.assist;PL.startLevel(r,_opt,S.seed);PL.lv.assistAtStart=S.assist;dispatchUI();if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
+function start(){rvShowT=-99;lastBuild=-Infinity;deferredChoice=null;syncRunLen();const r=R();if(!r.rivals)r.rivals=pickRivals();r.inLevel=true;saveMeta();let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={evPace:EV_PACE,level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});S.assist=!study&&!!meta.assist;PL.startLevel(r,_opt,S.seed);PL.lv.assistAtStart=S.assist;dispatchUI();if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
 const KWN={release:'发布时',year:'每年',build:'建造时',event:'事件后'},KEYN={release:'★发布会之王',year:'★复利效应',build:'★流水线',event:'★话题制造机'};
 function fxText(f){const parts=[];if(Math.abs(f.dm)>=.5)parts.push((f.dm>0?'+':'')+fmt(f.dm));if(Math.abs(f.dp)>=.05)parts.push('进度 +'+f.dp.toFixed(1)+'%');if(Math.abs(f.dr)>=.5)parts.push('风险 '+f.dr.toFixed(0));return parts.join(' ')}
 function drainFx(){if(!S||!S.fx||!S.fx.length)return null;const out=S.fx.splice(0);return out}
