@@ -1,0 +1,6 @@
+AGI 竞速 · H5 预检版 0.3.7
+Three.js · MIT · see vendor/three-LICENSE.txt
+Cyberpunk Game Kit and Modular Sci-Fi MegaKit · Quaternius · CC0
+Space Station Kit · Kenney · CC0
+Space Base Kit · polyfork · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Models are bundled as JavaScript assets for in-game rendering.
