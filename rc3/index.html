@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC3.7 试玩</title>
+<title>AGI 竞速 · RC3.8 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="一款可在浏览器里直接玩的 AI 实验室经营小游戏原型，赛博朋克霓虹风格，2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家选择创始人和难度，在单局 5 关（约 10 分钟）或无尽模式中连闯关卡；关内建造算力、数据、人才和产品设施，每年三选一战略卡（分 T1/T2/T3 三档，带每年、建造时、融资、事件后等关键词和可联动的核心卡，类似酒馆战棋），与三家对手竞速实现 AGI。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,7 +189,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 @media(max-width:520px){.bar h1{font-size:22px}.money{font-size:18px}.bld{padding-left:48px}}
 .scene .credit{position:absolute;left:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(255,255,255,.55);pointer-events:none}
 .rv{color:#ff6b8a;font-weight:600}.who{font-size:12px;color:var(--mut,#9aa)}.who .rv{font-weight:700}
-.snd{display:flex;flex-direction:column;gap:6px;margin:8px 0}.sr{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(0,229,255,.18);background:rgba(10,14,40,.6)}.sr.off{opacity:.45}.sr .sn{flex:1;display:flex;flex-direction:column;font-size:13px;line-height:1.35}.sr .sn span{font-size:11.5px;color:var(--mut,#9aa)}.sr button{min-width:44px;padding:6px 8px}
+.snd{display:flex;flex-direction:column;gap:6px;margin:8px 0}@media(min-width:700px){.snd{display:grid;grid-template-columns:1fr 1fr}}#dlg[data-v=snd]>.row:last-child{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:10px 22px 14px;background:rgba(10,8,28,.97);z-index:1}.dtip{color:var(--sun)}.sr{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(0,229,255,.18);background:rgba(10,14,40,.6)}.sr.off{opacity:.45}.sr .sn{flex:1;display:flex;flex-direction:column;font-size:13px;line-height:1.35}.sr .sn span{font-size:11.5px;color:var(--mut,#9aa)}.sr button{min-width:44px;padding:6px 8px}
 .crunch{position:absolute;right:10px;bottom:28px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 12px;border:1px solid #ffd23f;background:linear-gradient(90deg,rgba(255,210,63,.28) var(--cd,0%),rgba(255,43,214,.35) var(--cd,0%));color:#fff;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:0 0 14px rgba(255,210,63,.5);pointer-events:auto;cursor:pointer}
 .crunch b{font-size:15px;letter-spacing:1px}.crunch span{font-size:11px;opacity:.9}.crunch:disabled{border-color:#556;box-shadow:none;background:linear-gradient(90deg,rgba(255,210,63,.25) var(--cd,0%),rgba(20,24,50,.85) var(--cd,0%));cursor:default}
 .crunch.full:not(:disabled){animation:cpulse 1.1s ease-in-out infinite}.crunch:not(:disabled){border-color:#ffd23f}@keyframes cpulse{50%{box-shadow:0 0 26px rgba(255,210,63,.9)}}
@@ -546,7 +546,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 </style></head><body>
 <div class="app">
  <header class="bar"><h1>AGI 竞速</h1><span class="lv" id="lv">第 1 关 · 种子轮</span><span class="date" id="date">2025 年 Q1</span><span class="money" id="money">¥24</span><span id="phoneNet"></span>
-  <div class="spd" role="group" aria-label="菜单"><button id="skinb" aria-label="园区皮肤">🎨</button><button id="mute" aria-label="关闭音效">🔊</button><button id="menu" aria-label="菜单">☰</button></div><div class="spd" role="group" aria-label="速度"><button id="sp0" aria-label="暂停">❚❚</button><button id="sp1" class="on">1×</button><button id="sp2">2×</button></div></header>
+  <div class="spd" role="group" aria-label="菜单"><button id="skinb" aria-label="园区皮肤">🎨</button><button id="mute" aria-label="音效设置">🔊</button><button id="menu" aria-label="菜单">☰</button></div><div class="spd" role="group" aria-label="速度"><button id="sp0" aria-label="暂停">❚❚</button><button id="sp1" class="on">1×</button><button id="sp2">2×</button></div></header>
  <section class="board">
   <div class="card race"><h2>研发竞速</h2><div id="lanes"></div></div>
   <div class="dispatch" id="dispatch" hidden>
@@ -4876,7 +4876,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc3.7-mobile';
+const buildLabel='rc3.8-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -4943,7 +4943,7 @@ const SFXN=[['rel','发布模型','点「🚀 发布模型」时'],['rrel','对�
 if(!meta.sfxOff)meta.sfxOff={};
 Object.keys(SFX).forEach(k=>{const f=SFX[k];SFX[k]=(...a)=>{if(!meta.sfxOff[k])f(...a)};SFX['_'+k]=f});
 let coinAcc=0,coinStep=0;
-function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'打开音效':'关闭音效')}}
+function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label','音效设置')}}
 // Progress is floored so a near miss never looks like a captured node.
 function racePct(p){
  if(p<=0)return '0';
@@ -5339,7 +5339,9 @@ function showEnd(){if(S._endShown)return;S._endShown=1;
   if(clearCh){meta.clears=(meta.clears||0)+1;meta.diffOpen=Math.max(meta.diffOpen,Math.min(DIFFS.length-1,r.diff+1));const c=chOf(r.ch),nx=CHAPTERS[c.n];
    head=`<p style="color:var(--sun);font-size:18px">第 ${c.n} 章「${c.name}」通关！${r.diff+1<DIFFS.length?'已解锁难度「'+DIFFS[r.diff+1]+'」。':''}${first&&nx?(nx.ready?' 新章节「'+nx.icon+' '+nx.name+'」已开放！':' 下一章「'+nx.name+'」敬请期待。'):''}</p>`;meta.run=null;btns='<button class="big" id="home">回到章节</button>'}
   else{queuePerk(r,false);btns='<button class="big" id="next">进入下一关</button>'}}
- else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=`<p style="color:var(--ink)">本局结束：你走到了第 ${r.level} 关「${lvName(r.level)}」。${r.endless?'无尽最高纪录 '+meta.bestEndless+' 关。':'失败也不白打：输局按本关进度给专利（本关 '+Math.floor(S.p)+'%，越接近终点越多），去「🔬 科技树」变强再来。'}</p>`;meta.run=null;btns='<button class="big" id="home">回主菜单</button>'}
+ else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=`<p style="color:var(--ink)">本局结束：你走到了第 ${r.level} 关「${lvName(r.level)}」。${r.endless?'无尽最高纪录 '+meta.bestEndless+' 关。':'失败也不白打：输局按本关进度给专利（本关 '+Math.floor(S.p)+'%，越接近终点越多），去「🔬 科技树」变强再来。'}</p>`;meta.run=null;btns='<button class="big" id="home">回主菜单</button>'
+  // 第一次输掉时提示每日挑战（Gemini 12-22 试玩建议；专利数值不变，只给入口）：每天首次挑战 +10、首胜 +25，比输局专利多
+  const dk0=dailyKey();if(!meta.dailyTip&&!(meta.daily[dk0]&&meta.daily[dk0].r1)){meta.dailyTip=1;head+=`<p class="dtip">💡 想更快攒专利？试试<b>每日挑战</b>：每天第一次挑战 +10 专利，首次获胜再 +25。</p>`;btns+='<button class="ghost" id="dailyb">📅 每日挑战</button>'}}
  meta.patents+=pg;if(meta.run)meta.run.earned=(meta.run.earned||0)+pg;
  saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p style="color:#3dff9a;font-size:16px">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
  if(pg)head+=`<p class="pat">📜 专利 +${pg}（现有 ${meta.patents}）${canTech()?' · 有科技可以升级了':''}</p>`;

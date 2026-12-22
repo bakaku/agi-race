@@ -1,0 +1,10 @@
+def polish(s):
+ for a,b in [
+ ("id=>'Founder '+FOUNDERS","id=>'Founder: '+FOUNDERS"),("id=>'Cards '+CARDS","id=>'Card: '+CARDS"),
+ ("(x.auto?'Auto':'Manual')+'Release Model: Progress +'", "(x.auto?'Auto release':'Manual release')+' · Progress +'"),
+ ("'Choose「'","'Selected: '"),('Power = Compute, Data, average talent × Balance × bonuses. Match your resources, to improve balance','Power = average of compute, data and talent × balance × bonuses. Keep all three close.'),
+ ('Higher risk, cuts revenue, every  10 s an incident can occur; Crises  ${S.crises||0}  times. Risk  100 Crisis, Stage  3  crises end your run','Higher risk cuts revenue. Incidents can occur every 10 seconds. At 100 risk, a crisis hits. Three crises end the run. Crises this stage: ${S.crises||0}/3'),
+ ('Applies to every later stage, Expires at the end of this run.','Lasts for the rest of this run.'),
+ ('「${c.name}」Cleared!', ' · ${c.name} cleared! '),('Difficulty unlocked「','Difficulty unlocked: '),(' New chapter「',' New chapter: '),(' Next chapter「',' Next chapter: '),('」Coming soon.', ' coming soon.'),('released a model, Progress','released a model · Progress'),("'released a model'","'Model released'"),('%)· Revenue','%) · Revenue'),('Models released ${S.rels||0}  times, Milestones','Releases: ${S.rels||0} · Milestones'),('Your progress ${racePct(S.p)}%, Top rival','Your progress: ${racePct(S.p)}% · Top rival:'),('Rewards claimed, Beat your score.','Rewards claimed. Try for a higher score.'),('Stage  ${rec.tries}  attempts','Attempt ${rec.tries}'),('Skip card, Take  ','Skipped a card for '),('Same path  3 cards','3 cards on one path'),('「patents」',''),('「',' '),('」',''),('  unlocked!',' unlocked!')]:
+  s=s.replace(a,b)
+ return s.replace('${BLD[k].name}reached ${S.b[k]} ${BLD[k].unit}!</b> Output ×${m1/m0} (now  ×${m1})','${BLD[k].name} ×${S.b[k]}</b> · Output now ×${m1}').replace("nm+'Breakthrough '","nm+' reached '").replace("Campus reaches  '+x+'  buildings","Campus reached '+x+' buildings").replace(" · total  "," · ").replace("Gain 1 lab(s)","Gain 1 lab")

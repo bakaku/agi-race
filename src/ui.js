@@ -41,7 +41,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc3.7-mobile';
+const buildLabel='rc3.8-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -108,7 +108,7 @@ const SFXN=[['rel','发布模型','点「🚀 发布模型」时'],['rrel','对�
 if(!meta.sfxOff)meta.sfxOff={};
 Object.keys(SFX).forEach(k=>{const f=SFX[k];SFX[k]=(...a)=>{if(!meta.sfxOff[k])f(...a)};SFX['_'+k]=f});
 let coinAcc=0,coinStep=0;
-function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'打开音效':'关闭音效')}}
+function setMute(v){muted=v;meta.muted=v;saveMeta();const b=$('mute');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label','音效设置')}}
 // Progress is floored so a near miss never looks like a captured node.
 function racePct(p){
  if(p<=0)return '0';
@@ -504,7 +504,9 @@ function showEnd(){if(S._endShown)return;S._endShown=1;
   if(clearCh){meta.clears=(meta.clears||0)+1;meta.diffOpen=Math.max(meta.diffOpen,Math.min(DIFFS.length-1,r.diff+1));const c=chOf(r.ch),nx=CHAPTERS[c.n];
    head=`<p style="color:var(--sun);font-size:18px">第 ${c.n} 章「${c.name}」通关！${r.diff+1<DIFFS.length?'已解锁难度「'+DIFFS[r.diff+1]+'」。':''}${first&&nx?(nx.ready?' 新章节「'+nx.icon+' '+nx.name+'」已开放！':' 下一章「'+nx.name+'」敬请期待。'):''}</p>`;meta.run=null;btns='<button class="big" id="home">回到章节</button>'}
   else{queuePerk(r,false);btns='<button class="big" id="next">进入下一关</button>'}}
- else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=`<p style="color:var(--ink)">本局结束：你走到了第 ${r.level} 关「${lvName(r.level)}」。${r.endless?'无尽最高纪录 '+meta.bestEndless+' 关。':'失败也不白打：输局按本关进度给专利（本关 '+Math.floor(S.p)+'%，越接近终点越多），去「🔬 科技树」变强再来。'}</p>`;meta.run=null;btns='<button class="big" id="home">回主菜单</button>'}
+ else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=`<p style="color:var(--ink)">本局结束：你走到了第 ${r.level} 关「${lvName(r.level)}」。${r.endless?'无尽最高纪录 '+meta.bestEndless+' 关。':'失败也不白打：输局按本关进度给专利（本关 '+Math.floor(S.p)+'%，越接近终点越多），去「🔬 科技树」变强再来。'}</p>`;meta.run=null;btns='<button class="big" id="home">回主菜单</button>'
+  // 第一次输掉时提示每日挑战（Gemini 12-22 试玩建议；专利数值不变，只给入口）：每天首次挑战 +10、首胜 +25，比输局专利多
+  const dk0=dailyKey();if(!meta.dailyTip&&!(meta.daily[dk0]&&meta.daily[dk0].r1)){meta.dailyTip=1;head+=`<p class="dtip">💡 想更快攒专利？试试<b>每日挑战</b>：每天第一次挑战 +10 专利，首次获胜再 +25。</p>`;btns+='<button class="ghost" id="dailyb">📅 每日挑战</button>'}}
  meta.patents+=pg;if(meta.run)meta.run.earned=(meta.run.earned||0)+pg;
  saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p style="color:#3dff9a;font-size:16px">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
  if(pg)head+=`<p class="pat">📜 专利 +${pg}（现有 ${meta.patents}）${canTech()?' · 有科技可以升级了':''}</p>`;
