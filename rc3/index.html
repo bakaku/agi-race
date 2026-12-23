@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC4.0.1 试玩</title>
+<title>AGI 竞速 · RC4.0.2 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="可在浏览器里直接玩的 AI 实验室经营小游戏，赛博朋克风格的 2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家建造算力、数据、人才和产品设施，园区随购买逐座扩建升级；择机发布模型抢里程碑，每年三选一战略卡，与三家对手竞速实现 AGI。一章 3 关约 5 分钟，另有无尽模式、每日挑战和永久科技树，手机竖屏、横屏和电脑都能玩。">
 <style>
@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ghost{background:transparent;border:2px solid var(--line);padding:0 16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .end-t{font-size:clamp(40px,10vw,64px)!important;color:var(--cor)}
-.coll{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.coll{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:10px}
 .coll span{font-size:13px;padding:2px 8px;border-radius:8px;border:1px dashed var(--line);color:var(--mute)}
 .coll span small{display:block;font-size:11px;opacity:.8;font-style:italic}
 .coll span.got{border-style:solid;color:var(--ink);background:color-mix(in srgb,var(--sun) 35%,var(--panel))}
@@ -392,6 +392,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 .choicePanel{overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-bottom:20px}
 .choicePanel .opts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
 .choicePanel .opt{min-width:0}
+.ov.hasMore .dlg::after{content:'';display:block;position:sticky;bottom:-24px;height:76px;margin:-76px -8px 0;background:linear-gradient(rgba(32,22,92,0),#20165c 80%);pointer-events:none}
 .ov.hasMore::after{content:'下滑查看更多 ↓';position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 12px;background:#182748;color:#a5faff;font:600 12px/16px system-ui;border-radius:8px 8px 0 0;pointer-events:none}
 @media(max-width:540px),(max-height:500px){
  .ov{padding:8px 10px max(20px,env(safe-area-inset-bottom))}
@@ -737,13 +738,13 @@ body:not(.home) .ov.on{background:rgba(16,8,56,.9)}body:not(.home) .ov.on:has(.c
  .board{position:relative;display:block;height:100%}
  .app .scene{position:absolute;inset:0;height:auto}
  .race{position:absolute;z-index:3;left:12px;top:12px;width:min(400px,50%);padding:9px 14px;pointer-events:none}.race h2{display:none}
- .stats{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;grid-template-columns:1.3fr 1fr 1fr 1fr 1.45fr 1.1fr}
+ .stats{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;grid-template-columns:1.3fr 1fr 1fr 1fr 1.45fr 1.3fr}
  .dispatch{position:absolute;z-index:4;right:232px;bottom:84px;padding:0;background:none;border:0}.dispatch #dispatchHint{display:none}.dispatch button{min-height:52px;background:rgba(30,20,90,.9)}
  .toasts.toasts{max-width:calc(100% - min(400px,50%) - 36px)}.toast{white-space:normal}
  .backbtn.backbtn{left:28px;bottom:100px;transform:none}
  .crunch{right:12px;bottom:84px;min-width:208px;min-height:60px}
  .ctrl{height:100%;overflow:auto;align-content:start;gap:10px;scrollbar-width:thin}
- .ctrl .card{padding:12px}.hd{flex-wrap:wrap}.mode{flex-wrap:nowrap}.mode button{min-width:0;padding:0 9px;font-size:13px;min-height:34px;white-space:nowrap}
+ .ctrl .card{padding:10px 12px}.hd{flex-wrap:wrap}.mode{flex-wrap:nowrap}.mode button{min-width:0;padding:0 9px;font-size:13px;min-height:34px;white-space:nowrap}
  .blds{gap:10px}
  .bld{padding:10px 12px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:5px}
  .bld .ic,#b-gpu .ic{position:static;width:100%;height:clamp(56px,calc(24vh - 112px),118px)}
@@ -5309,7 +5310,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc4.0.1-mobile';
+const buildLabel='rc4.0.2-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -5792,7 +5793,7 @@ function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}
-function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？<small>'+ENDHINT[k]+'</small>'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
+function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${[...ALLEND].sort((a,b)=>!!meta.seen[b]-!!meta.seen[a]).map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？<small>'+ENDHINT[k]+'</small>'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
 // 结算统一成：一句结果、数据条、一个主按钮；其余收进折叠
 const oneLine=t=>(String(t).match(/^.+?(?:\u3002|\uff01|[.!](?=\s|$))/)||[t])[0];
 const endBar=a=>`<div class="ebar">${a.map(([k,v,c])=>`<span${c?` class="${c}"`:''}><small>${k}</small><b>${v}</b></span>`).join('')}</div>`;
@@ -5844,7 +5845,7 @@ function helpDlg(from){helpFrom=from;meta.seenHelp=1;saveMeta();const T=(h,b)=>`
  T('🎮 事件小游戏',`<p>有些突发事件多一个 🎮 选项：10 秒的小操作，效果按得分算（写在选项上，比如“资金 -8 ×（1 − 得分）”）。不想玩就选别的选项。三种玩法，可以先试试：</p><div class="row">${Object.entries(MG).map(([k,m])=>`<button class="ghost" data-mgtry="${k}">试玩「${m.name}」：${m.how}</button>`).join('')}</div>`)+
  T('关卡之间',`<ul><li><b>天赋</b>：每过一关三选一，本轮后面的关卡一直有效。</li><li><b>特殊规则</b>：每关随机一条，会改变这一关的玩法。</li><li><b>对手</b>：每关都比上一关更快。</li><li>天赋只在这一章（这一局）里有效；永久成长靠科技树。</li></ul>`)+
  T('解锁',`<p>完成特定目标会解锁新的创始人和新的规则卡（加进卡池）。解锁的是更多玩法选择，不是更强的数值。进度在开始页底部能看到。</p>`)+T('创始人、难度、无尽',`<p>开局选创始人，每人有不同的加成和代价。难度越高对手越快，通关当前难度解锁下一档。单局通关后可以继续打<b>无尽模式</b>，每 5 关有一个<b>霸主关</b>：同时生效两条规则，赢了能多选一个天赋。</p>`)+
- T('操作','🚀 发布模型（空格键），❚❚ / ▶ 暂停或继续，1× / 2× 调速度，🎨 换园区皮肤，🔊 音效设置，☰ 菜单。弹窗里点「先看看局面」可以临时收起弹窗。')+
+ T('操作','🚀 发布模型（空格键），❚❚ / ▶ 暂停或继续，1× / 2× 调速度，🎨 换园区皮肤，🔊 音效设置，☰ 菜单。弹窗里点「查看局面」可以临时收起弹窗。')+
  `<div class="row"><button class="big" id="helpok">知道了</button></div>`)}
 let helpFrom=null;
 let training=null,trainingTimer=null;

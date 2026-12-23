@@ -511,7 +511,7 @@ function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}
-function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？<small>'+ENDHINT[k]+'</small>'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
+function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${[...ALLEND].sort((a,b)=>!!meta.seen[b]-!!meta.seen[a]).map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？<small>'+ENDHINT[k]+'</small>'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
 // 结算统一成：一句结果、数据条、一个主按钮；其余收进折叠
 const oneLine=t=>(String(t).match(/^.+?(?:\u3002|\uff01|[.!](?=\s|$))/)||[t])[0];
 const endBar=a=>`<div class="ebar">${a.map(([k,v,c])=>`<span${c?` class="${c}"`:''}><small>${k}</small><b>${v}</b></span>`).join('')}</div>`;
@@ -563,7 +563,7 @@ function helpDlg(from){helpFrom=from;meta.seenHelp=1;saveMeta();const T=(h,b)=>`
  T('🎮 事件小游戏',`<p>有些突发事件多一个 🎮 选项：10 秒的小操作，效果按得分算（写在选项上，比如“资金 -8 ×（1 − 得分）”）。不想玩就选别的选项。三种玩法，可以先试试：</p><div class="row">${Object.entries(MG).map(([k,m])=>`<button class="ghost" data-mgtry="${k}">试玩「${m.name}」：${m.how}</button>`).join('')}</div>`)+
  T('关卡之间',`<ul><li><b>天赋</b>：每过一关三选一，本轮后面的关卡一直有效。</li><li><b>特殊规则</b>：每关随机一条，会改变这一关的玩法。</li><li><b>对手</b>：每关都比上一关更快。</li><li>天赋只在这一章（这一局）里有效；永久成长靠科技树。</li></ul>`)+
  T('解锁',`<p>完成特定目标会解锁新的创始人和新的规则卡（加进卡池）。解锁的是更多玩法选择，不是更强的数值。进度在开始页底部能看到。</p>`)+T('创始人、难度、无尽',`<p>开局选创始人，每人有不同的加成和代价。难度越高对手越快，通关当前难度解锁下一档。单局通关后可以继续打<b>无尽模式</b>，每 5 关有一个<b>霸主关</b>：同时生效两条规则，赢了能多选一个天赋。</p>`)+
- T('操作','🚀 发布模型（空格键），❚❚ / ▶ 暂停或继续，1× / 2× 调速度，🎨 换园区皮肤，🔊 音效设置，☰ 菜单。弹窗里点「先看看局面」可以临时收起弹窗。')+
+ T('操作','🚀 发布模型（空格键），❚❚ / ▶ 暂停或继续，1× / 2× 调速度，🎨 换园区皮肤，🔊 音效设置，☰ 菜单。弹窗里点「查看局面」可以临时收起弹窗。')+
  `<div class="row"><button class="big" id="helpok">知道了</button></div>`)}
 let helpFrom=null;
 let training=null,trainingTimer=null;

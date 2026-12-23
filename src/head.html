@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ghost{background:transparent;border:2px solid var(--line);padding:0 16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .end-t{font-size:clamp(40px,10vw,64px)!important;color:var(--cor)}
-.coll{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.coll{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:10px}
 .coll span{font-size:13px;padding:2px 8px;border-radius:8px;border:1px dashed var(--line);color:var(--mute)}
 .coll span small{display:block;font-size:11px;opacity:.8;font-style:italic}
 .coll span.got{border-style:solid;color:var(--ink);background:color-mix(in srgb,var(--sun) 35%,var(--panel))}
@@ -391,6 +391,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 .choicePanel{overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-bottom:20px}
 .choicePanel .opts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
 .choicePanel .opt{min-width:0}
+.ov.hasMore .dlg::after{content:'';display:block;position:sticky;bottom:-24px;height:76px;margin:-76px -8px 0;background:linear-gradient(rgba(32,22,92,0),#20165c 80%);pointer-events:none}
 .ov.hasMore::after{content:'下滑查看更多 ↓';position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:1px 12px;background:#182748;color:#a5faff;font:600 12px/16px system-ui;border-radius:8px 8px 0 0;pointer-events:none}
 @media(max-width:540px),(max-height:500px){
  .ov{padding:8px 10px max(20px,env(safe-area-inset-bottom))}
@@ -736,13 +737,13 @@ body:not(.home) .ov.on{background:rgba(16,8,56,.9)}body:not(.home) .ov.on:has(.c
  .board{position:relative;display:block;height:100%}
  .app .scene{position:absolute;inset:0;height:auto}
  .race{position:absolute;z-index:3;left:12px;top:12px;width:min(400px,50%);padding:9px 14px;pointer-events:none}.race h2{display:none}
- .stats{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;grid-template-columns:1.3fr 1fr 1fr 1fr 1.45fr 1.1fr}
+ .stats{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;grid-template-columns:1.3fr 1fr 1fr 1fr 1.45fr 1.3fr}
  .dispatch{position:absolute;z-index:4;right:232px;bottom:84px;padding:0;background:none;border:0}.dispatch #dispatchHint{display:none}.dispatch button{min-height:52px;background:rgba(30,20,90,.9)}
  .toasts.toasts{max-width:calc(100% - min(400px,50%) - 36px)}.toast{white-space:normal}
  .backbtn.backbtn{left:28px;bottom:100px;transform:none}
  .crunch{right:12px;bottom:84px;min-width:208px;min-height:60px}
  .ctrl{height:100%;overflow:auto;align-content:start;gap:10px;scrollbar-width:thin}
- .ctrl .card{padding:12px}.hd{flex-wrap:wrap}.mode{flex-wrap:nowrap}.mode button{min-width:0;padding:0 9px;font-size:13px;min-height:34px;white-space:nowrap}
+ .ctrl .card{padding:10px 12px}.hd{flex-wrap:wrap}.mode{flex-wrap:nowrap}.mode button{min-width:0;padding:0 9px;font-size:13px;min-height:34px;white-space:nowrap}
  .blds{gap:10px}
  .bld{padding:10px 12px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:5px}
  .bld .ic,#b-gpu .ic{position:static;width:100%;height:clamp(56px,calc(24vh - 112px),118px)}
