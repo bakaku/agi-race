@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC4.0.4 试玩</title>
+<title>AGI 竞速 · RC4.0.5 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="可在浏览器里直接玩的 AI 实验室经营小游戏，赛博朋克风格的 2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家建造算力、数据、人才和产品设施，园区随购买逐座扩建升级；择机发布模型抢里程碑，每年三选一战略卡，与三家对手竞速实现 AGI。一章 3 关约 5 分钟，另有无尽模式、每日挑战和永久科技树，手机竖屏、横屏和电脑都能玩。">
 <style>
@@ -4493,12 +4493,12 @@ const TAGS={scale:'规模',eff:'效率',open:'开源',safe:'安全',biz:'商业'
 const RIVALS=[{name:'深湾实验室',base:.073,col:'#00f0ff'},{name:'北辰智能',base:.066,col:'#a06bff'},{name:'奥米加 AI',base:.06,col:'#3dff9a'}];
 // 虚构的国际对手池（名字纯属虚构；徽标是实验室自己的图标，不要用国家标志）：每轮随机抽 3 家，最多 1 家来自同一地区；速度由名次槽位决定，与公司无关
 const RIVAL_POOL=[
- {name:'🛰️ 前沿纪元',city:'旧金山',rg:'us'},{name:'🌀 螺旋心智',city:'西雅图',rg:'us'},{name:'🌌 星门 AI',city:'奥斯汀',rg:'us'},
- {name:'🛡️ 阿尔比恩',city:'伦敦',rg:'eu'},{name:'💡 流明 AI',city:'巴黎',rg:'eu'},{name:'✨ 北极光',city:'柏林',rg:'eu'},
- {name:'🦊 狐火智研',city:'东京',rg:'jk'},{name:'🔆 韩光 AI',city:'首尔',rg:'jk'},
- {name:'🌊 深湾智能',city:'深圳',rg:'cn'},{name:'🧭 北辰智能',city:'北京',rg:'cn'},
- {name:'🔮 蜃景 AI',city:'阿布扎比',rg:'me'},{name:'💠 恒河智能',city:'班加罗尔',rg:'in'},
- {name:'🍂 枫叶心智',city:'多伦多',rg:'na'},{name:'🦁 鱼尾狮',city:'新加坡',rg:'sg'}];
+ {name:'🛰️ 前沿纪元',rg:'us'},{name:'🌀 螺旋心智',rg:'us'},{name:'🌌 星门 AI',rg:'us'},
+ {name:'🛡️ 阿尔比恩',rg:'eu'},{name:'💡 流明 AI',rg:'eu'},{name:'✨ 北极光',rg:'eu'},
+ {name:'🦊 狐火智研',rg:'jk'},{name:'🔆 韩光 AI',rg:'jk'},
+ {name:'🌊 深湾智能',rg:'cn'},{name:'🧭 北辰智能',rg:'cn'},
+ {name:'🔮 蜃景 AI',rg:'me'},{name:'💠 恒河智能',rg:'in'},
+ {name:'🍂 枫叶心智',rg:'na'},{name:'🦁 鱼尾狮',rg:'sg'}];
 const RG_POW={us:3,eu:2,jk:2,na:2,cn:1,me:1,in:1,sg:1};
 // 必有 1 家 us 组实验室当领跑者；按地区实力排进速度槽位（槽位速度总和不变，整体难度不变）
 function pickRivals(r){r=r||Math.random;const us=RIVAL_POOL.map((x,i)=>i).filter(i=>RIVAL_POOL[i].rg==='us');const out=[us[Math.floor(r()*us.length)]],rg=['us'];
@@ -4772,7 +4772,7 @@ function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch
 function dailyScore(s){const win=!!(s.over&&s.over.why==='win'),nodes=(s.nodes||[]).filter(x=>x==='me').length;const p={prog:Math.round(Math.min(100,s.p)*10),nodes:nodes*200,win:win?1000:0,speed:win?Math.max(0,Math.round((600-s.t)*3)):0};p.total=p.prog+p.nodes+p.win+p.speed;return p}
 function newGame(seed,opt){
   opt=opt||{};const L=opt.level||1;
-  const ch=opt.ch?CHAPTERS.find(c=>c.id===opt.ch):null;const s=newGame0(seed);s.level=L;s.loc=ch?ch.env:locOf(L);s.ch=ch?ch.id:null;if(opt.rivals)opt.rivals.forEach((ix,k)=>{const q=RIVAL_POOL[ix];if(q&&s.rv[k]){s.rv[k].name=q.name;s.rv[k].city=q.city}});s.diff=opt.diff||0;s.locked=opt.locked||[];s.rv.forEach(r=>r.base*=(ch?chMult(ch,L,opt.gi):rivalMult(L))*diffMult(s.diff));{const d=s.diff;s.m.inc*=[1.4,1.1,1.1,1.1,1.1][d]||1;s.money*=[2,1.3,1.3,1.3,1.3][d]||1;s.m.risk*=[.7,1,1,1,1][d]||1}
+  const ch=opt.ch?CHAPTERS.find(c=>c.id===opt.ch):null;const s=newGame0(seed);s.level=L;s.loc=ch?ch.env:locOf(L);s.ch=ch?ch.id:null;if(opt.rivals)opt.rivals.forEach((ix,k)=>{const q=RIVAL_POOL[ix];if(q&&s.rv[k]){s.rv[k].name=q.name}});s.diff=opt.diff||0;s.locked=opt.locked||[];s.rv.forEach(r=>r.base*=(ch?chMult(ch,L,opt.gi):rivalMult(L))*diffMult(s.diff));{const d=s.diff;s.m.inc*=[1.4,1.1,1.1,1.1,1.1][d]||1;s.money*=[2,1.3,1.3,1.3,1.3][d]||1;s.m.risk*=[.7,1,1,1,1][d]||1}
   const fd=FOUNDERS.find(x=>x.id===opt.founder)||FOUNDERS[0];fd.f(s);s.founder=fd.id;
   (opt.perks||[]).forEach(id=>{const p=PERKS.find(x=>x.id===id);if(p)p.f(s)});
   const md=MODS.find(x=>x.id===opt.mod)||MODS[0];md.f(s);s.mod=md.id;if(opt.mod2){const m2=MODS.find(x=>x.id===opt.mod2);if(m2){m2.f(s);s.mod2=m2.id}}if(opt.boss){s.boss=1;s.rv[0].base*=1.06;s.rv[0].name+='（霸主）'}
@@ -5310,7 +5310,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc4.0.4-mobile';
+const buildLabel='rc4.0.5-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -5792,7 +5792,7 @@ function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).
  const mult=c?chMult(c,r.level,dd?dd.gi:undefined):rivalMult(r.level);
  const place=c?`<div class="locb"><span class="k" style="background:#00a3ff">${c.icon} 第 ${c.n} 章 · ${c.name}</span><span class="chr"><b>章节规则</b>：${sj(esc(c.feat))}</span></div>`:(lc=>`<div class="locb"><span class="k" style="background:#00a3ff">选址</span><b>${lc.name}</b><span>${lc.txt}</span></div>`)(LOCS[locOf(r.level)]);
  const tl=r.mode==='daily'?'':techLine();
- dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}<details class="fold"><summary>对手与速度</summary>${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)+'（'+RIVAL_POOL[i].city+'）').join('、')}</p>`:''}<p>相对普通首关速度 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p></details><div class="opts"><div class="opt rule" style="cursor:default">${pic(MOD_ART[r.mod])}<span class="bd"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
+ dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}<details class="fold"><summary>对手与速度</summary>${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)).join('、')}</p>`:''}<p>相对普通首关速度 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p></details><div class="opts"><div class="opt rule" style="cursor:default">${pic(MOD_ART[r.mod])}<span class="bd"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}

@@ -12,12 +12,12 @@ const TAGS={scale:'规模',eff:'效率',open:'开源',safe:'安全',biz:'商业'
 const RIVALS=[{name:'深湾实验室',base:.073,col:'#00f0ff'},{name:'北辰智能',base:.066,col:'#a06bff'},{name:'奥米加 AI',base:.06,col:'#3dff9a'}];
 // 虚构的国际对手池（名字纯属虚构；徽标是实验室自己的图标，不要用国家标志）：每轮随机抽 3 家，最多 1 家来自同一地区；速度由名次槽位决定，与公司无关
 const RIVAL_POOL=[
- {name:'🛰️ 前沿纪元',city:'旧金山',rg:'us'},{name:'🌀 螺旋心智',city:'西雅图',rg:'us'},{name:'🌌 星门 AI',city:'奥斯汀',rg:'us'},
- {name:'🛡️ 阿尔比恩',city:'伦敦',rg:'eu'},{name:'💡 流明 AI',city:'巴黎',rg:'eu'},{name:'✨ 北极光',city:'柏林',rg:'eu'},
- {name:'🦊 狐火智研',city:'东京',rg:'jk'},{name:'🔆 韩光 AI',city:'首尔',rg:'jk'},
- {name:'🌊 深湾智能',city:'深圳',rg:'cn'},{name:'🧭 北辰智能',city:'北京',rg:'cn'},
- {name:'🔮 蜃景 AI',city:'阿布扎比',rg:'me'},{name:'💠 恒河智能',city:'班加罗尔',rg:'in'},
- {name:'🍂 枫叶心智',city:'多伦多',rg:'na'},{name:'🦁 鱼尾狮',city:'新加坡',rg:'sg'}];
+ {name:'🛰️ 前沿纪元',rg:'us'},{name:'🌀 螺旋心智',rg:'us'},{name:'🌌 星门 AI',rg:'us'},
+ {name:'🛡️ 阿尔比恩',rg:'eu'},{name:'💡 流明 AI',rg:'eu'},{name:'✨ 北极光',rg:'eu'},
+ {name:'🦊 狐火智研',rg:'jk'},{name:'🔆 韩光 AI',rg:'jk'},
+ {name:'🌊 深湾智能',rg:'cn'},{name:'🧭 北辰智能',rg:'cn'},
+ {name:'🔮 蜃景 AI',rg:'me'},{name:'💠 恒河智能',rg:'in'},
+ {name:'🍂 枫叶心智',rg:'na'},{name:'🦁 鱼尾狮',rg:'sg'}];
 const RG_POW={us:3,eu:2,jk:2,na:2,cn:1,me:1,in:1,sg:1};
 // 必有 1 家 us 组实验室当领跑者；按地区实力排进速度槽位（槽位速度总和不变，整体难度不变）
 function pickRivals(r){r=r||Math.random;const us=RIVAL_POOL.map((x,i)=>i).filter(i=>RIVAL_POOL[i].rg==='us');const out=[us[Math.floor(r()*us.length)]],rg=['us'];
@@ -291,7 +291,7 @@ function dailyGame(d,extra){return newGame(d.seed,Object.assign({level:1,ch:d.ch
 function dailyScore(s){const win=!!(s.over&&s.over.why==='win'),nodes=(s.nodes||[]).filter(x=>x==='me').length;const p={prog:Math.round(Math.min(100,s.p)*10),nodes:nodes*200,win:win?1000:0,speed:win?Math.max(0,Math.round((600-s.t)*3)):0};p.total=p.prog+p.nodes+p.win+p.speed;return p}
 function newGame(seed,opt){
   opt=opt||{};const L=opt.level||1;
-  const ch=opt.ch?CHAPTERS.find(c=>c.id===opt.ch):null;const s=newGame0(seed);s.level=L;s.loc=ch?ch.env:locOf(L);s.ch=ch?ch.id:null;if(opt.rivals)opt.rivals.forEach((ix,k)=>{const q=RIVAL_POOL[ix];if(q&&s.rv[k]){s.rv[k].name=q.name;s.rv[k].city=q.city}});s.diff=opt.diff||0;s.locked=opt.locked||[];s.rv.forEach(r=>r.base*=(ch?chMult(ch,L,opt.gi):rivalMult(L))*diffMult(s.diff));{const d=s.diff;s.m.inc*=[1.4,1.1,1.1,1.1,1.1][d]||1;s.money*=[2,1.3,1.3,1.3,1.3][d]||1;s.m.risk*=[.7,1,1,1,1][d]||1}
+  const ch=opt.ch?CHAPTERS.find(c=>c.id===opt.ch):null;const s=newGame0(seed);s.level=L;s.loc=ch?ch.env:locOf(L);s.ch=ch?ch.id:null;if(opt.rivals)opt.rivals.forEach((ix,k)=>{const q=RIVAL_POOL[ix];if(q&&s.rv[k]){s.rv[k].name=q.name}});s.diff=opt.diff||0;s.locked=opt.locked||[];s.rv.forEach(r=>r.base*=(ch?chMult(ch,L,opt.gi):rivalMult(L))*diffMult(s.diff));{const d=s.diff;s.m.inc*=[1.4,1.1,1.1,1.1,1.1][d]||1;s.money*=[2,1.3,1.3,1.3,1.3][d]||1;s.m.risk*=[.7,1,1,1,1][d]||1}
   const fd=FOUNDERS.find(x=>x.id===opt.founder)||FOUNDERS[0];fd.f(s);s.founder=fd.id;
   (opt.perks||[]).forEach(id=>{const p=PERKS.find(x=>x.id===id);if(p)p.f(s)});
   const md=MODS.find(x=>x.id===opt.mod)||MODS[0];md.f(s);s.mod=md.id;if(opt.mod2){const m2=MODS.find(x=>x.id===opt.mod2);if(m2){m2.f(s);s.mod2=m2.id}}if(opt.boss){s.boss=1;s.rv[0].base*=1.06;s.rv[0].name+='（霸主）'}

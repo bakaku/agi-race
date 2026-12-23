@@ -196,4 +196,3 @@ const endings=[
 ['Shutdown','Three crises in one stage. Build labs or choose safety cards.']]
 Object.keys(ENDINGS).forEach((k,i)=>ENDINGS[k]=endings[i])
 }
-RIVAL_POOL.forEach((r,i)=>r.city='San Francisco|Seattle|Austin|London|Paris|Berlin|Tokyo|Seoul|Shenzhen|Beijing|Abu Dhabi|Bengaluru|Toronto|Singapore'.split('|')[i])
