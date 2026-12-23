@@ -1,4 +1,4 @@
-AGI 竞速 · H5 预检版 0.3.7
+AGI 竞速 · AGI Race
 Three.js · MIT · see vendor/three-LICENSE.txt
 Cyberpunk Game Kit and Modular Sci-Fi MegaKit · Quaternius · CC0
 Space Station Kit · Kenney · CC0
