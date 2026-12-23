@@ -10,16 +10,16 @@ const BLD={
 };
 const TAGS={scale:'规模',eff:'效率',open:'开源',safe:'安全',biz:'商业'};
 const RIVALS=[{name:'深湾实验室',base:.073,col:'#00f0ff'},{name:'北辰智能',base:.066,col:'#a06bff'},{name:'奥米加 AI',base:.06,col:'#3dff9a'}];
-// 虚构的国际对手池（名字纯属虚构）：每轮随机抽 3 家，最多 1 家来自同一地区；速度由名次槽位决定，与公司无关
+// 虚构的国际对手池（名字纯属虚构；徽标是实验室自己的图标，不要用国家标志）：每轮随机抽 3 家，最多 1 家来自同一地区；速度由名次槽位决定，与公司无关
 const RIVAL_POOL=[
- {name:'🇺🇸 前沿纪元',city:'旧金山',rg:'us'},{name:'🇺🇸 螺旋心智',city:'西雅图',rg:'us'},{name:'🇺🇸 星门 AI',city:'奥斯汀',rg:'us'},
- {name:'🇬🇧 阿尔比恩',city:'伦敦',rg:'eu'},{name:'🇫🇷 流明 AI',city:'巴黎',rg:'eu'},{name:'🇩🇪 北极光',city:'柏林',rg:'eu'},
- {name:'🇯🇵 狐火智研',city:'东京',rg:'jk'},{name:'🇰🇷 韩光 AI',city:'首尔',rg:'jk'},
- {name:'🇨🇳 深湾智能',city:'深圳',rg:'cn'},{name:'🇨🇳 北辰智能',city:'北京',rg:'cn'},
- {name:'🇦🇪 蜃景 AI',city:'阿布扎比',rg:'me'},{name:'🇮🇳 恒河智能',city:'班加罗尔',rg:'in'},
- {name:'🇨🇦 枫叶心智',city:'多伦多',rg:'na'},{name:'🇸🇬 鱼尾狮',city:'新加坡',rg:'sg'}];
+ {name:'🛰️ 前沿纪元',city:'旧金山',rg:'us'},{name:'🌀 螺旋心智',city:'西雅图',rg:'us'},{name:'🌌 星门 AI',city:'奥斯汀',rg:'us'},
+ {name:'🛡️ 阿尔比恩',city:'伦敦',rg:'eu'},{name:'💡 流明 AI',city:'巴黎',rg:'eu'},{name:'✨ 北极光',city:'柏林',rg:'eu'},
+ {name:'🦊 狐火智研',city:'东京',rg:'jk'},{name:'🔆 韩光 AI',city:'首尔',rg:'jk'},
+ {name:'🌊 深湾智能',city:'深圳',rg:'cn'},{name:'🧭 北辰智能',city:'北京',rg:'cn'},
+ {name:'🔮 蜃景 AI',city:'阿布扎比',rg:'me'},{name:'💠 恒河智能',city:'班加罗尔',rg:'in'},
+ {name:'🍂 枫叶心智',city:'多伦多',rg:'na'},{name:'🦁 鱼尾狮',city:'新加坡',rg:'sg'}];
 const RG_POW={us:3,eu:2,jk:2,na:2,cn:1,me:1,in:1,sg:1};
-// 必有 1 家美国实验室当领跑者；按地区实力排进速度槽位（槽位速度总和不变，整体难度不变）
+// 必有 1 家 us 组实验室当领跑者；按地区实力排进速度槽位（槽位速度总和不变，整体难度不变）
 function pickRivals(r){r=r||Math.random;const us=RIVAL_POOL.map((x,i)=>i).filter(i=>RIVAL_POOL[i].rg==='us');const out=[us[Math.floor(r()*us.length)]],rg=['us'];
  const pool=RIVAL_POOL.map((x,i)=>i).filter(i=>RIVAL_POOL[i].rg!=='us');while(out.length<3&&pool.length){const i=pool.splice(Math.floor(r()*pool.length),1)[0];if(rg.includes(RIVAL_POOL[i].rg))continue;out.push(i);rg.push(RIVAL_POOL[i].rg)}
  return out.sort((a,b)=>RG_POW[RIVAL_POOL[b].rg]-RG_POW[RIVAL_POOL[a].rg])}
