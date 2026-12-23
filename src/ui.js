@@ -637,7 +637,7 @@ $('sp0').addEventListener('click',()=>setSpd(speed?0:lastRun));['sp1','sp2'].for
 function doRelease(){if(!speed||!S||S.over||S.choice||!started)return;const g=release(S);if(!g)return;if(probe)probe.release();handleNews();(drainFx()||[]).forEach(comboToast);if(S.over){render();SFX.win();showEnd();lockDlg();return}relUI();render()}
 $('crunch').addEventListener('click',doRelease);
 let spaceLock=0;
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&performance.now()<spaceLock){e.preventDefault();return}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&performance.now()<spaceLock){spaceLock=Math.max(spaceLock,performance.now()+500);e.preventDefault();return}
  if(e.code==='Space'&&!e.repeat&&!$('ov').classList.contains('on')&&!(e.target.closest&&e.target.closest('button,input'))){e.preventDefault();doRelease()}});
 $('mute').addEventListener('click',()=>{if(deferredChoice)return;skinPrev=started&&S&&!S.over&&!S.choice?(speed||1):null;if(skinPrev)setSpd(0);sndDlg()});setMute(muted);
 // V0.4.0：默认统一用原创「未来园区」，场景环境仍随选址变化；第三方模型皮肤改为可选，署名在「更多 → 关于与署名」
