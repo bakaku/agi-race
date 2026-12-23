@@ -18,30 +18,17 @@ const symbols={
  safe:'M12 2l8 4v6q0 6-8 10q-8-4-8-10V6zM8 12l3 3 5-6',
  eff:'M14 2L4 14h7l-1 8 10-12h-7z',
  open:'M12 17V9M4 7v4q0 2 3 2h10q3 0 3-2V7M2 3h4v4H2zm16 0h4v4h-4zm-8 14h4v4h-4z',
+ sound:'M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6q6 6 0 12',
  award:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 14v6m-5 1h10'
 };
 function glyph(k){return `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[k]||symbols[k==='scale'?'gpu':'prod']}"/></svg>`}
-function skyline(){
- const towers=[38,54,32,78,62,40,90,54,64,36,46,72,100,56,35,62,49,78,42];
- return `<svg class="sky" aria-hidden="true" viewBox="0 0 420 155" preserveAspectRatio="xMaxYMid slice">
- <defs><linearGradient id="sun3" x2="0" y2="1"><stop stop-color="#ffc484"/><stop offset=".52" stop-color="#ff599d"/><stop offset="1" stop-color="#b328fa"/></linearGradient>
- <radialGradient id="air3"><stop stop-color="#b529b5" stop-opacity=".66"/><stop offset="1" stop-color="#392c88" stop-opacity="0"/></radialGradient>
- <pattern id="glass3" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h3" stroke="#43d8fa" opacity=".5"/></pattern></defs>
- <ellipse cx="270" cy="83" rx="172" ry="133" fill="url(#air3)"/>
- <circle cx="265" cy="85" r="65" fill="url(#sun3)"/>
- <path stroke="#521955" stroke-width="3" d="M200 80h130m-130 9h130m-128 9h126m-124 9h122"/>
- <g fill="none" stroke="#65d7ff" opacity=".55"><ellipse cx="257" cy="74" rx="146" ry="28" transform="rotate(-19 257 74)"/><path d="M103 59l40-16m193-22 33-13"/></g>
- <circle cx="380" cy="25" r="3" fill="#afffff"/>
- ${towers.map((h,i)=>`<g transform="translate(${65+i*19} ${155-h})"><path d="M0 0h15v${h}H0z" fill="#100f35"/><path d="M0 ${h}V0h15" stroke="${i%3?'#626df9':'#ff62c6'}" fill="none"/><path d="M3 4h11v${h-4}H3z" fill="url(#glass3)"/>${h>=72?'<path d="M7 0v-15" stroke="#77e9ff"/><circle cx="7" cy="-16" r="1.6" fill="#fff"/>':''}</g>`).join('')}
- <path d="M36 151L420 118v37H36z" fill="#100c2c"/><path d="M36 151L420 118" stroke="#64e7ff" stroke-width="2"/><path d="M200 147l220-18" stroke="#ff56c9"/></svg>`
-}
 const TAGCOL={scale:'#0091ff',eff:'#12a66a',open:'#e06a00',safe:'#7a4dff',biz:'#e0187a'};
 const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke','risk'];
 // 结局图鉴：未解锁格子显示的模糊提示（RC3.5，Gemini 反馈：全是 ？？？ 时不知道怎么凑全收集）
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc3.8-mobile';
+const buildLabel='rc4.0-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -157,21 +144,33 @@ function relUI(){dispatchUI();const c=$('crunch');if(!c||!S)return;const on=star
  c.title='预计公开进度，未计卡牌额外效果';
  c.classList.toggle('readyNode',!!target&&on);
  if(c._sp.textContent!==tx)c._sp.textContent=tx;c.style.setProperty('--cd',Math.min(100,(b-1)/mx*100).toFixed(0)+'%')}
-function note(t,cls,ms){const d=document.createElement('div');d.className='toast '+(cls||'');d.innerHTML=t;$('toasts').appendChild(d);while($('toasts').children.length>5)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),ms||2900)}
+function note(t,cls,ms){const d=document.createElement('div');d.className='toast '+(cls||'');d.innerHTML=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),ms||2900)}
 // 对手横幅分级（RC3.7 收紧 RC3.6）：RC3.6 的“领跑或降低加成就播”在没有稳健节奏时几乎每次都成立（16,639 次里 14,817 次）。
 // 现在只播 ① 领跑且在你前面的对手 ② 砍掉你 ≥10 个百分点发布加成；两类合计每 30 游戏秒（1× 约 8 秒）最多一条。其余只记大事记，赛道照常更新。实验 003 不走这里。
+// 大字演出：同一瞬间的多件事（发布 + 抢节点 + 反超）合并成一条，不叠弹窗，也不挡操作
+let fxBatch=[],fxTimer=0,fxEnd=0;
+function bigFx(o){fxBatch.push(o);if(fxTimer)return;fxTimer=setTimeout(()=>{fxTimer=0;const l=fxBatch.sort((a,b)=>b.pri-a.pri);fxBatch=[];const m=l[0],rest=l.slice(1,3).map(x=>x.short||x.kick);
+ const box=$('bigfx');box.innerHTML=`<div class="bf ${m.cls||''}">${m.img?`<img alt="" src="${m.img}">`:''}<div class="bt"><small>${m.kick}</small><b>${m.title}</b><span>${[m.sub,...rest].filter(Boolean).join(' · ')}</span></div></div>`;clearTimeout(fxEnd);fxEnd=setTimeout(()=>{box.innerHTML=''},m.ms||1700)},40)}
+// 名次变化：反超和被反超
+let lastRank=0,rankT=0;
+function watchRank(){if(!started||!S||S.over)return;const k=rankOf(S.p),now=performance.now();if(!lastRank||S.t<2){lastRank=k;return}
+ if(k<lastRank&&S.p>=3&&now-rankT>2500){rankT=now;const top=k===1;bigFx({pri:4,cls:'over',img:art(top?'k5':'r3'),kick:top?'登顶领跑':'反超',title:'第 '+k+' 名',sub:top?'你现在跑在最前面':'',short:'反超至第 '+k+' 名'});addLog('反超，升至第 '+k+' 名')}
+ else if(k>lastRank&&lastRank===1&&now-rankT>2500){rankT=now;note(`<span class="rv">${esc(lead(S).name)} 反超了你</span>`,'rvt',2200)}
+ lastRank=k}
 let rvShowT=-99;
 function rivalBanner(x){const r=S.rv[x.r];if(S.t-rvShowT<30)return false;if(x.lost>=.1||(x.leading&&r.p>S.p)){rvShowT=S.t;return true}return false}
-function handleNews(){if(!S||!S.news||!S.news.length)return;const ns=S.news.splice(0);ns.forEach(x=>{PL.ev(x.type==='rel'?'release':x.type==='rrel'?'rival_release':x.type,{...x,r:x.r!=null?S.rv[x.r].name:undefined});
- if(x.type==='rel'){SFX.rel();note(portrait.matches?`<b>🚀 ${x.auto?({node:'自动抢点',full:'蓄满发布',timer:'定时发布',finish:'冲线发布'}[x.reason]||'自动发布'):'发布'}</b> +${gainText(x.g)} · 加成 ${((x.b-1)*100).toFixed(0)}%`:`<b>🚀 ${x.auto?({node:'自动抢点',full:'蓄满自动发布',timer:'定时自动发布',finish:'冲线自动发布'}[x.reason]||'自动发布'):'发布新模型'}！</b> 进度 +${gainText(x.g)}（加成 +${((x.b-1)*100).toFixed(0)}%）· 收入 +${fmt(x.cash)}`,'combo dbl',2600);addLog((x.auto?'自动':'手动')+'发布模型：进度 +'+gainText(x.g));S3&&S3.burst&&S3.burst('lab',4);moneyPulse()}
+function handleNews(){watchRank();if(!S||!S.news||!S.news.length)return;const ns=S.news.splice(0);ns.forEach(x=>{PL.ev(x.type==='rel'?'release':x.type==='rrel'?'rival_release':x.type,{...x,r:x.r!=null?S.rv[x.r].name:undefined});
+ if(x.type==='rel'){SFX.rel();const pct=((x.b-1)*100).toFixed(0),big=x.b>=1.4;bigFx({pri:2,cls:big?'rel max':'rel',kick:x.auto?({node:'自动抢点',full:'蓄满发布',timer:'定时发布',finish:'冲线发布'}[x.reason]||'自动发布'):big?'完美发布':'模型发布',title:'+'+gainText(x.g)+'%',sub:'加成 +'+pct+'% · 收入 +'+fmt(x.cash),short:'发布 +'+gainText(x.g)+'%',ms:1500});addLog((x.auto?'自动':'手动')+'发布模型：进度 +'+gainText(x.g));S3&&S3.release(x.g,big);moneyPulse()}
  else if(x.type==='tide'){note(`🌊 潮汐发电：+${fmt(x.cash)}`,'',1600);SFX.coin(6);moneyPulse()}
  else if(x.type==='rrel'){const r=S.rv[x.r];if(!study&&!rivalBanner(x)){addLog(r.name+' 发布新模型');return}SFX.rrel();note(portrait.matches?`📢 <span class="rv">${esc(r.name)} 发布 +${gainText(x.g)}</span>${study?(x.steady?'':' · 你的加成减半'):(x.cut?' · 加成降低':'')}`:`📢 <span class="rv">${esc(r.name)} 发布新模型，进度 +${gainText(x.g)}</span>${study?(x.steady?'':'；你的发布加成被砍半'):(x.cut?'；你的发布加成降低':'')}`,'rvt',2000);addLog(r.name+' 发布新模型')}
- else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();note(`<b>🏁 抢先实现「${n.name}」！</b> ${n.txt}`,'combo dbl',3400);addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
-function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2900)}
+ else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();S3&&S3.node(1);bigFx({pri:5,cls:'node',img:art(['b10','c10','c8'][x.i]),kick:'抢先达成 '+n.at+'%',title:n.name,sub:n.txt,ms:2400});addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
+function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true">${glyph(k)}</span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true"><img alt="" width="72" height="72" src="${art('b-'+k+'1')}"></span><span class="lvb" aria-hidden="true"></span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
+// 与 3D 地标同一套里程碑：10/20/30/50/75/100
+const mileLv=n=>[10,20,30,50,75,100].filter(x=>n>=x).length;
 // Isolate on-build effects, including free buildings and maintenance milestones.
 function afterPurchase(s,k,n){
  const copy={...s,b:{...s.b},m:{...s.m},fx:[],choice:null,over:null,money:Infinity};
@@ -181,6 +180,9 @@ function afterPurchase(s,k,n){
 function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
   const name=el.querySelector('.nm'),price=el.querySelector('.c'),label=BLD[k].name+' ×'+S.b[k];
   if(name.textContent!==label)name.textContent=label;
+  const lv=mileLv(S.b[k]),tier=lv>=3?3:lv>=1?2:1,img=el.querySelector('img'),lb=el.querySelector('.lvb');
+  if(img.dataset.t!==String(tier)){img.dataset.t=tier;img.src=art('b-'+k+tier)}
+  if(lb.textContent!=='Lv.'+(lv+1))lb.textContent='Lv.'+(lv+1);
   if(price.textContent!==fmt(c))price.textContent=fmt(c);
   const next=afterPurchase(S,k,n),zero=k==='prod'&&next.C===0;
   const warn=next.net<0||zero;
@@ -190,18 +192,18 @@ function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=
   const stat={gpu:'C',data:'D',lab:'T',prod:'C'}[k];
   const change=next[stat]-current[stat];
   desc.textContent=(n>1?'×'+n+' · ':'')+delta+' '+(change>0?'+':'')+change.toFixed(0)+(k==='lab'?' · 降风险':'');
-  el.title='单座基础效果 · '+BLD[k].desc;
+  el.title='单座基础效果 · '+BLD[k].desc+'；本次 '+desc.textContent;
   const forecast=el.querySelector('.forecast');
   forecast.innerHTML=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'研发 → '+fmtP(next.power)+' <span class="moneyNext">净收 '+fmtR(next.net)+'</span>';
-  if(portrait.matches){
+  {
     const warning=zero?(current.C?'算力归零':'算力不足'):next.net<0?'亏损':'';
-    const count=n>1&&innerHeight<700?'买'+n+' · ':'';
+    const count=n>1?'×'+n+' · ':'';
     const forecastText=k==='prod'||next.net<0?'净收 '+fmtR(next.net):'研发 → '+fmtP(next.power);
     const mini=el.querySelector('.miniBuy');
     const preview=count+(warning?'⚠ '+warning+(innerHeight<700||innerWidth<360?'':' · '+fmtR(next.net)):forecastText);
     if(mini.textContent!==preview)mini.textContent=preview;
   }
-  const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]} / ${nm}　产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
+  const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]}/${nm} 产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
 $('blds').addEventListener('pointerdown',e=>{const b=e.target.closest('.bld');if(!b||b.disabled||portrait.matches)return;e.preventDefault();doBuy(b)});
 $('blds').addEventListener('click',e=>{
  const b=e.target.closest('.bld');
@@ -214,7 +216,7 @@ function presentChoice(){
  (S.choice.kind==='event'?SFX.alert:SFX.pick)();showChoice();lockDlg()
 }
 function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=buyN(S,k,howMany(k));if(!n)return;lastBuild=performance.now();const bf=drainFx()||[];let bm=0,bp=0,br=0,dbl=false;bf.forEach(f=>{bm+=f.dm;bp+=f.dp;br+=f.dr;dbl=dbl||f.n>1});
- PL.ev('build',{k,n,count:S.b[k],moneyAfter:+S.money.toFixed(2),trig:bf.length?{dm:+bm.toFixed(2),dp:+bp.toFixed(2),dr:+br.toFixed(2)}:undefined});const after=stats(S);{const m0=msMul(S.b[k]-n),m1=msMul(S.b[k]);if(m1>m0){const d=document.createElement('div');d.className='toast combo dbl';d.innerHTML=`<b>${BLD[k].name}达到 ${S.b[k]} ${BLD[k].unit}！</b> 产出 ×${m1/m0}（现在共 ×${m1}）`;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3200);setTimeout(SFX.combo,150)}}const gain=k==='gpu'?after.C-before.C:k==='data'?after.D-before.D:k==='lab'?after.T-before.T:after.inc-before.inc;
+ PL.ev('build',{k,n,count:S.b[k],moneyAfter:+S.money.toFixed(2),trig:bf.length?{dm:+bm.toFixed(2),dp:+bp.toFixed(2),dr:+br.toFixed(2)}:undefined});const after=stats(S);{const m0=msMul(S.b[k]-n),m1=msMul(S.b[k]);if(m1>m0){bigFx({pri:3,cls:'up',img:art('b-'+k+(mileLv(S.b[k])>=3?3:2)),kick:BLD[k].name+' 升级',title:'产出 ×'+(m1/m0),sub:'已建 '+S.b[k]+' '+BLD[k].unit+' · 累计 ×'+m1});b.classList.remove('lvup');void b.offsetWidth;b.classList.add('lvup');setTimeout(SFX.combo,150)}}const gain=k==='gpu'?after.C-before.C:k==='data'?after.D-before.D:k==='lab'?after.T-before.T:after.inc-before.inc;
  const f=document.createElement('span');f.className='fl';f.textContent=k==='prod'?'收入 '+fmtR(gain):'研发力 +'+fmtP(after.power-before.power);b.appendChild(f);setTimeout(()=>f.remove(),950);
  if(bf.length){const g=document.createElement('span');g.className='fl fl2'+(dbl?' dbl':'');g.textContent=(dbl?'★×2 ':'')+fxText({dm:bm,dp:bp,dr:br});if(g.textContent.trim()){b.appendChild(g);setTimeout(()=>g.remove(),1300);dbl?SFX.combo():SFX.coin(9)}}
  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
@@ -222,20 +224,26 @@ function doBuy(b){const k=b.id.slice(2);const before=stats(S);S.fx=[];const n=bu
 function setMode(v){if(deferredChoice)return;lastBuild=performance.now();mode=v;[['m1',1],['m10',10],['m50',50],['mms',-1],['mx',0]].forEach(([id,m])=>$(id).classList.toggle('on',m===v));if(S)blds()}
 $('m1').onclick=()=>setMode(1);$('m10').onclick=()=>setMode(10);$('m50').onclick=()=>setMode(50);$('mms').onclick=()=>setMode(-1);$('mx').onclick=()=>setMode(0);
 function milestones(){const st=stats(S);
- [[st.C,'算力',[100,300,1000,3000]],[st.D,'数据',[100,300,1000]],[st.T,'人才',[60,200,600]]].forEach(([v,nm,arr])=>arr.forEach(x=>{const key=nm+x;if(v>=x&&!marks[key]){marks[key]=1;toast(nm+'突破 '+x+'！')}}));
- const tot=S.b.gpu+S.b.data+S.b.lab+S.b.prod;[10,25,50,80].forEach(x=>{if(tot>=x&&!marks['b'+x]){marks['b'+x]=1;toast('园区规模达到 '+x+' 座建筑')}});
- STAGES.forEach(([p,nm],i)=>{if(i&&S.p>=p&&!marks['s'+i]){marks['s'+i]=1;toast('AGI 核心进化：'+nm);addLog('AGI 核心进化为「'+nm+'」')}})}
-function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p);
- const me=`<div class="lane me"><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%;background:#ff2bd6;color:#ff2bd6"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%"></span>`).join('')}</span><span class="pct">${racePct(S.p)}%</span></div>`;
- const rv=S.rv.map(r=>{const z=rivalZone(r);return `<div class="lane${z?' zone':''}"><span class="nm">${esc(r.name)}${z?' <i class="soon">即将发布</i>':''}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${racePct(r.p)}%</span></div>`}).join('');
- const nd=`<div class="nodes">${NODES.map((n,i)=>{const o=S.nodes[i];return `<span title="${n.name} · ${n.txt}" class="${o==='me'?'me':o!=null?'lost':''}"><b>${n.at}%</b> ${o==='me'?'✓ 已拿下':o!=null?esc(S.rv[o].name):(portrait.matches?['25秒收入','研发+10%','清训练降险']:['收入 25 秒','研发 +10%','清空对手训练 · 风险 −10'])[i]}</span>`}).join('')}</div>`;
+ [[st.C,'算力',[100,300,1000,3000]],[st.D,'数据',[100,300,1000]],[st.T,'人才',[60,200,600]]].forEach(([v,nm,arr])=>arr.forEach(x=>{const key=nm+x;if(v>=x&&!marks[key]){marks[key]=1;addLog(nm+'突破 '+x)}}));
+ const tot=S.b.gpu+S.b.data+S.b.lab+S.b.prod;[10,25,50,80].forEach(x=>{if(tot>=x&&!marks['b'+x]){marks['b'+x]=1;addLog('园区规模达到 '+x+' 座建筑')}});
+ STAGES.forEach(([p,nm],i)=>{if(i&&S.p>=p&&!marks['s'+i]){marks['s'+i]=1;bigFx({pri:3.5,cls:'over',kick:'AGI 核心进化',title:nm,sub:'核心第 '+(i+1)+' 阶段',short:'核心进化为「'+nm+'」',ms:2000});addLog('AGI 核心进化为「'+nm+'」')}})}
+const rankOf=p=>1+S.rv.filter(r=>r.p>p).length;
+function lanes(){const b=relBonus(S),gh=Math.max(0,Math.min(100,S.p+S.pend*b)-S.p),mine=rankOf(S.p);
+ const flags=NODES.map((n,i)=>`<span class="nd${S.nodes[i]==='me'?' me':S.nodes[i]!=null?' lost':''}" style="left:${n.at}%" title="${n.at}% ${n.name} · ${n.txt}"></span>`).join('');
+ const me=`<div class="lane me"><i class="rk r${mine}">${mine}</i><span class="nm">你的实验室</span><span class="track"><span class="fill" style="width:${Math.min(100,S.p).toFixed(1)}%"></span><span class="ghost" style="left:${Math.min(100,S.p).toFixed(1)}%;width:${gh.toFixed(1)}%"></span>${flags}</span><span class="pct">${racePct(S.p)}%</span></div>`;
+ const rv=S.rv.map(r=>{const z=rivalZone(r),k=1+(S.p>r.p||(S.p===r.p)?1:0)+S.rv.filter(q=>q.p>r.p||(q.p===r.p&&S.rv.indexOf(q)<S.rv.indexOf(r))).length;return `<div class="lane${z?' zone':''}"><i class="rk r${k}">${k}</i><span class="nm">${esc(r.name)}</span><span class="track"><span class="fill" style="width:${Math.min(100,r.p).toFixed(1)}%;background:${r.col};color:${r.col}"></span><span class="chg" style="width:${r.cyc?Math.min(100,r.el/r.cyc*100).toFixed(0):0}%"></span></span><span class="pct">${z?'<i class="soon">即将发布</i>':racePct(r.p)+'%'}</span></div>`}).join('');
+ // 只提示下一个还没人拿的节点；全部节点的奖励在暂停菜单和玩法说明里
+ const nx=NODES.findIndex((n,i)=>S.nodes[i]==null),won=S.nodes.filter(x=>x==='me').length;
+ const nd=`<div class="nextnode">${nx<0?`<span>节点已全部决出 · 你拿下 <b>${won}/3</b></span>`:`<span>下一节点 <b>${NODES[nx].at}%</b> · ${['25 秒收入','研发力 +10%','清空对手训练'][nx]}</span>`}<span class="pips">${NODES.map((n,i)=>`<i class="${S.nodes[i]==='me'?'me':S.nodes[i]!=null?'lost':''}"></i>`).join('')}</span></div>`;
  $('lanes').innerHTML=me+rv+nd}
 function drawStats(){const st=stats(S);
  $('phoneNet').textContent=fmtR(st.net);
  $('phoneNet').style.color=st.net<0?'#ff899d':'#57f5b6';
  const val=n=>portrait.matches?fmtP(n):n.toFixed(0);
  const rk=Math.min(100,S.risk);
- $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高"><span>研发力</span><b>${fmtP(st.power)}</b><span class="rx">均衡度 ${(st.bal*100).toFixed(0)}%</span></div><div class="st"><span>算力</span><b>${val(st.C)}</b></div><div class="st"><span>数据</span><b>${val(st.D)}</b></div><div class="st"><span>人才</span><b>${val(st.T)}</b></div><div class="st"><span>每秒净收入</span><b style="color:${st.net<0?'var(--cor)':'var(--ok)'}">${fmtR(st.net)}</b></div><div class="st risk" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；本关失控 ${S.crises||0} 次。风险到 100 失控，第 3 次监管叫停"><span>${S.crises>=2?"⚠风险":"风险 "}${rk.toFixed(0)}${portrait.matches?"":" · "+riskTier(S)}</span><span class="track"><span class="fill" style="width:${rk}%;background:${rk>=75?'#ff3355':rk>=50?'#ff8a3d':rk>=25?'#f9f871':'#3dff9a'};color:${rk>=50?'#ff3355':'#3dff9a'}"></span></span><span class="rx">${st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% · ':''}${st.incChance>0?'事故率 '+(st.incChance*100).toFixed(0)+'%/10秒':'暂无负面影响'}</span></div>`}
+ const si=(k,n,v)=>`<div class="st s-${k}"><i aria-hidden="true">${glyph(k)}</i><span>${n}</span><b>${v}</b></div>`,riskCol=rk>=75?'#ff4a5f':rk>=50?'#ff9a4d':rk>=25?'#ffd35c':'#4dffa0';
+ const riskSub=(st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% ':'')+(st.incChance>0?'事故 '+(st.incChance*100).toFixed(0)+'%':'');
+ $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高（现在 ${(st.bal*100).toFixed(0)}%）"><i aria-hidden="true">${glyph('eff')}</i><span>研发力</span><b>${fmtP(st.power)}</b>${st.bal<.85?`<em>均衡 ${(st.bal*100).toFixed(0)}%</em>`:''}</div>${si('gpu','算力',val(st.C))}${si('data','数据',val(st.D))}${si('lab','人才',val(st.T))}<div class="st s-net"><i aria-hidden="true">${glyph('prod')}</i><span>每秒净收入</span><b style="color:${st.net<0?'#ff6b8a':'#6dffb4'}">${fmtR(st.net)}</b></div><div class="st risk${rk>=70?' hot':''}" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；本关失控 ${S.crises||0} 次。风险到 100 失控，第 3 次监管叫停"><i aria-hidden="true" style="color:${riskCol}">${glyph('safe')}</i><span>${S.crises>=2?'⚠ ':''}风险</span><b style="color:${riskCol}">${rk.toFixed(0)}</b><span class="track"><span class="fill" style="width:${rk}%;background:${riskCol};color:${riskCol}"></span></span>${riskSub?`<em>${riskSub}</em>`:''}</div>`}
 function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${glyph(k)}${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
 function runInfo(){const r=R();if(!r||!S){$('runinfo').innerHTML='';return}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);const key=r.level+'|'+r.mod+'|'+r.perks.join(',');if($('runinfo').dataset.k===key)return;$('runinfo').dataset.k=key;
  $('runinfo').innerHTML=`<p class="ri"><b>${runTag(r)} · 第 ${r.level}${r.endless?'':'/'+RUNLEN} 关</b> · ${esc(fd.name)} · 难度${DIFFS[r.diff]}</p>${r.ch?`<p class="ri"><span class="chip mod">章节规则</span> ${esc(chOf(r.ch).feat)}</p>`:''}<p class="ri"><span class="chip mod">本关规则</span> <b>${esc(md.name)}</b>：${sj(esc(md.txt))}</p><p class="ri"><span class="chip">创始人</span> ${sj(esc(fd.txt))}</p><div class="ri"><span class="chip">天赋</span>${r.perks.length?r.perks.map(id=>{const p=PERKS.find(x=>x.id===id);return `<span class="pk" title="${esc(p.txt)}"><b>${esc(p.name)}</b> ${esc(p.txt)}</span>`}).join(''):' 还没有，过关后选一个'}</div>`}
@@ -243,9 +251,9 @@ function render(){dispatchUI();runInfo();const y=START_YEAR+Math.floor(S.t/YEAR_
  $('date').textContent=y+' 年 Q'+q;$('money').textContent=fmt(S.money);$('money').style.color=S.money<0?'#ff3355':'';
  $('lv').textContent=(testSlot?'🧪 ':'')+(R()&&R().mode==='ch'?chOf(R().ch).icon+' ':R()&&R().endless?'无尽 · ':'')+(isDaily()?'':'第 '+S.level+' 关 · ')+lvName(S.level);
  const sg=STAGES.filter(x=>S.p>=x[0]).pop();$('stage').textContent='AGI 核心：'+sg[1];
- lanes();drawStats();blds();drawTags();S3&&S3.sync(S)}
+ lanes();drawStats();blds();drawTags();S3&&S3.sync(S,S.pend>.01?(relBonus(S)-1)/(REL.max+(S.m.relMax||0)):0)}
 function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';const panel=$('dlg');$('ov').classList.remove('hasMore');panel.innerHTML=(testSlot?'<strong style="color:var(--sun)">🧪 独立测试档</strong>':'')+html;
- panel.classList.toggle('choicePanel',!!panel.querySelector('.peekrow'));
+ panel.classList.remove('deal','picking');panel.classList.toggle('choicePanel',!!panel.querySelector('.peekrow'));panel.classList.toggle('hubp',!!panel.querySelector('.hub'));
  $('ov').classList.add('on');panel.scrollTop=0;
  if(panel.classList.contains('choicePanel'))updateScrollHint()}
 function updateScrollHint(){
@@ -275,15 +283,25 @@ function peekBar(){
  </div>`
 }
 function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
+const PERK_ART={p1:'a9',p2:'a1',p3:'a6',p4:'b5',p5:'k1',p6:'b11',p7:'c5',p8:'c9',p9:'k2',p10:'b13'};
+const MOD_ART={calm:'a5',ban:'ev-chipban',winter:'ev-ice',wave:'b6',storm:'ev-hearing',migr:'c11',power:'c3',bubble:'c12',chaos:'ev-ddos'};
+const END_ART={scale:'r1',eff:'c5',open:'a5',safe:'b8',biz:'k3',none:'a9',danger:'r2',rival:'ev-rivalrel',broke:'ev-blackout',risk:'ev-hearing'};
+const pic=k=>`<span class="art"><img alt="" src="${art(k)}"></span>`;
 function showChoice(){const ch=S.choice;
  if(ch.kind==='pick'){const y=START_YEAR+Math.floor(S.t/YEAR_SEC);
-  dlg(peekBar()+`<h2>${y} 年度战略</h2><details class="fold"><summary>效果说明</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。T1 前两年出现，T2 第 3 年起，T3 第 5 年起。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。卡上的金额按现在公司规模折算，绿字显示即时变化。</p></details><div class="opts">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id);return `<button class="opt${c.key?' key':''}" data-i="${i}"><span class="chips"><span class="tier t${c.tier}">T${c.tier}</span>${c.kw?`<span class="kw">${KW[c.kw]}</span>`:''}${c.key?'<span class="kw ks">核心</span>':''}${c.rule?'<span class="kw rl">规则</span>':''}<span class="k" style="background:${TAGCOL[c.tag]}">${TAGS[c.tag]}路线 ${(S.tags[c.tag]||0)}/3</span></span><span class="n cardname" style="--glow:${TAGCOL[c.tag]}">${glyph(c.tag)}${c.name}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span>${pvHtml(id)}</button>`}).join('')}</div><div class="row">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（科技「情报网」，本关还剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">跳过 · 领取 ${fmt(skipReward(S))}</button></div>`)}
- else{const e=EVENTS[ch.ev];dlg(peekBar()+`<h2>${e.good?'好消息':'突发'}：${e.name}</h2><p>${e.txt}</p><details class="fold"><summary>效果说明</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。🎮 选项是 10 秒小游戏（不想玩就选别的），效果按得分算。</p></details><div class="opts">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}"${o[3]?` data-mg="${o[3]}"`:''}>${o[3]?`<span class="chips"><span class="kw mgk">小游戏 · ${MG[o[3]].name}</span></span>`:''}<span class="n cardname">${glyph(o[3]?"aim":e.good?"award":"eff")}${o[0]}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div>`)}}
+  dlg(peekBar()+`<div class="dh"><small>${y} 年度战略</small><h2>选择一张战略卡</h2></div><div class="opts deck">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id),n=S.tags[c.tag]||0;return `<button class="opt scard t${c.tier}${c.key?' key':''}" data-i="${i}" style="--glow:${TAGCOL[c.tag]};--d:${i}"><span class="in">${pic(id)}<span class="gem">${c.key?'★':'T'+c.tier}</span><span class="bd"><span class="n">${c.name.replace('★ ','')}</span><span class="chips"><span class="k">${glyph(c.tag)}${TAGS[c.tag]}<i class="pp">${[0,1,2].map(q=>`<i class="${q<n?'on':q===n?'nx':''}"></i>`).join('')}</i></span>${c.kw?`<span class="kw">${KW[c.kw]}</span>`:''}${c.rule?'<span class="kw rl">规则</span>':''}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span>${pvHtml(id)}</span></span></button>`}).join('')}</div><div class="row foot">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">跳过 · 领取 ${fmt(skipReward(S))}</button></div><details class="fold"><summary>卡面怎么看</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。边框越亮档次越高：T1 前两年出现，T2 第 3 年起，T3 第 5 年起。小圆点是路线进度，同路线满 3 张研发 +10%。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。金额按现在公司规模折算，绿字是即时变化。</p></details>`)}
+ else{const e=EVENTS[ch.ev];dlg(peekBar()+`<div class="evh ${e.good?'good':'bad'}">${pic('ev-'+ART_EV[ch.ev])}<div><small>${e.good?'好消息':'突发事件'}</small><h2>${e.name}</h2><p>${e.txt}</p></div></div><div class="opts evo">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}" style="--d:${i}"${o[3]?` data-mg="${o[3]}"`:''}><span class="n cardname">${glyph(o[3]?"aim":e.good?"award":"eff")}${o[0].replace('🎮 ','')}${o[3]?`<span class="kw mgk">小游戏 · ${MG[o[3]].name}</span>`:''}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div><details class="fold"><summary>选项怎么看</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。小游戏选项约 10 秒（不想玩就选别的），效果按得分算。</p></details>`)}
+ $('dlg').classList.add('deal')}
+// 选中后先播 0.35 秒动画再结算；此时游戏本来就暂停，不影响数值
+let picking=false;const calmFx=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickAnim(b){if(picking)return true;if(calmFx||b.dataset.go||!b.classList.contains('opt'))return false;picking=true;$('dlg').classList.add('picking');b.classList.add('chosen');SFX.pick();
+ setTimeout(()=>{picking=false;$('dlg').classList.remove('picking');if(!b.isConnected)return;b.dataset.go=1;b.click()},350);return true}
 let perkOffer=[];
 let lockUntil=0;const LOCK_MS=900;
 function lockDlg(){lockUntil=performance.now()+LOCK_MS;const d=$('dlg');d.classList.remove('locked');void d.offsetWidth;d.classList.add('locked');setTimeout(()=>d.classList.remove('locked'),LOCK_MS)}
 $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(performance.now()<lockUntil&&b.id!=='peek'){e.stopPropagation();return}
- if(b.dataset.i!==undefined&&S.choice){const ch=S.choice,i=+b.dataset.i;
+ if(picking)return;
+ if(b.dataset.i!==undefined&&S.choice){if(pickAnim(b))return;const ch=S.choice,i=+b.dataset.i;
   if(b.dataset.mg){const o=EVENTS[ch.ev].opts[i];closeDlg();playMG(b.dataset.mg,o[0].replace('🎮 ',''),sc=>{addLog(EVENTS[ch.ev].name+'：'+o[0]+'（得分 '+Math.round(sc*100)+'%）');PL.ev('minigame',{kind:b.dataset.mg,score:+sc.toFixed(3)});const r0=S.risk;choose(S,i,sc);PL.ev('event_choice',{name:EVENTS[ch.ev].name,option:o[0],idx:i,mgScore:+sc.toFixed(3),riskBefore:+r0.toFixed(1),riskAfter:+S.risk.toFixed(1)});afterChoose()});return}
   if(ch.kind==='pick')addLog(i<0?'跳过战略选择，领 '+fmt(skipReward(S)):'选择「'+CARDS.find(x=>x.id===ch.cards[i]).name+'」');else addLog(EVENTS[ch.ev].name+'：'+EVENTS[ch.ev].opts[i][0]);
   const r0=S.risk;if(ch.kind==='pick')PL.ev('card_pick',{year:START_YEAR+Math.floor(S.t/YEAR_SEC),offered:[...ch.cards],picked:i<0?null:ch.cards[i],skip:i<0});const evn=ch.kind==='event'?EVENTS[ch.ev]:null;
@@ -292,14 +310,14 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.ch!==undefined){if(b.dataset.ch==='endless'){setup.endless=true}else{setup.endless=false;setup.ch=b.dataset.ch}intro();return}
  if(b.dataset.tk!==undefined){buyTech(b.dataset.tk);return}
  if(b.dataset.mgtry!==undefined){closeDlg();playMG(b.dataset.mgtry,'试玩：'+MG[b.dataset.mgtry].name,()=>b.id==='quickAlign'?intro():helpDlg(helpFrom));return}
- if(b.dataset.p!==undefined){const r=R();if(!r.pendingPerk||!perkOffer[+b.dataset.p]||!b.isConnected)return;r.perks.push(perkOffer[+b.dataset.p].id);PL.ev('perk_pick',{offered:perkOffer.map(p=>p.id),picked:perkOffer[+b.dataset.p].id});PL.save();if(r.bonusPerk){r.bonusPerk=0;queuePerk(r,true);saveMeta();offerPerk();return}nextLevel();return}
+ if(b.dataset.p!==undefined){if(pickAnim(b))return;const r=R();if(!r.pendingPerk||!perkOffer[+b.dataset.p]||!b.isConnected)return;r.perks.push(perkOffer[+b.dataset.p].id);PL.ev('perk_pick',{offered:perkOffer.map(p=>p.id),picked:perkOffer[+b.dataset.p].id});PL.save();if(r.bonusPerk){r.bonusPerk=0;queuePerk(r,true);saveMeta();offerPerk();return}nextLevel();return}
  if(b.dataset.f!==undefined){if(!lockedFounders(metaStats()).includes(b.dataset.f))setup.founder=b.dataset.f;intro();return}
  if(b.dataset.d!==undefined){setup.diff=+b.dataset.d;intro();return}
  if(b.dataset.m!==undefined){setup.endless=b.dataset.m==='1';intro();return}
  const id=b.id;
  if(id==='trainStart'){lesson();return}
  if(id==='trainBuy'){buy(training,'gpu');lesson(1);return}
- if(id==='trainRelease'){release(training);lesson(3);return}
+ if(id==='trainRelease'){release(training);SFX.rel();S3&&S3.release(5,true);lesson(3);return}
  if(['trainSkip','trainManual','trainAuto'].includes(id)){
   clearInterval(trainingTimer);training=null;meta.lessonDone=true;
   if(id!=='trainSkip')meta.assist=id==='trainAuto';
@@ -335,6 +353,10 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(id==='logback'){if(lastLogBack){$('dlg').innerHTML=lastLogBack}else intro()}
  else if(id==='dailygo'||id==='dailyagain'){const d=dailySetup(dailyKey());meta.run={mode:'daily',key:d.key,ch:d.ch,level:1,perks:d.perks,founder:d.founder,diff:d.diff,endless:false,mod:d.mod,rivals:d.rivals};saveMeta();levelIntro()}
  else if(id==='techb')techDlg();
+ else if(id==='moreb')moreDlg();
+ else if(id==='aboutb')aboutDlg();
+ else if(id==='aboutback'){const v=pausedFrom;$('menu').click();pausedFrom=v}
+ else if(id==='collb')dlg(`<h2>结局图鉴</h2>${collectionBody()}<div class="row"><button class="big" id="techok">返回</button></div>`);
  else if(id==='techok')intro();
  else if(id==='cont'){if(needsPerk(R()))offerPerk();else levelIntro()}
  else if(id==='play')start();
@@ -476,13 +498,13 @@ function offerPerk(){
  const {bonus,ids}=r.pendingPerk;
  perkOffer=ids.map(id=>PERKS.find(p=>p.id===id)).filter(p=>p&&!r.perks.includes(p.id));
  if(!perkOffer.length){nextLevel();return}
- dlg(`<h2>${bonus?'霸主奖励：再选一个天赋':'选择一个天赋'}</h2><p>天赋在本轮后面的每一关都生效，本轮结束后清空。</p><div class="opts">${perkOffer.map((p,i)=>`<button class="opt" data-p="${i}"><span class="k" style="background:#e0187a">天赋</span><span class="n">${p.name}</span><span class="x">${sj(p.txt)}</span></button>`).join('')}</div>`)}
+ dlg(`<h2>${bonus?'霸主奖励：再选一个天赋':'选择一个天赋'}</h2><p>天赋在本轮后面的每一关都生效，本轮结束后清空。</p><div class="opts deck perks4">${perkOffer.map((p,i)=>`<button class="opt scard t3" data-p="${i}" style="--glow:#e0187a;--d:${i}"><span class="in">${pic(PERK_ART[p.id])}<span class="bd"><span class="n">${p.name}</span><span class="x">${sj(p.txt)}</span></span></span></button>`).join('')}</div>`);$('dlg').classList.add('deal')}
 function levelIntro(){syncRunLen();const r=R();if(S3){S3.setEnv(r.ch?chOf(r.ch).env:locOf(r.level))}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);
  const c=r.ch?chOf(r.ch):null,dd=r.mode==='daily'?dailySetup(r.key):null;
  const mult=c?chMult(c,r.level,dd?dd.gi:undefined):rivalMult(r.level);
  const place=c?`<div class="locb"><span class="k" style="background:#00a3ff">${c.icon} 第 ${c.n} 章 · ${c.name}</span><span class="chr"><b>章节规则</b>：${sj(esc(c.feat))}</span></div>`:(lc=>`<div class="locb"><span class="k" style="background:#00a3ff">选址</span><b>${lc.name}</b><span>${lc.txt}</span></div>`)(LOCS[locOf(r.level)]);
  const tl=r.mode==='daily'?'':techLine();
- dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}<details class="fold"><summary>对手与速度</summary>${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)+'（'+RIVAL_POOL[i].city+'）').join('、')}</p>`:''}<p>相对普通首关速度 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p></details><div class="opts"><div class="opt" style="cursor:default"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
+ dlg(`<p>${r.mode==='daily'?'📅 每日挑战 · '+r.key+' · 今天所有人同一套开局、卡牌和事件':r.mode==='ch'?'第 '+c.n+' 章 · 共 '+CH_RUN+' 关':'无尽模式'} · ${fd.name} · 难度${DIFFS[r.diff]}</p><h2>${r.mode==='daily'?'每日挑战':'第 '+r.level+' 关 · '+lvName(r.level)}</h2>${place}<details class="fold"><summary>对手与速度</summary>${r.rivals?`<p class="who">对手：${r.rivals.map(i=>esc(RIVAL_POOL[i].name)+'（'+RIVAL_POOL[i].city+'）').join('、')}</p>`:''}<p>相对普通首关速度 ${(mult*diffMult(r.diff)*100).toFixed(0)}%。</p></details><div class="opts"><div class="opt rule" style="cursor:default">${pic(MOD_ART[r.mod])}<span class="bd"><span class="k" style="background:#0091ff">本关特殊规则</span><span class="n">${md.name}</span><span class="x">${sj(md.txt)}</span></span></div>${r.mod2&&isBoss(r.level)?(m2=>`<div class="opt" style="cursor:default"><span class="k" style="background:#ff3355">霸主关 · 第二条规则</span><span class="n">${m2.name}</span><span class="x">${sj(m2.txt)}</span></div>`)(MODS.find(x=>x.id===r.mod2)):''}</div>${isBoss(r.level)?'<p class="who"><span class="rv">霸主关：领跑对手速度 +6%，同时生效两条特殊规则。</span>赢下来可以额外多选一个天赋。</p>':''}${r.mode==='daily'?`<div class="hint"><span class="hl">计分</span>公开进度 ×10 ＋ 抢先节点每个 200 ＋ 赢了再 1000 ＋ 越早实现 AGI 越高（比第 10 年早 1 秒 +3）。局外科技在每日挑战里不生效，人人同一条件。今日最佳 <b>${(meta.daily[r.key]||{}).best||0}</b></div>`:''}${r.mode==='daily'?`<div class="perks">${r.perks.map(id=>`<span>${esc(PERKS.find(p=>p.id===id).name)}</span>`).join('')}</div>`:perkHtml()}${tl}<div class="row"><button class="big" id="play">开始</button>${r.mode==='daily'?'<button class="ghost" id="home">返回</button>':''}</div>`)}
 function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<p class="note">局外科技生效中：${on.map(t=>t.name+' '+t.txt(meta.tech[t.id])).join('；')}</p>`:''}
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}
@@ -510,7 +532,7 @@ function showEnd(){if(S._endShown)return;S._endShown=1;
  meta.patents+=pg;if(meta.run)meta.run.earned=(meta.run.earned||0)+pg;
  saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p style="color:#3dff9a;font-size:16px">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
  if(pg)head+=`<p class="pat">📜 专利 +${pg}（现有 ${meta.patents}）${canTech()?' · 有科技可以升级了':''}</p>`;
- dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><h2 class="end-t">${o.title}</h2><p style="color:var(--ink);font-size:17px">${esc(o.txt)}</p>${head}<p>你的进度 ${racePct(S.p)}%，最强对手 ${esc(lead(S).name)} ${racePct(lead(S).p)}%。本关发布模型 ${S.rels||0} 次，抢先节点 ${nodes}/3。</p><div class="row">${btns}<button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}`)}
+ dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><div class="endh ${win?'win':'lose'}">${pic(END_ART[o.key]||'k5')}<h2 class="end-t">${o.title}</h2></div><p style="color:var(--ink);font-size:17px">${esc(o.txt)}</p>${head}<p>你的进度 ${racePct(S.p)}%，最强对手 ${esc(lead(S).name)} ${racePct(lead(S).p)}%。本关发布模型 ${S.rels||0} 次，抢先节点 ${nodes}/3。</p><div class="row">${btns}<button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}`)}
 // ===== 排行榜接口（预留）：现在只存本机。接微信云开发或自建服务时，替换 submit / top 的实现即可 =====
 const LB={submit(key,score,info){try{const k=slotKey('agi-race-lb-')+key,a=JSON.parse(localStorage.getItem(k)||'[]');a.push({score,t:Date.now(),...info});a.sort((x,y)=>y.score-x.score);localStorage.setItem(k,JSON.stringify(a.slice(0,10)))}catch(e){}return Promise.resolve({rank:null})},
  top(key){try{return Promise.resolve(JSON.parse(localStorage.getItem(slotKey('agi-race-lb-')+key)||'[]'))}catch(e){return Promise.resolve([])}}};
@@ -568,7 +590,13 @@ function lesson(phase=0){
   },100)
  }
 }
-function intro(){if(study)return welcome003();syncRunLen();if(!meta.lessonDone&&!R()){lesson();return}const r=R();
+function goHome(on){const h=document.body.classList;if(on===h.contains('home'))return;h.toggle('home',on);if(S3){S3.setDemo(on);layout()}}
+function layout(){if(!S3)return;const sc=$('scene3d').getBoundingClientRect(),land=!portrait.matches&&innerWidth>=560;if(document.body.classList.contains('home')){S3.setInset(portrait.matches?70:0,portrait.matches?innerHeight*.42:0,land?Math.min(430,innerWidth*.46):0);return}
+ const g=q=>document.querySelector(q).getBoundingClientRect(),top=portrait.matches?g('.stats').bottom-sc.top:land?46:0,bot=land?sc.bottom-g('.stats').top+40:0;S3.setInset(Math.max(0,top),Math.max(0,bot),0)}
+addEventListener('resize',()=>requestAnimationFrame(layout));
+function moreDlg(){dlg(`<h2>更多</h2><div class="opts"><button class="opt" id="trainStart"><span class="n cardname">${glyph('gpu')}新手试玩</span><span class="x">半分钟学会建造和发布</span></button><button class="opt" id="quickAlign" data-mgtry="align"><span class="n cardname">${glyph('aim')}练习对准</span><span class="x">事件小游戏热身</span></button><button class="opt" id="logb"><span class="n cardname">${glyph('list')}试玩日志</span><span class="x">导出对局记录</span></button><button class="opt" id="aboutb"><span class="n cardname">${glyph('book')}关于与署名</span><span class="x">素材来源和许可</span></button></div><div class="row"><button class="big" id="techok">返回</button></div>`)}
+function aboutDlg(){dlg(`<h2>关于与署名</h2><p>《AGI 竞速》中的公司、人物和事件均为虚构。</p><div class="gd"><h3>画面</h3><p>默认场景、建筑和卡牌插画为本作原创，由程序生成。</p></div><div class="gd"><h3>可选园区皮肤</h3><p>Cyberpunk Game Kit、Modular Sci-Fi MegaKit · Quaternius（CC0）<br>Space Station Kit · Kenney（CC0）<br>Space Base Kit · polyfork（CC BY 4.0，creativecommons.org/licenses/by/4.0）</p></div><div class="gd"><h3>技术</h3><p>three.js · MIT License</p></div><div class="row"><button class="big" id="${started?'aboutback':'moreb'}">返回</button></div>`)}
+function intro(){if(study)return welcome003();goHome(true);syncRunLen();if(!meta.lessonDone&&!R()){lesson();return}const r=R();
  if(r){dlg(`<h2>AGI 竞速</h2><p style="color:var(--ink)">你有一局进行中：${runTag(r)}，第 ${r.level} 关「${lvName(r.level)}」，${FOUNDERS.find(x=>x.id===r.founder).name}，难度${DIFFS[r.diff]}。</p>${r.mode==='daily'?'':perkHtml()}<div class="row"><button class="big" id="cont">${needsPerk(r)?"继续选择天赋":r.inLevel===false?"进入本关":"从本关开头继续"}</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="quit">放弃这一局</button></div>${collHtml()}`);return}
  const seg=(on,attr,val,label)=>`<button class="${on?'big':'ghost'}" data-${attr}="${val}">${label}</button>`;const ms=metaStats();
  if(!setup.endless&&!chOpen(setup.ch,ms))setup.ch='surface';
@@ -577,19 +605,20 @@ function intro(){if(study)return welcome003();syncRunLen();if(!meta.lessonDone&&
   return `<button class="opt chb${sel?' sel':''}" ${open&&c.ready?`data-ch="${c.id}"`:'disabled'}><span class="chips"><span class="kw">第 ${c.n} 章</span>${c.ready===1?'<span class="kw rl">草稿</span>':''}${cl!=null?`<span class="kw ok">✓ 已通关 · ${DIFFS[cl]}</span>`:''}</span><span class="n">${c.icon} ${open||!c.ready?'':'🔒 '}${c.name}</span><span class="x">${!c.ready?'敬请期待':open?esc(c.levels.join(' → ')):'通关「'+CHAPTERS[c.n-2].name+'」解锁'}</span></button>`};
  const cur=setup.endless?null:chOf(setup.ch);
  const founder=FOUNDERS.find(f=>f.id===setup.founder);
- const selector=(icon,label,value,body)=>`<details class="switcher" name="setup"><summary>${glyph(icon)}<span>${label}</span><b>${value}</b></summary>${body}</details>`;
- dlg(`<section class="hub"><div class="horizon">${skyline()}<div><small>LAB / ${cur?String(cur.n).padStart(2,'0'):'∞'}</small><h2>AGI 竞速</h2><span>${cur?'3 关 · 约 5 分钟':'无尽挑战'}</span></div></div>
+ const selector=(icon,label,value,body)=>`<details class="switcher" name="setup"><summary>${icon==='person'?`<img alt="" src="${art(setup.founder)}">`:glyph(icon)}<span>${label}</span><b>${value}</b></summary>${body}</details>`;
+ dlg(`<section class="hub"><div class="logo"><h2><i>AGI</i> 竞速</h2><span>抢在所有人之前，点亮通用人工智能</span></div><div class="hubm"><div class="picks">
  ${selector('map','章节',cur?cur.name:'无尽模式',`<div class="opts chs">${CHAPTERS.map(chBtn).join('')}<button class="opt chb" data-ch="endless"><span class="n">∞ 无尽模式</span><span class="x">最高 ${meta.bestEndless} 关</span></button></div>${cur?`<p>${esc(cur.feat)}</p>`:''}`)}
- ${selector('person','创始人',founder.name,`<div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>`)}
- ${selector('level','难度',DIFFS[setup.diff],`<div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">🔒 ${dn}</button>`).join('')}</div><p>通关当前难度可解锁下一档。</p>`)}
- <button class="big launch" id="newrun">${glyph('play')}${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}</button>
+ ${selector('person','创始人',founder.name,`<div class="opts fd">${FOUNDERS.map(f=>{const lk=lockedFounders(ms).includes(f.id);const u=UNLOCKS.find(x=>x.founders.includes(f.id));return lk?`<button class="opt" disabled style="opacity:.5;cursor:default"><span class="n" style="font-size:20px">🔒 ${f.name}</span><span class="x">解锁条件：${u.txt}</span></button>`:`<button class="opt" data-f="${f.id}" style="${setup.founder===f.id?'border-color:var(--cor);box-shadow:0 0 14px rgba(255,43,214,.4)':''}"><img class="fp" alt="" src="${art(f.id)}"><span class="n" style="font-size:20px">${f.name}</span><span class="x">${sj(f.txt)}</span></button>`}).join('')}</div>`)}
+ ${selector('level','难度',DIFFS[setup.diff],`<div class="row" style="margin-top:4px">${DIFFS.map((dn,i)=>i<=meta.diffOpen?seg(setup.diff===i,'d',i,dn):`<button class="ghost" disabled style="opacity:.4">🔒 ${dn}</button>`).join('')}</div><p>通关当前难度可解锁下一档。</p>`)}</div>
+ <button class="big launch" id="newrun">${glyph('play')}${setup.endless?'开始无尽模式':'开始第 '+cur.n+' 章'}<small>${cur?'3 关 · 约 5 分钟':'挑战最高关数'}</small></button>
  <div class="shortcuts"><button id="dailyb">${glyph('time')}每日挑战<small>${drec.tries?'最佳 '+drec.best:dc.name+' · 首次 +10'}</small></button>
  <button id="techb">${glyph('lab')}科技树<small>${meta.patents} 专利${canTech()?' · 可升级':''}</small></button></div>
- <div class="tools"><button id="trainStart">${glyph('gpu')}新手试玩</button><button id="quickAlign" data-mgtry="align">${glyph('aim')}练习对准</button><button id="help">${glyph('book')}玩法说明</button><button id="logb">${glyph('list')}试玩日志</button></div>
- ${collHtml()}</section>`);$('dlg').scrollTop=0}
+ <div class="tools"><button id="help">${glyph('book')}玩法</button><button id="collb">${glyph('award')}图鉴 ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}</button><button id="phoneSound">${glyph('sound')}音效</button><button id="moreb">${glyph('list')}更多</button></div></div></section>`);$('dlg').scrollTop=0}
 // 正式版和普通对局的事件间隔 ×1.8（约 81–117 游戏秒，原 45–65）。每日挑战和实验 003 不传，保持原排程。
 const EV_PACE=1.8;
-function start(){rvShowT=-99;lastBuild=-Infinity;deferredChoice=null;syncRunLen();const r=R();if(!r.rivals)r.rivals=pickRivals();r.inLevel=true;saveMeta();let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={evPace:EV_PACE,level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});S.assist=!study&&!!meta.assist;PL.startLevel(r,_opt,S.seed);PL.lv.assistAtStart=S.assist;dispatchUI();if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;syncEnv();setSpd(1);closeDlg();render()}
+function start(){rvShowT=-99;lastBuild=-Infinity;deferredChoice=null;syncRunLen();const r=R();if(!r.rivals)r.rivals=pickRivals();r.inLevel=true;saveMeta();let _opt;if(study){_opt=Warning003.options();S=newGame(seed003,_opt)}else if(r.mode==='daily'){const d=dailySetup(r.key);S=dailyGame(d);_opt={daily:d}}else S=newGame(undefined,_opt={evPace:EV_PACE,level:r.level,ch:r.mode==='ch'?r.ch:null,tech:meta.tech,perks:r.perks,founder:r.founder,diff:r.diff,mod:r.mod,mod2:r.mod2,boss:isBoss(r.level),rivals:r.rivals,locked:lockedCards(metaStats())});S.assist=!study&&!!meta.assist;PL.startLevel(r,_opt,S.seed);PL.lv.assistAtStart=S.assist;dispatchUI();if(study)begin003();S._tag=runTag(r);S._lvn=lvName(r.level);if(r.mode==='daily')S._daily=1;log=[];marks={};addLog((r.mode==='daily'?'每日挑战开始':'第 '+r.level+' 关开始')+' · '+MODS.find(x=>x.id===r.mod).name);S3&&S3.reset();started=true;lastRank=0;$('bigfx').innerHTML='';goHome(false);syncEnv();setSpd(1);closeDlg();render();layout();preArt()}
+// 开局后空闲时把本局会用到的插画读进缓存，弹窗出现时不闪白
+let artDone=false;function preArt(){if(artDone)return;artDone=true;const l=[...CARDS.map(c=>c.id),...EVENTS.map((e,i)=>e.loc&&e.loc!==S.loc?0:'ev-'+ART_EV[i]).filter(Boolean),...['gpu','data','lab','prod'].flatMap(k=>['b-'+k+2,'b-'+k+3])];const go=()=>{l.splice(0,4).forEach(k=>{new Image().src=art(k)});if(l.length)setTimeout(go,220)};setTimeout(go,600)}
 const KWN={release:'发布时',year:'每年',build:'建造时',event:'事件后'},KEYN={release:'★发布会之王',year:'★复利效应',build:'★流水线',event:'★话题制造机'};
 function fxText(f){const parts=[];if(Math.abs(f.dm)>=.5)parts.push((f.dm>0?'+':'')+fmt(f.dm));if(Math.abs(f.dp)>=.05)parts.push('进度 +'+f.dp.toFixed(1)+'%');if(Math.abs(f.dr)>=.5)parts.push('风险 '+f.dr.toFixed(0));return parts.join(' ')}
 function drainFx(){if(!S||!S.fx||!S.fx.length)return null;const out=S.fx.splice(0);return out}
@@ -602,20 +631,19 @@ function doRelease(){if(!speed||!S||S.over||S.choice||!started)return;const g=re
 $('crunch').addEventListener('click',doRelease);
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('ov').classList.contains('on')&&!(e.target.closest&&e.target.closest('button,input'))){e.preventDefault();doRelease()}});
 $('mute').addEventListener('click',()=>{if(deferredChoice)return;skinPrev=started&&S&&!S.over&&!S.choice?(speed||1):null;if(skinPrev)setSpd(0);sndDlg()});setMute(muted);
-function credit(){const c=$('credit');if(c&&S3)c.textContent=S3.getSkin()==='neon'?'':'模型：'+S3.SKINS[S3.getSkin()].credit}
-const AUTO_SKIN={earth:'cyber',polar:'cyber',sea:'mega',sky:'kenney',orbit:'kenney',moon:'poly',mars:'mega',belt:'mega'};
-if(meta.skinAutoV!==1){meta.skinAutoV=1;meta.skin='auto'}
+// V0.4.0：默认统一用原创「未来园区」，场景环境仍随选址变化；第三方模型皮肤改为可选，署名在「更多 → 关于与署名」
+if(meta.skinAutoV!==2){meta.skinAutoV=2;meta.skin='auto'}
 function curLoc(){if(S&&S.loc&&started)return S.loc;const r=R();if(r&&r.ch)return chOf(r.ch).env;if(r)return locOf(r.level||1);return setup.endless?'earth':chOf(setup.ch).env}
-function syncEnv(){if(!S3)return;const L=curLoc();S3.setEnv(L);if(meta.skin==='auto'){const k=AUTO_SKIN[L]||'neon';if(S3.getSkin()!==k)applySkin(k,true,1)}}
-function applySkin(id,quiet,auto){if(!S3)return;if(id==='auto'){meta.skin='auto';saveMeta();syncEnv();credit();if($('ov').classList.contains('on')&&$('dlg').dataset.v==='skin')skinDlg();return}const lb=$('stage');if(id!=='neon'&&!auto)toast('正在加载皮肤「'+S3.SKINS[id].name+'」…',1);
- S3.setSkin(id,ok=>{if(ok){if(!auto)meta.skin=id;saveMeta();credit();if(!quiet)toast('已切换皮肤：'+S3.SKINS[id].name,1)}else toast('皮肤加载失败，已保留当前外观',1);if($('ov').classList.contains('on')&&$('dlg').dataset.v==='skin')skinDlg()})}
+function syncEnv(){if(!S3)return;const L=curLoc();S3.setEnv(L);if(meta.skin==='auto'&&S3.getSkin()!=='campus')applySkin('campus',true,1)}
+function applySkin(id,quiet,auto){if(!S3)return;if(id==='auto'){meta.skin='auto';saveMeta();syncEnv();if($('ov').classList.contains('on')&&$('dlg').dataset.v==='skin')skinDlg();return}const lb=$('stage');if(id!=='campus'&&!auto)toast('正在加载皮肤「'+S3.SKINS[id].name+'」…',1);
+ S3.setSkin(id,ok=>{if(ok){if(!auto)meta.skin=id;saveMeta();if(!quiet)toast('已切换皮肤：'+S3.SKINS[id].name,1)}else toast('皮肤加载失败，已保留当前外观',1);if($('ov').classList.contains('on')&&$('dlg').dataset.v==='skin')skinDlg()})}
 let skinPrev=null;
 function sndDlg(){ac();$('dlg').dataset.v='snd';
  dlg(`<h2>音效设置</h2><p>游戏里目前一共 ${SFXN.length} 种音效，都是程序合成的。点 ▶ 试听，点开关单独关闭某一种。</p><div class="row"><button class="ghost" data-sall="1">${muted?'🔇 全部已静音（点此打开）':'🔊 音效总开关：开（点此全部静音）'}</button></div><div class="snd">${SFXN.map(([k,n,w])=>`<div class="sr${meta.sfxOff[k]||muted?' off':''}"><button class="ghost sp" data-sp="${k}">▶</button><div class="sn"><b>${n}</b><span>${w}</span></div><button class="ghost st" data-st="${k}">${meta.sfxOff[k]?'关':'开'}</button></div>`).join('')}</div><div class="row"><button class="big" id="skinok">完成</button></div>`)}
 function skinDlg(){if(!S3)return;const cur=meta.skin==='auto'?'':S3.getSkin();$('dlg').dataset.v='skin';
- dlg(`<h2>园区皮肤</h2><p>只改变 3D 园区的外观，不影响数值。切换后会立即生效，并记住你的选择。</p><div class="opts"><button class="opt${meta.skin==='auto'?' key':''}" data-skin="auto"><span class="n" style="font-size:20px">🚀 随选址自动切换${meta.skin==='auto'?' ✓':''}</span><span class="x">地球用赛博街区，轨道用太空站，月球用月面基地，火星用科幻基地（推荐）</span></button>${Object.entries(S3.SKINS).map(([id,k])=>`<button class="opt${id===cur?' key':''}" data-skin="${id}"><span class="n" style="font-size:20px">${esc(k.name)}${id===cur?' ✓':''}</span><span class="x">${esc(k.credit)}</span></button>`).join('')}</div><p class="note">第三方模型均可免费商用：Quaternius、Kenney 为 CC0；polyfork 为 CC BY 4.0，需署名，已在画面左下角标注。</p><div class="row"><button class="big" id="skinok">完成</button></div>`)}
+ dlg(`<h2>园区皮肤</h2><p>只改变 3D 园区的外观，不影响数值。切换后会立即生效，并记住你的选择。</p><div class="opts"><button class="opt${meta.skin==='auto'?' key':''}" data-skin="auto"><span class="n" style="font-size:20px">未来园区${meta.skin==='auto'?' ✓':''}</span><span class="x">四种建筑逐座扩建、逐级升级，周围环境随章节变化（推荐）</span></button>${Object.entries(S3.SKINS).filter(([id])=>id!=='campus').map(([id,k])=>`<button class="opt${id===cur?' key':''}" data-skin="${id}"><span class="n" style="font-size:20px">${esc(k.name)}${id===cur?' ✓':''}</span><span class="x">${esc(k.credit)}</span></button>`).join('')}</div><p class="note">第三方模型的来源和许可见「更多 → 关于与署名」。</p><div class="row"><button class="big" id="skinok">完成</button></div>`)}
 $('skinb').addEventListener('click',()=>{if(!S3||deferredChoice)return;skinPrev=started&&S&&!S.over&&!S.choice?(speed||1):null;if(skinPrev)setSpd(0);skinDlg()});
-setTimeout(()=>{if(meta.skin==='auto')syncEnv();else{S3&&S3.setEnv(curLoc());if(meta.skin&&meta.skin!=='neon')applySkin(meta.skin,true)}},300);
+setTimeout(()=>{if(meta.skin==='auto')syncEnv();else{S3&&S3.setEnv(curLoc());if(meta.skin&&meta.skin!=='campus')applySkin(meta.skin,true)}},300);
 $('back').addEventListener('click',()=>{$('back').hidden=true;if(S&&S.choice)showChoice()});
 $('menu').addEventListener('click',()=>{if(!started||!S||S.over||S.choice)return;pausedFrom=speed||1;setSpd(0);const r=R();
  const info=portrait.matches?`<section class="phoneOnly">
@@ -628,8 +656,8 @@ $('menu').addEventListener('click',()=>{if(!started||!S||S.over||S.choice)return
  <details class="fold"><summary>本轮规则与天赋</summary>${$('runinfo').innerHTML}</details>
  <details class="fold"><summary>大事记</summary><ol class="log">${$('log').innerHTML}</ol></details>
  <div class="row"><button class="ghost" id="phoneSound">音效</button>${S3?'<button class="ghost" id="phoneSkin">园区皮肤</button>':''}</div>
- <p class="note">${esc($('credit').textContent)}</p></section>`:'';
- dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button></div>${info}<div class="row"><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
+</section>`:'';
+ dlg(`<h2>已暂停</h2><p>${r?runTag(r)+' · 第 '+r.level+' 关「'+lvName(r.level)+'」':''}</p><div class="row"><button class="big" id="resume">继续游戏</button><button class="ghost" id="help">📖 玩法说明</button><button class="ghost" id="logb">📋 导出试玩日志</button><button class="ghost" id="aboutb">关于与署名</button></div>${info}<div class="row"><button class="ghost" id="tomenu">回主菜单（保留本轮，本关重开）</button><button class="ghost" id="quit">放弃本轮</button></div><p class="note">想换章节、每日挑战或无尽模式：放弃这一局后在主菜单选。</p>`)});
 function loop(now){
  if(deferredChoice){
    last=now;
@@ -648,7 +676,7 @@ function loop(now){
   else if(acc>.12){acc=0;milestones();render()}
   {const rk=S.risk,pv=S._rw||0;const lv=rk>=85?2:rk>=70?1:0;if(lv>pv&&!S.over){toast(S.crises>=2?'⚠ 再失控将被监管叫停，请降低风险':lv===2?'⚠ 风险 85：马上就要失控了！建研究院或选安全卡压一压':'⚠ 风险 70：到 100 会失控（资金 -25%、进度 -6）',1);SFX.alert()}S._rw=rk<60?0:Math.max(lv,Math.min(pv,lv+1))}
   relUI();
-  if(S.lastIncident&&S.lastIncident.t!==lastInc){lastInc=S.lastIncident.t;PL.ev('incident',{name:S.lastIncident.name,risk:+S.risk.toFixed(1)});toast('风险事故：'+S.lastIncident.name+'，'+S.lastIncident.txt,1);SFX.bad();addLog('风险事故：'+S.lastIncident.name);S3&&S3.burst()}}}
+  if(S.lastIncident&&S.lastIncident.t!==lastInc){lastInc=S.lastIncident.t;PL.ev('incident',{name:S.lastIncident.name,risk:+S.risk.toFixed(1)});toast('风险事故：'+S.lastIncident.name+'，'+S.lastIncident.txt,1);SFX.bad();addLog('风险事故：'+S.lastIncident.name);S3&&S3.incident()}}}
 if(window.__AGI_DEBUG__)window.__agi={get S(){return S},set S(v){S=v},showChoice,showEnd,render,playMG,R:()=>meta.run,meta:()=>meta};// 仅测试脚本使用
 if(!S3)$('stage').textContent='3D 画面加载失败，游戏仍可正常进行';
 window.claude?.hot?.snapshot?.(()=>S&&!S.over?{S:JSON.parse(JSON.stringify(S)),log,marks}:{});

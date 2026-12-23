@@ -7,9 +7,9 @@
 
 - **在线试玩（免登录）**：https://bakaku.github.io/agi-race/
 - **基准版**：分支 `baseline-2026-12-15`（只读快照，不再改动）。第一轮玩法实验在[独立分支](https://github.com/bakaku/agi-race/tree/experiment/round1-contracts)进行，尚未合入线上版。
-- **RC3.7 手机竖屏试玩**：https://bakaku.github.io/agi-race/rc3/ （存档、排行和试玩日志与正式版分开）。说明见 [docs/rc3.md](docs/rc3.md)、[docs/rc2.md](docs/rc2.md)、[docs/exp-003.md](docs/exp-003.md)。
+- **RC4.0（V0.4.0 视觉升级）试玩**：https://bakaku.github.io/agi-race/rc3/ （存档、排行和试玩日志与正式版分开）。说明见 [docs/rc3.md](docs/rc3.md)、[docs/rc2.md](docs/rc2.md)、[docs/exp-003.md](docs/exp-003.md)。
 
-> **版本对应**：根目录 `index.html` 是正式版，冻结为 `baseline-2026-12-15.1` 的构建，源码在那个分支。main 的 `src/` 现在是 RC3.7 源码。**发布 RC 用 `sh src/build-rc3.sh 3.7`**，它只生成 `rc3/index.html`（标题加版本和 noindex，`vendor/`、`skins/` 改为 `../`，localStorage 键加 `rc3-` 前缀）。`src/build.sh` 会覆盖根目录正式版 `index.html`，不要用它发布 RC。
+> **版本对应**：根目录 `index.html` 是正式版，冻结为 `baseline-2026-12-15.1` 的构建，源码在那个分支。main 的 `src/` 现在是 RC4.0 源码。**发布 RC 用 `sh src/build-rc3.sh 4.0`**，它只生成 `rc3/index.html`（标题加版本和 noindex，`vendor/`、`skins/` 改为 `../`，localStorage 键加 `rc3-` 前缀）。`src/build.sh` 会覆盖根目录正式版 `index.html`，不要用它发布 RC。
 
 ## 文档
 | 文档 | 内容 |
@@ -28,7 +28,10 @@
 - `index.html`：游戏本体，由 `src/` 拼接生成。three.js 从 vendor 加载，皮肤从 `skins/` 加载。
 - `src/core.js`：全部规则和数值（浏览器和 Node 共用）。
 - `src/ui.js`：界面、存档、小游戏、试玩日志。
+- `src/kit3d.js`：程序化低多边形部件（四种建筑、地标、环境物件）。
 - `src/scene3d.js`：3D 园区。
+- `assets/art/`、`src/art.js`：插画，由 `node tools/art/render.js` 渲染生成。
+- `tools/itch/`、`tools/taptap/`：平台打包脚本，只生成 zip，不上传。
 - `src/head.html`：HTML 结构和 CSS。
 - `src/build.sh`：重新生成 `index.html`。
 - `src/bot2.js`、`src/chsim.js`、`src/run6.js`、`src/cardeval.js`：平衡机器人和模拟脚本。其余脚本是早期版本，仅供参考。
@@ -54,6 +57,6 @@ node src/gen-content-doc.js     # 重新生成内容清单
 - 皮肤模型：
   - Quaternius 的 Cyberpunk Game Kit 和 Modular Sci-Fi MegaKit，CC0；
   - Kenney 的 Space Station Kit，CC0；
-  - polyfork 的 Space Base Kit，CC BY 4.0（游戏内左下角有署名）。
+  - polyfork 的 Space Base Kit，CC BY 4.0（游戏内「更多 → 关于与署名」有署名）。
 - 游戏中的公司和人物都是虚构的。
 - 项目代码目前保留所有权利，还没有选择开源许可证。

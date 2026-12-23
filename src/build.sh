@@ -5,6 +5,6 @@
 set -e
 cd "$(dirname "$0")"
 V=${1:?需要正式版本号，例如 1.0}
-{ cat head.html; grep -v "^if(typeof module!=='undefined')module.exports" core.js; grep -v "^if(typeof module!=='undefined')module.exports" exp/warning.js; cat scene3d.js ui.js; echo '</script></body></html>'; } |
-sed -e "s#'rc3\.[0-9.]*-mobile'#'$V'#" > ../index.html
+{ cat head.html; grep -v "^if(typeof module!=='undefined')module.exports" core.js; grep -v "^if(typeof module!=='undefined')module.exports" exp/warning.js; cat art.js kit3d.js scene3d.js ui.js; echo '</script></body></html>'; } |
+sed -e "s#'rc[0-9.]*-mobile'#'$V'#" > ../index.html
 echo "已生成 ../index.html（正式版 $V）"
