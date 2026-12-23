@@ -7,7 +7,7 @@ out=P(os.environ.get('OUT','out'))
 out.mkdir(exist_ok=True)
 dist.mkdir(exist_ok=True)
 for n in ['vendor','skins','assets/art']:shutil.copytree('../../'+n,dist/n,dirs_exist_ok=True)
-shutil.copy('CREDITS.txt',dist)
+(dist/'CREDITS.txt').write_text(re.sub(r'\A.*','AGI Race · itch.io '+os.environ.get('V','dev'),P('CREDITS.txt').read_text()))
 a=P('ui.js.terms').read_text().strip().split('|')
 D={}
 for line in P('words').read_text().splitlines():

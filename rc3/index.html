@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC4.0.2 试玩</title>
+<title>AGI 竞速 · RC4.0.3 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="可在浏览器里直接玩的 AI 实验室经营小游戏，赛博朋克风格的 2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家建造算力、数据、人才和产品设施，园区随购买逐座扩建升级；择机发布模型抢里程碑，每年三选一战略卡，与三家对手竞速实现 AGI。一章 3 关约 5 分钟，另有无尽模式、每日挑战和永久科技树，手机竖屏、横屏和电脑都能玩。">
 <style>
@@ -5310,7 +5310,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc4.0.2-mobile';
+const buildLabel='rc4.0.3-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -5541,11 +5541,14 @@ function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设�
  $('ov').classList.add('on');panel.scrollTop=0;
  updateScrollHint()}
 function updateScrollHint(){
- const panel=$('dlg');
+ const panel=$('dlg'),moving=panel.getAnimations&&panel.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getComputedTiming().iterations!==Infinity);
+ if(moving)return;
  $('ov').classList.toggle('hasMore',!panel.classList.contains('hubp')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
 }
 $('dlg').addEventListener('scroll',updateScrollHint,{passive:true});
 $('dlg').addEventListener('toggle',updateScrollHint,true);
+// 发牌动画会让卡片短暂越界，动画结束后重新判断是否真的能往下滑
+$('dlg').addEventListener('animationend',updateScrollHint);
 window.addEventListener('resize',updateScrollHint);
 if(window.ResizeObserver)new ResizeObserver(updateScrollHint).observe($('dlg'));
 function closeDlg(){$('ov').classList.remove('on','hasMore')}

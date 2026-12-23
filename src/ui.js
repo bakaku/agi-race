@@ -259,11 +259,14 @@ function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设�
  $('ov').classList.add('on');panel.scrollTop=0;
  updateScrollHint()}
 function updateScrollHint(){
- const panel=$('dlg');
+ const panel=$('dlg'),moving=panel.getAnimations&&panel.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect.getComputedTiming().iterations!==Infinity);
+ if(moving)return;
  $('ov').classList.toggle('hasMore',!panel.classList.contains('hubp')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
 }
 $('dlg').addEventListener('scroll',updateScrollHint,{passive:true});
 $('dlg').addEventListener('toggle',updateScrollHint,true);
+// 发牌动画会让卡片短暂越界，动画结束后重新判断是否真的能往下滑
+$('dlg').addEventListener('animationend',updateScrollHint);
 window.addEventListener('resize',updateScrollHint);
 if(window.ResizeObserver)new ResizeObserver(updateScrollHint).observe($('dlg'));
 function closeDlg(){$('ov').classList.remove('on','hasMore')}
