@@ -1,31 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGI 竞速 · RC4.0 试玩</title>
+<title>AGI 竞速 · RC4.0.1 试玩</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="可在浏览器里直接玩的 AI 实验室经营小游戏，赛博朋克风格的 2.5D 等距 3D 园区，中央 AGI 核心随研发进度进化。玩家建造算力、数据、人才和产品设施，园区随购买逐座扩建升级；择机发布模型抢里程碑，每年三选一战略卡，与三家对手竞速实现 AGI。一章 3 关约 5 分钟，另有无尽模式、每日挑战和永久科技树，手机竖屏、横屏和电脑都能玩。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
 <style>
 /* VOICE game: a neon cyberpunk war room for a ten-minute race
    IDEA a lab's holographic control deck over a night city
    PICTURE an isometric 3D campus of neon towers ringing a glowing AGI core that brightens with progress
    COLOUR near-black violet ground, cyan and magenta neon, acid yellow for money
-   TYPE ZCOOL QingKe HuangYou + Orbitron for figures, system Chinese sans for text
+   TYPE system sans everywhere: a one-weight web font got fake-bolded and smeared Chinese titles
    LAYOUT phone: bar, race, 3D campus, stats, build grid; wide: deck left, controls right */
 :root{color-scheme:dark;--bg:#07060f;--panel:#0f0d22;--ink:#eef0ff;--mute:#9a98c8;--line:#2a2552;--cob:#00f0ff;--cor:#ff2bd6;--sun:#f9f871;--ok:#3dff9a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.disp{font-family:"ZCOOL QingKe HuangYou","PingFang SC",system-ui,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05}
+h1,h2,.disp{font-family:"PingFang SC",system-ui,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .app{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 24px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.app{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.bar{grid-column:1/-1}}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:linear-gradient(90deg,#1a0b3a,#0b1d3a);color:#fff;border:1px solid var(--cob);box-shadow:0 0 18px rgba(0,240,255,.25),inset 0 0 18px rgba(255,43,214,.12);border-radius:14px;padding:10px 14px}
 .bar h1{font-size:30px;margin:0 auto 0 0;color:var(--cob);text-shadow:0 0 10px rgba(0,240,255,.7),2px 0 0 rgba(255,43,214,.6)}
-.date{font:600 18px Orbitron,"PingFang SC",sans-serif;white-space:nowrap}
-.money{font:700 20px Orbitron,sans-serif;color:var(--sun);text-shadow:0 0 8px rgba(249,248,113,.5);white-space:nowrap;font-variant-numeric:tabular-nums}
+.date{font:600 18px "PingFang SC",sans-serif;white-space:nowrap}
+.money{font:700 20px sans-serif;color:var(--sun);text-shadow:0 0 8px rgba(249,248,113,.5);white-space:nowrap;font-variant-numeric:tabular-nums}
 .spd{display:flex;gap:4px}.spd button{background:rgba(255,255,255,.14);color:#fff;min-width:44px;padding:0 10px}.spd button.on{background:var(--cob);color:#07060f}
 .board{display:grid;gap:12px}
 .card{background:linear-gradient(180deg,#12102a,#0c0a1d);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:inset 0 1px 0 rgba(0,240,255,.15)}
@@ -43,7 +41,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .scene .lbl{position:absolute;z-index:1;left:12px;top:10px;font-size:13px;color:var(--cob);letter-spacing:.04em;text-shadow:0 0 6px rgba(0,240,255,.6);pointer-events:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px}
 .st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.st b{display:block;font:700 18px Orbitron,sans-serif;color:var(--cob);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st b{display:block;font:700 18px sans-serif;color:var(--cob);font-variant-numeric:tabular-nums;white-space:nowrap}
 .st span{font-size:13px;color:var(--mute)}
 .risk .track{display:block;height:10px;margin:8px 0 4px}
 .st .rx{display:block;font-size:12px;color:var(--mute)}
@@ -71,7 +69,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .opt:hover{border-color:var(--cob)}
 .opts.fd{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.opts.fd .opt{padding:10px}.opts.fd .x{font-size:13px}
 .opt .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.opt .tier{font-family:Orbitron,sans-serif;font-size:11px;padding:1px 7px;border-radius:4px;border:1px solid currentColor}
+.opt .tier{font-family:sans-serif;font-size:11px;padding:1px 7px;border-radius:4px;border:1px solid currentColor}
 .opt .t1{color:#9aa4c7}.opt .t2{color:#00f0ff}.opt .t3{color:#ff3df0}
 .opt .kw{font-size:12px;padding:1px 8px;border-radius:99px;background:#2a2450;color:#ffd84a;border:1px solid #ffd84a55}
 .opt .kw.ks{background:#ffd84a;color:#140f2a;font-weight:700}
@@ -79,7 +77,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .opt .fn{color:#3dff9a;font-weight:400}
 .kwl{flex-basis:100%;font-size:12px;color:#c9c3ff;margin-top:4px}.kwl b{color:#ffd84a}
 .opt .k{font-size:12px;align-self:start;justify-self:start;padding:1px 8px;border-radius:99px;color:#fff}
-.opt .n{font-family:"ZCOOL QingKe HuangYou",system-ui,sans-serif;font-size:24px;line-height:1.1}
+.opt .n{font-family:system-ui,sans-serif;font-size:24px;line-height:1.1}
 .opt .x{font-size:14px}
 .big{background:var(--cor);color:#fff;box-shadow:0 0 16px rgba(255,43,214,.5);font-weight:700;padding:0 22px;font-size:17px}
 .ghost{background:transparent;border:2px solid var(--line);padding:0 16px}
@@ -95,7 +93,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .lv{font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--cor);color:var(--cor);white-space:nowrap}
 .bld{position:relative;overflow:visible}
 .bld .n{font-size:13px;color:var(--mute)}
-.fl{position:absolute;right:10px;top:-6px;font:700 16px Orbitron,sans-serif;color:var(--ok);pointer-events:none;animation:fl .9s ease-out forwards;text-shadow:0 0 8px currentColor}
+.fl{position:absolute;right:10px;top:-6px;font:700 16px sans-serif;color:var(--ok);pointer-events:none;animation:fl .9s ease-out forwards;text-shadow:0 0 8px currentColor}
 @keyframes fl{to{transform:translateY(-34px);opacity:0}}
 .bld.pop{animation:pop .25s ease-out}@keyframes pop{40%{transform:scale(1.06);box-shadow:0 0 26px rgba(0,240,255,.7)}}
 .toasts{position:absolute;right:10px;top:10px;display:grid;gap:6px;justify-items:end;pointer-events:none;z-index:2;max-width:70%}
@@ -150,14 +148,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .track{border-radius:2px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .fill{border-radius:2px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 10px,rgba(0,0,0,.25) 10px 12px)!important;background-blend-mode:normal}
 .lane.me .track{height:20px}
-.lane .pct{font-family:Orbitron,sans-serif;font-size:13px}
+.lane .pct{font-family:sans-serif;font-size:13px}
 .scene{border:1px solid rgba(255,43,214,.35);box-shadow:0 0 40px rgba(255,43,214,.18),inset 0 0 60px rgba(0,240,255,.08)}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,var(--cob) 0 18px,transparent 18px) 8px 8px/40px 2px no-repeat,
   linear-gradient(180deg,var(--cob) 0 18px,transparent 18px) 8px 8px/2px 40px no-repeat,
   linear-gradient(270deg,var(--cor) 0 18px,transparent 18px) calc(100% - 8px) calc(100% - 8px)/40px 2px no-repeat,
   linear-gradient(0deg,var(--cor) 0 18px,transparent 18px) calc(100% - 8px) calc(100% - 8px)/2px 40px no-repeat}
-.scene .lbl{font-family:Orbitron,"PingFang SC",sans-serif;font-size:12px;padding:3px 10px;background:rgba(0,240,255,.1);border-left:2px solid var(--cob)}
+.scene .lbl{font-family:"PingFang SC",sans-serif;font-size:12px;padding:3px 10px;background:rgba(0,240,255,.1);border-left:2px solid var(--cob)}
 .st{background:linear-gradient(160deg,rgba(28,22,70,.7),rgba(10,9,28,.8));border:1px solid var(--line);--cut:8px}
 .st b{font-size:20px;text-shadow:0 0 10px rgba(0,240,255,.5)}
 .bld{background:linear-gradient(160deg,rgba(30,24,74,.9),rgba(10,9,28,.92));border:1px solid var(--line);border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:12px 12px 10px 52px;min-height:96px}
@@ -166,7 +164,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .bld.can{border-color:rgba(0,240,255,.7);box-shadow:inset 0 0 18px rgba(0,240,255,.15)}
 .bld.can:hover{background:linear-gradient(160deg,rgba(40,32,100,.95),rgba(14,12,40,.95))}
 .bld .t .nm{font-size:15px}
-.bld .c{font:700 15px Orbitron,sans-serif;color:#ff6be6;text-shadow:0 0 8px rgba(255,43,214,.5)}
+.bld .c{font:700 15px sans-serif;color:#ff6be6;text-shadow:0 0 8px rgba(255,43,214,.5)}
 .bld[disabled]{opacity:.55;filter:saturate(.6)}
 .tag{border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding:3px 12px;background:rgba(0,240,255,.08)}
 .tag.full{background:linear-gradient(90deg,#00f0ff,#36a3ff)}
@@ -243,13 +241,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .daily{display:grid;gap:2px;text-align:left;padding:12px 14px;border:2px solid #f9f871aa;background:linear-gradient(135deg,rgba(249,248,113,.14),rgba(255,43,214,.10));box-shadow:0 0 16px rgba(249,248,113,.2)}
 .daily b{font-size:18px;color:var(--sun)}.daily span{font-size:13px;color:var(--ink)}
 .daily.tk{border-color:#00f0ffaa;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(122,77,255,.12))}.daily.tk b{color:var(--cob)}
-.score{display:flex;align-items:baseline;gap:12px;margin:10px 0}.score b{font:700 44px Orbitron,sans-serif;color:var(--sun);text-shadow:0 0 14px rgba(249,248,113,.5)}
+.score{display:flex;align-items:baseline;gap:12px;margin:10px 0}.score b{font:700 44px sans-serif;color:var(--sun);text-shadow:0 0 14px rgba(249,248,113,.5)}
 .sb{margin:0 0 8px;padding-left:18px;color:var(--mute);font-size:14px}
 .pat{color:#ffd84a;font-size:16px}
 .opts.tech .pv{color:#ffd84a}
 .mg{position:fixed;inset:0;z-index:20;background:rgba(3,2,10,.88);display:flex;align-items:center;justify-content:center;touch-action:none;backdrop-filter:blur(3px)}
 .mgbox{border:1px solid #3dff9a;border-radius:16px;padding:10px;background:#0f0d22;box-shadow:0 0 40px rgba(61,255,154,.25)}
-.mghd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:16px}.mghd b{color:#3dff9a}.mgt{font:700 22px Orbitron,sans-serif;color:var(--sun)}
+.mghd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:16px}.mghd b{color:#3dff9a}.mgt{font:700 22px sans-serif;color:var(--sun)}
 .mg canvas{display:block;border-radius:10px;touch-action:none;cursor:crosshair}
 .mgft{margin-top:8px;font-size:13px;color:var(--mute);text-align:center}
 .logsum{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;background:#07060f;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--mute)}
@@ -547,7 +545,7 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
 :root{--gpu:#27e6ff;--data:#4dffa0;--lab:#c39bff;--prod:#ffc83d;--glassbg:linear-gradient(180deg,rgba(34,26,92,.82),rgba(20,16,62,.78))}
 body{background:#191048}
 body::before,body::after,.scene::after{display:none}
-.bar h1,.logo h2,.dlg h2,.bf b,.crunch b{font-family:"ZCOOL QingKe HuangYou","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-weight:900}
+.bar h1,.logo h2,.dlg h2,.bf b,.crunch b{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-weight:900}
 .card,.st,.bar,.dlg,.scene,.bld,.opt,.big,.ghost,.toast,.money,.lv,.spd button,.mode button,.tag{clip-path:none}
 .card::before,.card::after,.card h2::before{display:none}
 .card{background:var(--glassbg);border:1px solid rgba(160,140,255,.28);border-radius:16px;box-shadow:0 8px 24px rgba(8,4,40,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:none}
@@ -571,7 +569,7 @@ body::before,body::after,.scene::after{display:none}
 .scene.env-sea::before,.scene.env-polar::before{display:none}
 .scene .credit{display:none}
 .scene .lbl{left:auto;right:12px;top:12px;font:700 12px system-ui;border:0;border-radius:99px;padding:5px 12px;background:rgba(20,14,62,.72);color:#aef6ff;text-shadow:none}
-.toasts{right:12px;top:46px}
+.toasts.toasts{right:12px;top:46px;z-index:5}
 .toast{border-radius:12px;background:rgba(24,16,72,.9);border:0;border-left:3px solid var(--sun);font-size:13px;text-shadow:none;box-shadow:0 4px 14px rgba(8,4,40,.4)}
 
 /* 赛道 */
@@ -632,9 +630,29 @@ body::before,body::after,.scene::after{display:none}
 .crunch.readyNode{border-color:#7dffc0}
 .dispatch button{border-radius:12px;font-weight:700}
 
+.nb{white-space:nowrap}.opt .x,.pv,.dlg p,.tk .x{text-wrap:pretty}
+/* 飘字留在自己的卡片里，不压到相邻卡片 */
+.fl.fl{top:4px;right:4px;bottom:auto;max-width:calc(100% - 12px);padding:1px 8px;border-radius:99px;background:rgba(16,8,56,.92);font-size:13px;line-height:18px;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl.fl2{top:27px}
+@keyframes fl{0%{opacity:0;transform:translateY(8px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+/* 有弹窗时收起底下的提示和演出 */
+body:has(.ov.on) :is(#toasts,#bigfx){visibility:hidden}
+body:not(.home) .ov.on{background:rgba(16,8,56,.9)}body:not(.home) .ov.on:has(.choicePanel){background:rgba(16,8,56,.98)}
+.bld .c,.bld .miniBuy{white-space:nowrap}
+.st em{top:auto;bottom:9px;font-size:10.5px}.st.pw em{top:6px;bottom:auto}
+
+/* 建筑卡和战略卡减负 */
+.bld .miniBuy.miniBuy{position:absolute;z-index:2;right:8px;top:8px;margin:0;padding:0 7px;border-radius:99px;font:800 11px/18px system-ui;background:#0f4a3c}.bld.warn .miniBuy.miniBuy{background:#7a1f3a;color:#ffd0a0}.bld .miniBuy:empty,.bld .q:empty{display:none!important}.bld.weak .miniBuy.miniBuy{color:#7dffc0}
+.bld .t.t{grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:5px}.bld .t .nm{grid-column:1/-1}.bld .q{font:800 12px system-ui;color:#ffe88a}
+.scard .gem.gem{display:inline-flex;align-items:center;gap:4px;background:var(--glow);color:#fff;font-size:12px;padding:0 8px;box-shadow:0 2px 8px rgba(8,2,40,.45)}.scard .gem .glyph{width:14px;height:14px}.scard .gem.gem.hit{box-shadow:0 0 0 2px #ffe063,0 0 16px #ffe063}
+.cdet{margin:4px 0;font-size:13px}.cdet .pv{display:inline;background:none;padding:0;font-size:13px!important;color:#7dffc0}
+/* 结算 */
+.ebar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.ebar span{display:grid;gap:2px;text-align:center;padding:8px 2px;border-radius:12px;background:rgba(10,5,50,.4)}.ebar small{font:600 11px system-ui;color:#b9b2ee;white-space:nowrap}.ebar b{font:800 18px/1.1 system-ui;color:#fff}.ebar .hi b{color:#ffe063}
+.dlg .eline{color:#fff;font-size:16px;margin:8px 0}.dlg .etip{margin:6px 0;font-size:13px;color:#cfc8ff}.dlg .etip.ok{color:#7dffc0}.dlg .etip.hi{color:#ffe063;font-size:15px}
+.cta .big{flex:1 1 200px;min-height:52px;font-size:19px}
+
 /* 大字演出 */
 #bigfx{position:absolute;left:0;right:0;top:38%;z-index:4;pointer-events:none;display:grid;place-items:center}
-.bf{--a:#5ff2ff;--b:#2a5fe0;display:flex;align-items:center;gap:12px;padding:10px 60px;max-width:100%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--b) 88%,transparent) 22%,color-mix(in srgb,var(--b) 88%,transparent) 78%,transparent);position:relative;animation:bfIn 1.7s cubic-bezier(.2,1.4,.4,1) both}
+.bf img{flex:none}.bf{--a:#5ff2ff;--b:#2a5fe0;display:flex;align-items:center;gap:22px;padding:10px 60px;max-width:100%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--b) 88%,transparent) 22%,color-mix(in srgb,var(--b) 88%,transparent) 78%,transparent);position:relative;animation:bfIn 1.7s cubic-bezier(.2,1.4,.4,1) both}
 .bf::before,.bf::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--a),transparent)}.bf::before{top:0}.bf::after{bottom:0}
 .bf img{width:92px;height:72px;object-fit:cover;border-radius:12px;border:2px solid var(--a)}
 .bf.up img{object-fit:contain;border:0;width:84px;height:84px;margin:-14px 0}
@@ -686,7 +704,7 @@ body::before,body::after,.scene::after{display:none}
 .evo .opt{background:linear-gradient(180deg,#3f2f9a,#271b6c);min-height:84px}.evo .opt .cardname{font:800 16px/1.3 system-ui;flex-wrap:wrap}.evo .x{color:#e0d9ff}
 .opt .kw.mgk{color:#0b2a1c}
 .opt.rule{padding:0;overflow:hidden;grid-template-columns:150px 1fr;gap:0}.opt.rule .bd{padding:12px 14px;display:grid;gap:5px;align-content:center}.opt.rule .art{min-height:100px;height:100%}
-.endh{position:relative;border-radius:18px;overflow:hidden;margin:6px 0 12px}.endh .art{height:clamp(130px,24vh,210px)}.endh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,14,74,.92),transparent 65%)}
+.endh{position:relative;border-radius:18px;overflow:hidden;margin:6px 0 12px}.endh .art{height:clamp(110px,18vh,160px)}.endh .art img{object-position:50% 35%}@media(min-width:560px){.endh{background:#2a1c74}.endh .art img{width:auto;margin-left:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}}.endh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,14,74,.92),transparent 65%)}
 .dlg .endh h2{position:absolute;z-index:1;left:18px;bottom:10px;margin:0;font-size:clamp(32px,8vw,52px)!important;font-style:italic;color:#ffe063;-webkit-text-fill-color:#ffe063;text-shadow:0 3px 0 rgba(10,4,50,.6)}.endh.lose img{filter:saturate(.35) brightness(.75)}.dlg .endh.lose h2{color:#ffb0c0;-webkit-text-fill-color:#ffb0c0}
 .gd{border-radius:12px;background:rgba(10,5,50,.35);border-color:rgba(190,175,255,.2)}
 
@@ -721,12 +739,15 @@ body::before,body::after,.scene::after{display:none}
  .race{position:absolute;z-index:3;left:12px;top:12px;width:min(400px,50%);padding:9px 14px;pointer-events:none}.race h2{display:none}
  .stats{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;grid-template-columns:1.3fr 1fr 1fr 1fr 1.45fr 1.1fr}
  .dispatch{position:absolute;z-index:4;right:232px;bottom:84px;padding:0;background:none;border:0}.dispatch #dispatchHint{display:none}.dispatch button{min-height:52px;background:rgba(30,20,90,.9)}
+ .toasts.toasts{max-width:calc(100% - min(400px,50%) - 36px)}.toast{white-space:normal}
+ .backbtn.backbtn{left:28px;bottom:100px;transform:none}
  .crunch{right:12px;bottom:84px;min-width:208px;min-height:60px}
  .ctrl{height:100%;overflow:auto;align-content:start;gap:10px;scrollbar-width:thin}
  .ctrl .card{padding:12px}.hd{flex-wrap:wrap}.mode{flex-wrap:nowrap}.mode button{min-width:0;padding:0 9px;font-size:13px;min-height:34px;white-space:nowrap}
  .blds{gap:10px}
  .bld{padding:10px 12px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:5px}
- .bld .ic,#b-gpu .ic{position:static;width:100%;height:clamp(64px,13vh,118px)}
+ .bld .ic,#b-gpu .ic{position:static;width:100%;height:clamp(56px,calc(24vh - 112px),118px)}
+ #tags{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tags .tag{justify-content:center;padding:3px 0;font-size:11px;gap:2px;white-space:nowrap}#tags .tag .glyph{width:12px;height:12px}#tags .kwl{grid-column:1/-1}#tags~.note{display:none}.ctrl .card h2{margin:0 0 6px}.ctrl .fold summary{padding-block:6px}
  .bld .lvb{left:10px;top:10px}.bld .t{padding:0}
  .bld .forecast,.bld .ms{margin-left:0}
  .bld .ms{margin-top:auto}
@@ -736,13 +757,13 @@ body::before,body::after,.scene::after{display:none}
 /* 手机横屏 */
 @media(orientation:landscape) and (min-width:560px) and (max-height:500px){
  .app.app{padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left));gap:5px;grid-template-columns:minmax(0,1fr) 40vw}
- .bar.bar{padding:1px 8px;flex-wrap:nowrap;gap:6px;border-radius:12px}.bar h1{font-size:17px}.bar .date,.bar #skinb,.bar #mute{display:none}.bar .money{font-size:15px;padding:3px 8px}.bar .spd button{min-height:34px;min-width:38px}
+ .bar.bar{padding:1px 8px;flex-wrap:nowrap;gap:6px;border-radius:12px}.bar h1{font-size:17px}.bar .date,.bar #skinb,.bar #mute{display:none}.bar .money{font-size:15px;padding:3px 8px}.bar .spd button{min-height:40px;min-width:40px}.ctrl .mode button{min-height:40px!important}
  .race.race{left:6px;top:6px;width:min(300px,62%);padding:4px 8px}.race .lane{margin:1px 0;font-size:11px;grid-template-columns:16px 6em minmax(0,1fr) 3.6em;gap:5px}.race .rk{width:15px;height:15px;line-height:15px;font-size:10px}.race .lane.me .track{height:11px}.race .lane .track{height:6px}.track .nd{width:10px;height:10px;margin:-5px 0 0 -5px}.nextnode{margin-top:2px;font-size:10.5px}
  .stats.stats{left:6px;right:6px;bottom:6px;gap:4px;grid-template-columns:repeat(4,1fr) 1.5fr 1fr}.stats .st.st{padding:3px 5px;grid-template-columns:auto 1fr;grid-template-rows:auto;gap:4px}.stats .st span:not(.track):not(.fill),.stats .st em{display:none}.st i{grid-row:auto}.st i .glyph{width:14px;height:14px}.stats .st b.b,.stats .st b,.stats .st.pw b{font-size:13px}
  .crunch.crunch{right:6px;bottom:40px;min-width:150px;min-height:46px;padding:3px 10px}.crunch b{font-size:15px}.crunch span{font-size:10.5px}.dispatch.dispatch{right:164px;bottom:40px}.dispatch button{min-height:44px;font-size:12px}
  .ctrl .card.card{padding:6px}.ctrl .hd{margin-bottom:5px}.ctrl .hd h2{display:none}.ctrl .mode{width:100%}.ctrl .mode button{flex:1;padding:0 4px;font-size:12px}.blds.blds{gap:6px}
  .bld.bld{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:6px;row-gap:1px;padding:6px 8px 6px 5px;min-height:0}.bld .ic.ic{grid-row:1/4;height:auto;align-self:center;width:44px}.bld .lvb.lvb{left:5px;top:4px;font-size:9px;line-height:13px}.bld .t .nm{font-size:12px}.bld .c{font-size:12px}.bld .miniBuy{font-size:11px;white-space:nowrap;overflow:hidden}.bld .ms{font-size:10px}
- .scene .lbl{display:none}.toasts{top:6px;right:6px}#bigfx .bf b{font-size:26px}.bf{padding:5px 26px}.bf img{width:58px;height:44px}
+ .scene .lbl{display:none}.toasts.toasts{top:auto;bottom:92px;right:6px;max-width:75%;max-height:110px}.toast:not(:last-child){display:none}#bigfx{top:26%}.bld .miniBuy.miniBuy{right:auto;left:4px;top:auto;bottom:4px;font-size:9.5px;line-height:15px;padding:0 5px}.stats .risk .track.track{display:none}.backbtn.backbtn{left:16px;bottom:46px;font-size:14px;padding:11px 16px}.choicePanel .fold{width:fit-content;margin-inline:auto}.dlg .endh img{object-position:50% 40%}#bigfx .bf b{font-size:26px}.bf{padding:5px 26px}.bf img{width:58px;height:44px}
  .ov{padding:6px 10px}.dlg:has(#play) .opts .pic,.dlg:has(#play) .opt.rule img{max-height:64px}.dlg .endh img,.dlg .endh{max-height:84px}.dlg:not(.hubp):not(.choicePanel)>.row:has(>.big){position:sticky;bottom:0;z-index:2;margin:4px -8px 0;padding:6px 8px;border-radius:12px;background:rgba(36,22,110,.94)}.choicePanel .peekrow{margin-bottom:3px;padding:1px 12px}.dlg .dh{margin:0 0 4px}.dlg .dh h2{font-size:18px}.dh small{display:none}
  .choicePanel .scard .art{aspect-ratio:auto;height:19vh}.choicePanel .scard .bd{padding:6px 9px;gap:3px}.choicePanel .opt.scard .n{font-size:15px}.choicePanel .opt.scard{padding:3px!important}.scard .x,.scard .pv{font-size:12px!important;line-height:1.35}
  .evh{grid-template-columns:170px minmax(0,1fr);margin-bottom:6px}.evh>div{padding:6px 14px}.dlg .evh h2{font-size:20px}
@@ -751,10 +772,10 @@ body::before,body::after,.scene::after{display:none}
 
 /* 手机竖屏：场景铺到竞速和数据条后面 */
 @media (orientation:portrait) and (max-width:859px){
- .app{--race:clamp(104px,14.4dvh,128px);--cards:clamp(176px,26dvh,236px);grid-template-rows:46px var(--race) 42px minmax(0,1fr) 40px var(--cards) 62px;--gap:clamp(4px,.7dvh,7px)}
- .app .bar{border-radius:14px;padding:2px 4px 0 12px;grid-template-rows:24px 18px}
+ .app{--race:clamp(104px,14.4dvh,128px);--cards:clamp(176px,26dvh,236px);grid-template-rows:48px var(--race) 42px minmax(0,1fr) 44px var(--cards) 62px;--gap:clamp(4px,.7dvh,7px)}
+ .app .bar{border-radius:14px;padding:1px 4px 0 12px;grid-template-rows:24px 18px}
  .app .bar .money{color:#ffe063;font-weight:800;font-size:clamp(15px,4.6vw,19px);border-radius:0}
- .app .spd button{min-height:38px;align-self:center}.app .bar .spd{align-items:center}
+ .app .spd button{min-height:44px;align-self:center}.app .bar .spd{align-items:center}
  .app .scene{grid-row:2/5;grid-column:1;border-radius:18px}
  .app .race,.app .stats{z-index:2;margin:0 6px;pointer-events:none}
  .app .race{margin-top:6px;padding:4px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(34,26,92,.86),rgba(20,16,62,.72))}
@@ -770,12 +791,15 @@ body::before,body::after,.scene::after{display:none}
  .app .scene .lbl{left:auto;right:8px;top:auto;bottom:8px;font-size:11px}
  .app .scene .toasts{top:auto;bottom:34px;left:8px;right:8px}.app .scene:has(.toast) .lbl{visibility:visible}
  .app .scene .toast{font-size:12px;padding:5px 10px}
- .app .mode button{border:0;border-radius:11px;min-height:38px}
+ .backbtn.backbtn{top:calc(112px + clamp(104px,14.4dvh,128px));bottom:auto;min-height:44px}
+ .app .mode button{border:0;border-radius:11px;min-height:44px}
+ .choicePanel .peekrow .sm,.dlg .fold summary{min-height:44px;box-sizing:border-box}
  .app .bld{display:grid;grid-template-columns:clamp(58px,17.5vw,78px) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:6px;row-gap:3px;padding:6px 9px 6px 5px;border-radius:15px}
  .app .bld .ic,.app #b-gpu .ic,.app #b-data .ic,.app #b-lab .ic,.app #b-prod .ic{display:block;position:static;grid-row:1/4;width:100%;height:100%;max-height:92px;align-self:center}
  .app .bld .lvb{left:7px;top:6px;font-size:9px;line-height:14px}
- .app .bld .t{display:grid;gap:3px}.app .bld .c{color:#3a2400;font-size:clamp(12px,3.4vw,14px);line-height:1.5}
+ .app .bld .t{display:grid;gap:3px}.app .bld .c{color:#3a2400;padding:0 8px;font-size:clamp(11.5px,3.1vw,14px);line-height:1.5}
  .app .bld .d.d{display:none}.app .bld .miniBuy{color:#cfc8ff;font-size:clamp(11px,2.95vw,12.5px);overflow:hidden;text-overflow:ellipsis}
+ .bld .miniBuy.miniBuy{right:auto;left:5px;top:auto;bottom:5px;font-size:10.5px;line-height:17px;padding:0 6px}
  .app .bld .ms{margin:0;padding-top:8px;font-size:10.5px}.app .bld .ms:before,.app .bld .ms:after{height:5px}
  #phoneDock{padding-top:2px;padding-bottom:5px}
  #phoneDock #crunch{border-radius:18px;padding:4px}#phoneDock #crunch b{font-size:19px}#phoneDock #assist{border-radius:16px;background:rgba(60,44,150,.9);border-color:rgba(190,175,255,.4);color:#d9fbff}
@@ -785,7 +809,7 @@ body::before,body::after,.scene::after{display:none}
  .dlg.hubp.hubp{width:100%;padding:max(34px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
  .logo{text-align:center}.dlg .logo h2{font-size:clamp(50px,16vw,72px)}.logo span{margin-top:10px;font-size:13px}
  .hub .tools button{flex-direction:column;gap:4px;font-size:12px}
- @media(max-height:660px){.app .bar .money{line-height:1.15}#phoneDock #crunch.crunch{padding:1px 4px;line-height:1.15}#phoneDock #crunch b{font-size:17px}#phoneDock #crunch span{font-size:11px;line-height:1.2}.app{--race:102px;--cards:162px;grid-template-rows:44px var(--race) 34px minmax(0,1fr) 38px var(--cards) 54px}.hub .switcher summary{padding:6px 12px}.dlg .logo h2{font-size:46px}.hub{gap:8px}.hubm{gap:7px}.picks{gap:5px}.app .bld .ic.ic{max-height:66px}.app .scene .lbl{display:none}}
+ @media(max-height:660px){.app .bar .money{line-height:1.15}#phoneDock #crunch.crunch{padding:1px 4px;line-height:1.15}#phoneDock #crunch b{font-size:17px}#phoneDock #crunch span{font-size:11px;line-height:1.2}.app{--race:102px;--cards:162px;grid-template-rows:46px var(--race) 34px minmax(0,1fr) 44px var(--cards) 54px}.hub .switcher summary{padding:6px 12px}.dlg .logo h2{font-size:46px}.hub{gap:8px}.hubm{gap:7px}.picks{gap:5px}.app .bld .ic.ic{max-height:66px}.app .scene .lbl{display:none}}
  @media(max-height:535px){.nextnode{display:none}.app{--race:84px;--cards:132px}}
 }
 /* 窄屏选卡：横排小卡，三张一屏放下 */
@@ -5285,7 +5309,7 @@ const ALLEND=['scale','eff','open','safe','biz','none','danger','rival','broke',
 const ENDHINT={scale:'多押「规模」路线拿下胜利',eff:'多押「效率」路线拿下胜利',open:'多押「开源」路线拿下胜利',safe:'多押「安全」路线拿下胜利',biz:'多押「商业」路线拿下胜利',none:'不靠董事会的建议也能赢？',danger:'在风险红线边上冲线',rival:'有时候，输给对手也是一种结局',broke:'账上的钱撑不住了会怎样？',risk:'同一关里失控太多次'};
 const ENDNAME={scale:'算力之王',eff:'以小博大',open:'开源之火',safe:'对齐先驱',biz:'商业帝国',none:'不忘初心',danger:'危险的胜利',rival:'被抢先一步',broke:'资金链断裂',risk:'监管叫停'};
 const STAGES=[[0,'弱人工智能'],[25,'通用助手'],[50,'自主智能体'],[75,'超级智能前夜']];
-const buildLabel='rc4.0-mobile';
+const buildLabel='rc4.0.1-mobile';
 const preview=/^rc/.test(buildLabel);
 const params003=new URLSearchParams(preview?location.search:'');
 const study=['A','B'].includes(params003.get('exp003'))?params003.get('exp003'):null;
@@ -5326,7 +5350,7 @@ const fmt=n=>(n<0?'-':'')+'¥'+big(n);
 const fmtR=n=>(n<0?'-':n>0?'+':'')+'¥'+big(n)+'/秒';
 const fmtP=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(2)+'亿':a>=1e4?(n/1e4).toFixed(a>=1e5?1:2)+'万':n.toFixed(0)};
 const metaStats=()=>({best:meta.best||0,clears:meta.clears||0,seen:meta.seen||{},allNodes:meta.allNodes||0,maxRels:meta.maxRels||0,chClear:meta.chClear||{}});
-function sj(t){return String(t).replace(/((?:所有|最领先的那家)?对手[^，；。<]*)/g,'<span class="rv">$1</span>')}
+function sj(t){return String(t).replace(/((?:所有|最领先的那家)?对手[^，；。<]*)/g,'<span class="rv">$1</span>').replace(/[+\-]?¥[\d.]+(?:万亿|亿|万|元)?(?:\/秒)?/g,'<span class="nb">$&</span>')}
 function scaleTxt(t,c){const ec=econ(S),fm=(c&&(c.kw==='fund'||c.id==='k3'))?fundAmt(S,1)/(S.m.dFund||1):ec;return t.replace(/融资：资金 \+(\d+)|资金 -(\d+)|¥(\d+(?:\.\d+)?)/g,(m,f,c,y)=>f?'融资：资金 +'+fmt(fundAmt(S,+f)):c?'资金 -'+fmt(+c*ec):fmt(+y*fm))}
 function addLog(t){log.unshift((START_YEAR+Math.floor(S.t/YEAR_SEC))+' '+t);log=log.slice(0,30)}
 // ===== 音效（Web Audio 合成，无需素材）=====
@@ -5423,7 +5447,7 @@ function handleNews(){watchRank();if(!S||!S.news||!S.news.length)return;const ns
  else if(x.type==='node'){const n=NODES[x.i];if(x.me){SFX.combo();S3&&S3.node(1);bigFx({pri:5,cls:'node',img:art(['b10','c10','c8'][x.i]),kick:'抢先达成 '+n.at+'%',title:n.name,sub:n.txt,ms:2400});addLog('抢先实现「'+n.name+'」')}else{SFX.bad();note(`🏁 <span class="rv">${esc(S.rv[x.r].name)} 抢先实现「${n.name}」：${NODE_RIVAL}</span>`,'rvt',3400);addLog(S.rv[x.r].name+' 抢先实现「'+n.name+'」')}}})}
 function toast(t,q){if(!q)SFX.mile();const d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);while($('toasts').children.length>3)$('toasts').firstChild.remove();setTimeout(()=>d.remove(),2900)}
 // build buttons: created once, updated in place so taps never land on a replaced element
-$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true"><img alt="" width="72" height="72" src="${art('b-'+k+'1')}"></span><span class="lvb" aria-hidden="true"></span><span class="t"><span class="nm"></span><span class="c"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
+$('blds').innerHTML=Object.keys(BLD).map(k=>`<button class="bld" id="b-${k}"><span class="ic" aria-hidden="true"><img alt="" width="72" height="72" src="${art('b-'+k+'1')}"></span><span class="lvb" aria-hidden="true"></span><span class="t"><span class="nm"></span><span class="c"></span><span class="q"></span></span><span class="d"></span><span class="miniBuy"></span><span class="forecast"></span><span class="ms"></span></button>`).join('');
 const OUT={gpu:'算力',data:'数据',lab:'人才',prod:'收入'};
 function howMany(k){if(mode===-1){const nm=nextMs(S.b[k]);return nm?nm-S.b[k]:1}if(mode!==0)return mode;return Math.max(1,maxBuy(S,k,true))}
 // 与 3D 地标同一套里程碑：10/20/30/50/75/100
@@ -5434,13 +5458,15 @@ function afterPurchase(s,k,n){
  buyN(copy,k,n);
  return stats(copy)
 }
-function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
+// 三项里最低的那项拖低均衡度，标成短板
+function weakest(st){return st.bal>=.85?'':[['gpu',st.C],['data',st.D],['lab',st.T]].sort((a,b)=>a[1]-b[1])[0][0]}
+function blds(){const current=stats(S),weak=weakest(current);for(const k in BLD){const el=$('b-'+k),n=howMany(k),c=costN(S,k,n),ok=S.money>=c&&!S.over&&!S.choice;const nm=nextMs(S.b[k]);
   const name=el.querySelector('.nm'),price=el.querySelector('.c'),label=BLD[k].name+' ×'+S.b[k];
   if(name.textContent!==label)name.textContent=label;
   const lv=mileLv(S.b[k]),tier=lv>=3?3:lv>=1?2:1,img=el.querySelector('img'),lb=el.querySelector('.lvb');
   if(img.dataset.t!==String(tier)){img.dataset.t=tier;img.src=art('b-'+k+tier)}
   if(lb.textContent!=='Lv.'+(lv+1))lb.textContent='Lv.'+(lv+1);
-  if(price.textContent!==fmt(c))price.textContent=fmt(c);
+  const cost=fmt(c),qty=el.querySelector('.q'),add=n>1?'+'+n:'';if(price.textContent!==cost)price.textContent=cost;if(qty.textContent!==add)qty.textContent=add;
   const next=afterPurchase(S,k,n),zero=k==='prod'&&next.C===0;
   const warn=next.net<0||zero;
   el.classList.toggle('warn',warn);
@@ -5449,15 +5475,15 @@ function blds(){const current=stats(S);for(const k in BLD){const el=$('b-'+k),n=
   const stat={gpu:'C',data:'D',lab:'T',prod:'C'}[k];
   const change=next[stat]-current[stat];
   desc.textContent=(n>1?'×'+n+' · ':'')+delta+' '+(change>0?'+':'')+change.toFixed(0)+(k==='lab'?' · 降风险':'');
-  el.title='单座基础效果 · '+BLD[k].desc+'；本次 '+desc.textContent;
   const forecast=el.querySelector('.forecast');
   forecast.innerHTML=(zero?(current.C?'⚠ 算力归零 · ':'⚠ 算力不足 · '):'')+(next.net<0?'⚠ 亏损 · ':'')+'研发 → '+fmtP(next.power)+' <span class="moneyNext">净收 '+fmtR(next.net)+'</span>';
+  el.title='单座基础效果 · '+BLD[k].desc+'；本次 '+desc.textContent+'；'+forecast.textContent;
   {
     const warning=zero?(current.C?'算力归零':'算力不足'):next.net<0?'亏损':'';
-    const count=n>1?'×'+n+' · ':'';
-    const forecastText=k==='prod'||next.net<0?'净收 '+fmtR(next.net):'研发 → '+fmtP(next.power);
+    // 完整预估在 title 和暂停菜单里
     const mini=el.querySelector('.miniBuy');
-    const preview=count+(warning?'⚠ '+warning+(innerHeight<700||innerWidth<360?'':' · '+fmtR(next.net)):forecastText);
+    const preview=zero?'⚠ '+warning:next.net<0?'⚠ 亏损':weak===k?'↑ 短板':'';
+    el.classList.toggle('weak',!warn&&weak===k);
     if(mini.textContent!==preview)mini.textContent=preview;
   }
   const ms=el.querySelector('.ms');if(ms){const lo=[0,...MSTEP].filter(x=>x<=S.b[k]).pop();ms.textContent=nm?`${S.b[k]}/${nm} 产出 ×2`:'已满级';ms.style.setProperty('--w',nm?(100*(S.b[k]-lo)/(nm-lo))+'%':'100%')}el.disabled=!ok;el.classList.toggle('can',ok)}}
@@ -5499,8 +5525,8 @@ function drawStats(){const st=stats(S);
  const val=n=>portrait.matches?fmtP(n):n.toFixed(0);
  const rk=Math.min(100,S.risk);
  const si=(k,n,v)=>`<div class="st s-${k}"><i aria-hidden="true">${glyph(k)}</i><span>${n}</span><b>${v}</b></div>`,riskCol=rk>=75?'#ff4a5f':rk>=50?'#ff9a4d':rk>=25?'#ffd35c':'#4dffa0';
- const riskSub=(st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'% ':'')+(st.incChance>0?'事故 '+(st.incChance*100).toFixed(0)+'%':'');
- $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高（现在 ${(st.bal*100).toFixed(0)}%）"><i aria-hidden="true">${glyph('eff')}</i><span>研发力</span><b>${fmtP(st.power)}</b>${st.bal<.85?`<em>均衡 ${(st.bal*100).toFixed(0)}%</em>`:''}</div>${si('gpu','算力',val(st.C))}${si('data','数据',val(st.D))}${si('lab','人才',val(st.T))}<div class="st s-net"><i aria-hidden="true">${glyph('prod')}</i><span>每秒净收入</span><b style="color:${st.net<0?'#ff6b8a':'#6dffb4'}">${fmtR(st.net)}</b></div><div class="st risk${rk>=70?' hot':''}" title="风险越高，产品收入越低，并且每 10 秒可能发生一次事故；本关失控 ${S.crises||0} 次。风险到 100 失控，第 3 次监管叫停"><i aria-hidden="true" style="color:${riskCol}">${glyph('safe')}</i><span>${S.crises>=2?'⚠ ':''}风险</span><b style="color:${riskCol}">${rk.toFixed(0)}</b><span class="track"><span class="fill" style="width:${rk}%;background:${riskCol};color:${riskCol}"></span></span>${riskSub?`<em>${riskSub}</em>`:''}</div>`}
+ const riskAll=[st.incChance>0?'事故 '+(st.incChance*100).toFixed(0)+'%':'',st.trust<1?'收入 -'+((1-st.trust)*100).toFixed(0)+'%':''].filter(Boolean),riskSub=riskAll[0]||'';
+ $('stats').innerHTML=`<div class="st pw" title="研发力 = 算力、数据、人才三项的平均值 × 均衡度 × 各种加成。三项越平均，均衡度越高（现在 ${(st.bal*100).toFixed(0)}%）"><i aria-hidden="true">${glyph('eff')}</i><span>研发力</span><b>${fmtP(st.power)}</b>${st.bal<.85?`<em>均衡 ${(st.bal*100).toFixed(0)}%</em>`:''}</div>${si('gpu','算力',val(st.C))}${si('data','数据',val(st.D))}${si('lab','人才',val(st.T))}<div class="st s-net"><i aria-hidden="true">${glyph('prod')}</i><span>每秒净收入</span><b style="color:${st.net<0?'#ff6b8a':'#6dffb4'}">${fmtR(st.net)}</b></div><div class="st risk${rk>=70?' hot':''}" title="${riskAll.length?'当前：'+riskAll.join('，')+'。':''}风险越高，产品收入越低，并且每 10 秒可能发生一次事故；本关失控 ${S.crises||0} 次。风险到 100 失控，第 3 次监管叫停"><i aria-hidden="true" style="color:${riskCol}">${glyph('safe')}</i><span>${S.crises>=2?'⚠ ':''}风险</span><b style="color:${riskCol}">${rk.toFixed(0)}</b><span class="track"><span class="fill" style="width:${rk}%;background:${riskCol};color:${riskCol}"></span></span>${riskSub?`<em>${riskSub}</em>`:''}</div>`}
 function drawTags(){$('tags').innerHTML=Object.keys(TAGS).map(k=>{const n=S.tags[k]||0;return `<span class="tag${n>=3?' full':''}" style="${n?'':'opacity:.55'}">${glyph(k)}${TAGS[k]} ${n}/3</span>`}).join('')+kwLine();$('log').innerHTML=log.map(t=>`<li>${esc(t)}</li>`).join('')}
 function runInfo(){const r=R();if(!r||!S){$('runinfo').innerHTML='';return}const md=MODS.find(x=>x.id===r.mod),fd=FOUNDERS.find(x=>x.id===r.founder);const key=r.level+'|'+r.mod+'|'+r.perks.join(',');if($('runinfo').dataset.k===key)return;$('runinfo').dataset.k=key;
  $('runinfo').innerHTML=`<p class="ri"><b>${runTag(r)} · 第 ${r.level}${r.endless?'':'/'+RUNLEN} 关</b> · ${esc(fd.name)} · 难度${DIFFS[r.diff]}</p>${r.ch?`<p class="ri"><span class="chip mod">章节规则</span> ${esc(chOf(r.ch).feat)}</p>`:''}<p class="ri"><span class="chip mod">本关规则</span> <b>${esc(md.name)}</b>：${sj(esc(md.txt))}</p><p class="ri"><span class="chip">创始人</span> ${sj(esc(fd.txt))}</p><div class="ri"><span class="chip">天赋</span>${r.perks.length?r.perks.map(id=>{const p=PERKS.find(x=>x.id===id);return `<span class="pk" title="${esc(p.txt)}"><b>${esc(p.name)}</b> ${esc(p.txt)}</span>`}).join(''):' 还没有，过关后选一个'}</div>`}
@@ -5512,10 +5538,10 @@ function render(){dispatchUI();runInfo();const y=START_YEAR+Math.floor(S.t/YEAR_
 function dlg(html){if(!html.includes('园区皮肤')&&!html.includes('音效设置'))$('dlg').dataset.v='';const panel=$('dlg');$('ov').classList.remove('hasMore');panel.innerHTML=(testSlot?'<strong style="color:var(--sun)">🧪 独立测试档</strong>':'')+html;
  panel.classList.remove('deal','picking');panel.classList.toggle('choicePanel',!!panel.querySelector('.peekrow'));panel.classList.toggle('hubp',!!panel.querySelector('.hub'));
  $('ov').classList.add('on');panel.scrollTop=0;
- if(panel.classList.contains('choicePanel'))updateScrollHint()}
+ updateScrollHint()}
 function updateScrollHint(){
  const panel=$('dlg');
- $('ov').classList.toggle('hasMore',panel.classList.contains('choicePanel')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
+ $('ov').classList.toggle('hasMore',!panel.classList.contains('hubp')&&panel.scrollHeight-panel.clientHeight-panel.scrollTop>3)
 }
 $('dlg').addEventListener('scroll',updateScrollHint,{passive:true});
 $('dlg').addEventListener('toggle',updateScrollHint,true);
@@ -5539,15 +5565,15 @@ function peekBar(){
   <button class="ghost sm" id="peek">查看局面</button>
  </div>`
 }
-function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 '+fmtR(v.net));if(Math.abs(v.money)>=.5)p.push('资金 '+(v.money>0?'+':'-')+fmt(Math.abs(v.money)));return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
+function pvHtml(id){const v=previewCard(S,id),p=[];if(Math.abs(v.power)>=.005)p.push('研发力 '+(v.power>0?'+':'')+(v.power*100).toFixed(0)+'%');if(Math.abs(v.net)>=.01)p.push('每秒净收入 <span class="nb">'+fmtR(v.net)+'</span>');if(Math.abs(v.money)>=.5)p.push('资金 <span class="nb">'+(v.money>0?'+':'-')+fmt(Math.abs(v.money))+'</span>');return `<span class="pv">${p.length?'立刻：'+p.join('，'):'后续触发'}</span>`}
 const PERK_ART={p1:'a9',p2:'a1',p3:'a6',p4:'b5',p5:'k1',p6:'b11',p7:'c5',p8:'c9',p9:'k2',p10:'b13'};
 const MOD_ART={calm:'a5',ban:'ev-chipban',winter:'ev-ice',wave:'b6',storm:'ev-hearing',migr:'c11',power:'c3',bubble:'c12',chaos:'ev-ddos'};
 const END_ART={scale:'r1',eff:'c5',open:'a5',safe:'b8',biz:'k3',none:'a9',danger:'r2',rival:'ev-rivalrel',broke:'ev-blackout',risk:'ev-hearing'};
 const pic=k=>`<span class="art"><img alt="" src="${art(k)}"></span>`;
 function showChoice(){const ch=S.choice;
  if(ch.kind==='pick'){const y=START_YEAR+Math.floor(S.t/YEAR_SEC);
-  dlg(peekBar()+`<div class="dh"><small>${y} 年度战略</small><h2>选择一张战略卡</h2></div><div class="opts deck">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id),n=S.tags[c.tag]||0;return `<button class="opt scard t${c.tier}${c.key?' key':''}" data-i="${i}" style="--glow:${TAGCOL[c.tag]};--d:${i}"><span class="in">${pic(id)}<span class="gem">${c.key?'★':'T'+c.tier}</span><span class="bd"><span class="n">${c.name.replace('★ ','')}</span><span class="chips"><span class="k">${glyph(c.tag)}${TAGS[c.tag]}<i class="pp">${[0,1,2].map(q=>`<i class="${q<n?'on':q===n?'nx':''}"></i>`).join('')}</i></span>${c.kw?`<span class="kw">${KW[c.kw]}</span>`:''}${c.rule?'<span class="kw rl">规则</span>':''}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span>${pvHtml(id)}</span></span></button>`}).join('')}</div><div class="row foot">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">跳过 · 领取 ${fmt(skipReward(S))}</button></div><details class="fold"><summary>卡面怎么看</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。边框越亮档次越高：T1 前两年出现，T2 第 3 年起，T3 第 5 年起。小圆点是路线进度，同路线满 3 张研发 +10%。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。金额按现在公司规模折算，绿字是即时变化。</p></details>`)}
- else{const e=EVENTS[ch.ev];dlg(peekBar()+`<div class="evh ${e.good?'good':'bad'}">${pic('ev-'+ART_EV[ch.ev])}<div><small>${e.good?'好消息':'突发事件'}</small><h2>${e.name}</h2><p>${e.txt}</p></div></div><div class="opts evo">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}" style="--d:${i}"${o[3]?` data-mg="${o[3]}"`:''}><span class="n cardname">${glyph(o[3]?"aim":e.good?"award":"eff")}${o[0].replace('🎮 ','')}${o[3]?`<span class="kw mgk">小游戏 · ${MG[o[3]].name}</span>`:''}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div><details class="fold"><summary>选项怎么看</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。小游戏选项约 10 秒（不想玩就选别的），效果按得分算。</p></details>`)}
+  dlg(peekBar()+`<div class="dh"><small>${y} 年度战略</small><h2>选择一张战略卡</h2></div><div class="opts deck">${ch.cards.map((id,i)=>{const c=CARDS.find(x=>x.id===id),n=S.tags[c.tag]||0;return `<button class="opt scard t${c.tier}${c.key?' key':''}" data-i="${i}" style="--glow:${TAGCOL[c.tag]};--d:${i}"><span class="in">${pic(id)}<span class="gem${n===2?' hit':''}">${glyph(c.tag)}${TAGS[c.tag]} ${Math.min(n,3)}/3</span><span class="bd"><span class="n">${c.name}</span><span class="x">${sj(scaleTxt(c.txt,c))}</span></span></span></button>`}).join('')}</div><div class="row foot">${S.rerolls>0?`<button class="ghost" id="reroll">🔄 换一批（剩 ${S.rerolls} 次）</button>`:''}<button class="ghost" data-i="-1">跳过 · 领取 ${fmt(skipReward(S))}</button></div><details class="fold"><summary>卡面怎么看</summary>${ch.cards.map(id=>{const c=CARDS.find(x=>x.id===id);return `<p class="cdet"><b>${c.name}</b> T${c.tier}${c.kw?' · '+KW[c.kw]:''}${c.rule?' · 规则':''} · ${pvHtml(id)}</p>`}).join('')}<p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。边框越亮档次越高：T1 前两年出现，T2 第 3 年起，T3 第 5 年起。角标是路线和已有张数，同路线满 3 张研发 +10%。带关键词的卡会和「★核心」卡联动；「规则」卡会改变玩法。金额按现在公司规模折算，绿字是即时变化。</p></details>`)}
+ else{const e=EVENTS[ch.ev];dlg(peekBar()+`<div class="evh ${e.good?'good':'bad'}">${pic('ev-'+ART_EV[ch.ev])}<div><small>${e.good?'好消息':'突发事件'}</small><h2>${e.name}</h2><p>${e.txt}</p></div></div><div class="opts evo">${e.opts.map((o,i)=>`<button class="opt${o[3]?' mgopt':''}" data-i="${i}" style="--d:${i}"${o[3]?` data-mg="${o[3]}"`:''}><span class="n cardname">${glyph(o[3]?"aim":e.good?"award":"eff")}${o[0].replace('🎮 ','')}${o[3]?`<span class="kw mgk">小游戏</span>`:''}</span><span class="x">${sj(scaleTxt(o[1]))}</span></button>`).join('')}</div><details class="fold"><summary>选项怎么看</summary><p>没写主语的效果都作用于你，<span class="rv">红字</span>作用于对手。写着百分比的选项是“赌一把”，概率就是写的那个数。小游戏选项约 10 秒（不想玩就选别的），效果按得分算。</p></details>`)}
  $('dlg').classList.add('deal')}
 // 选中后先播 0.35 秒动画再结算；此时游戏本来就暂停，不影响数值
 let picking=false;const calmFx=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5627,25 +5653,26 @@ function playMG(kind,title,done){
  const wrap=document.createElement('div');wrap.className='mg';wrap.innerHTML=`<div class="mgbox"><div class="mghd"><b>🎮 ${esc(title)}</b><span class="mgt">10.0</span></div><canvas></canvas><div class="mgft">${esc(MG[kind].how)}</div></div>`;document.body.appendChild(wrap);
  const cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),tEl=wrap.querySelector('.mgt'),dpr=Math.min(2,window.devicePixelRatio||1);
  const W=Math.max(260,Math.min(420,innerWidth-28)),H=Math.max(300,Math.min(480,innerHeight-170));cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
- const DUR=10,READY=1;let t=-READY,hits=0,need=1,objs=[],parts=[],pops=[],trail=[],down=false,combo=0,shake=0,fin=false,spawnT=0,last=performance.now(),raf=0;
+ const DUR=10,READY=1.6;if(document.activeElement)document.activeElement.blur();let t=-READY,hits=0,need=1,objs=[],parts=[],pops=[],trail=[],down=false,combo=0,shake=0,fin=false,spawnT=0,last=performance.now(),raf=0;
  const col={slice:'#00f0ff',tap:'#ff2bd6',align:'#3dff9a'}[kind];
  const boom=(x,y,c,n)=>{for(let i=0;i<(n||14);i++){const a=Math.random()*6.28,v=60+Math.random()*220;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5+Math.random()*.4,c})}};
  const pop=(x,y,txt,c)=>pops.push({x,y,txt,c:c||'#f9f871',l:.8});
  const hit=(x,y,pts,c)=>{hits+=pts;combo++;boom(x,y,c);pop(x,y,(pts>1?'+'+pts+' ':'')+(combo>=3?'连击 ×'+combo:'漂亮'),pts>1?'#f9f871':c);SFX.coin(Math.min(12,combo));shake=.12};
  // ---- 切：目标从下方抛上来，手指划过就切开 ----
  const G=H*1.7;need=kind==='slice'?13:kind==='tap'?15:5;
- const grid=4,cell=Math.min(W,H-40)/grid,gx=(W-cell*grid)/2,gy=(H-cell*grid)/2;
+ const grid=4,cell=Math.min(W,H-52)/grid,gx=(W-cell*grid)/2,gy=46+(H-52-cell*grid)/2;
  let al={x:0,spd:.65,zone:.5,zw:.2,round:0,res:[],wait:0};
  function newZone(){al.x=0;al.zone=.34+Math.random()*.47;al.zw=.22-al.round*.0125;al.spd=.65}
  if(kind==='align'){
    newZone();
    wrap.querySelector('.mgft').textContent='从左向右扫过绿区时点击或按空格。每轮一次，错过计零分。';
-   document.addEventListener('keydown',alignKey,true)
  }
+ // 小游戏期间空格只归小游戏，不能穿透到底下的发布按钮
+ document.addEventListener('keydown',alignKey,true);
  function alignKey(e){
    if(e.code!=='Space')return;
    e.preventDefault();e.stopImmediatePropagation();
-   if(!e.repeat&&t>=0&&!fin&&al.wait<=0&&al.round<5)settleAlign(false)
+   if(kind==='align'&&!e.repeat&&t>=0&&!fin&&al.wait<=0&&al.round<5)settleAlign(false)
  }
  function spawn(dt){spawnT-=dt;if(spawnT>0)return;
   if(kind==='slice'){spawnT=.5+Math.random()*.25;const x=40+Math.random()*(W-80),h=H*(.55+Math.random()*.3),gold=Math.random()<.18;objs.push({x,y:H+24,vx:(W/2-x)*(.25+Math.random()*.4),vy:-Math.sqrt(2*G*h),r:gold?18:22,gold,rot:Math.random()*6,dead:0})}
@@ -5662,14 +5689,14 @@ function playMG(kind,title,done){
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);addEventListener('pointerup',onUp);
  function score(){return kind==='align'?al.res.reduce((a,b)=>a+b,0)/5:Math.min(1,hits/need)}
  function finish(){if(fin)return;fin=true;const sc=score();const rate=sc>=.9?'完美！':sc>=.6?'漂亮！':sc>=.3?'还行':'下次加油';(sc>=.6?SFX.combo:SFX.coin)(4);
-  setTimeout(()=>{cancelAnimationFrame(raf);document.removeEventListener("visibilitychange",resetClock);removeEventListener('pointerup',onUp);document.removeEventListener('keydown',alignKey,true);wrap.remove();done(sc)},1300);fx.rate=rate;fx.sc=sc}
+  setTimeout(()=>{cancelAnimationFrame(raf);document.removeEventListener("visibilitychange",resetClock);removeEventListener('pointerup',onUp);document.removeEventListener('keydown',alignKey,true);wrap.remove();spaceLock=performance.now()+800;done(sc)},1300);fx.rate=rate;fx.sc=sc}
  const fx={};
  // Count elapsed foreground time. Limit only large physics jumps after a stall.
  function resetClock(){last=performance.now()}
  document.addEventListener("visibilitychange",resetClock);
  function frame(now){
   if(document.hidden){raf=requestAnimationFrame(frame);return}
-  const elapsed=Math.max(0,now-last)/1000;last=Math.max(last,now);
+  const elapsed=Math.min(t<0?.1:Infinity,Math.max(0,now-last)/1000);last=Math.max(last,now);
   const prev=t;t+=elapsed;if(Math.abs(t-DUR)<1e-8)t=DUR;
   const dt=Math.min(.5,Math.max(0,t)-Math.max(0,prev));
   if(!fin&&t>=0&&t<DUR){spawn(dt)}
@@ -5766,6 +5793,10 @@ function techLine(){const on=TECH.filter(t=>meta.tech[t.id]);return on.length?`<
 function unlockWhat(u){return [...u.founders.map(id=>'创始人「'+FOUNDERS.find(f=>f.id===id).name+'」'),...u.cards.map(id=>'卡牌「'+CARDS.find(c=>c.id===id).name+'」')].join('、')}
 function collHtml(){return `<details class="fold"><summary>${glyph('award')}结局图鉴 · ${ALLEND.filter(k=>meta.seen[k]).length}/${ALLEND.length}　与解锁条件</summary>${collectionBody()}</details>`}
 function collectionBody(){const got=ALLEND.filter(k=>meta.seen[k]).length,ms=metaStats(),ug=UNLOCKS.filter(u=>u.test(ms)).length;return `<p class="note" style="margin-top:14px">已解锁结局 ${got}/${ALLEND.length}</p><div class="coll">${ALLEND.map(k=>`<span class="${meta.seen[k]?'got':''}">${meta.seen[k]?ENDNAME[k]:'？？？<small>'+ENDHINT[k]+'</small>'}</span>`).join('')}</div><p class="note" style="margin-top:10px">内容解锁 ${ug}/${UNLOCKS.length}（解锁的是新选择，不是更强的数值）</p><div class="coll ul">${UNLOCKS.map(u=>`<span class="${u.test(ms)?'got':''}">${u.test(ms)?'✓':'🔒'} ${u.txt} → ${unlockWhat(u)}</span>`).join('')}</div>`}
+// 结算统一成：一句结果、数据条、一个主按钮；其余收进折叠
+const oneLine=t=>(String(t).match(/^.+?(?:\u3002|\uff01|[.!](?=\s|$))/)||[t])[0];
+const endBar=a=>`<div class="ebar">${a.map(([k,v,c])=>`<span${c?` class="${c}"`:''}><small>${k}</small><b>${v}</b></span>`).join('')}</div>`;
+const endMore=x=>`<details class="fold"><summary>更多</summary>${x||''}<div class="row"><button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collectionBody()}</details>`;
 function showEnd(){if(S._endShown)return;S._endShown=1;
  if(study){
    probe.tick(S);PL.end();paint003();
@@ -5775,21 +5806,21 @@ function showEnd(){if(S._endShown)return;S._endShown=1;
  const nodes=(S.nodes||[]).filter(x=>x==='me').length;
  if(r.mode==='daily'){const sc=dailyScore(S),dk=r.key,rec=meta.daily[dk]=meta.daily[dk]||{best:0,tries:0};rec.tries++;const isBest=sc.total>rec.best;rec.best=Math.max(rec.best,sc.total);let pg=0;if(!rec.r1){rec.r1=1;pg+=10}if(win&&!rec.r2){rec.r2=1;pg+=25}meta.patents+=pg;
   const ks=Object.keys(meta.daily).sort();ks.slice(0,-30).forEach(k=>delete meta.daily[k]);LB.submit(dk,sc.total,{founder:r.founder,win});meta.run=null;saveMeta();
-  dlg(`<p>📅 每日挑战 · ${dk} · 第 ${rec.tries} 次挑战</p><h2 class="end-t">${win?o.title:'没能抢先'}</h2><p style="color:var(--ink)">${esc(o.txt)}</p><div class="score"><b>${sc.total}</b><span>${isBest?'🎉 今日新纪录！':'今日最佳 '+rec.best}</span></div><ul class="sb"><li>公开进度 ${(sc.prog/10).toFixed(1)}% × 10 = ${sc.prog}</li><li>抢先节点 ${nodes} × 200 = ${sc.nodes}</li><li>实现 AGI ${sc.win}</li><li>速度奖励 ${sc.speed}</li></ul>${pg?`<p style="color:#3dff9a">📜 今日挑战奖励：专利 +${pg}（每天首次挑战 +10，首次获胜 +25）</p>`:'<p class="note">今天的专利奖励已经领过了，可以继续刷分。</p>'}${dailyHist()}<div class="row"><button class="big" id="dailyagain">再挑战一次</button><button class="ghost" id="home">回主菜单</button><button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>`);return}
+  dlg(`<p>📅 每日挑战 · ${dk} · 第 ${rec.tries} 次挑战</p><div class="endh ${win?'win':'lose'}">${pic(END_ART[o.key]||'k5')}<h2 class="end-t">${win?o.title:'没能抢先'}</h2></div><p class="eline">${esc(oneLine(o.txt))}</p>${endBar([['得分',sc.total,'hi'],[isBest?'新纪录':'今日最佳',rec.best],['抢先节点',nodes+'/3'],['专利','+'+pg]])}<div class="row cta"><button class="big" id="dailyagain">再挑战一次</button><button class="ghost" id="home">回主菜单</button></div>${endMore(`<ul class="sb"><li>公开进度 ${(sc.prog/10).toFixed(1)}% × 10 = ${sc.prog}</li><li>抢先节点 ${nodes} × 200 = ${sc.nodes}</li><li>实现 AGI ${sc.win}</li><li>速度奖励 ${sc.speed}</li></ul>${dailyHist()}`)}`);return}
  let pg=0;
  if(win){delete r.inLevel;if(S.boss)r.bonusPerk=1;r.level++;if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);else meta.best=Math.max(meta.best,r.level-1);
   const clearCh=r.mode==='ch'&&r.level>CH_RUN;let first=false;if(clearCh){first=!(r.ch in meta.chClear);meta.chClear[r.ch]=Math.max(meta.chClear[r.ch]??-1,r.diff)}
   pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:true,nodes,chClear:clearCh,first,diff:r.diff});
   if(clearCh){meta.clears=(meta.clears||0)+1;meta.diffOpen=Math.max(meta.diffOpen,Math.min(DIFFS.length-1,r.diff+1));const c=chOf(r.ch),nx=CHAPTERS[c.n];
-   head=`<p style="color:var(--sun);font-size:18px">第 ${c.n} 章「${c.name}」通关！${r.diff+1<DIFFS.length?'已解锁难度「'+DIFFS[r.diff+1]+'」。':''}${first&&nx?(nx.ready?' 新章节「'+nx.icon+' '+nx.name+'」已开放！':' 下一章「'+nx.name+'」敬请期待。'):''}</p>`;meta.run=null;btns='<button class="big" id="home">回到章节</button>'}
+   head=`<p class="etip hi">第 ${c.n} 章「${c.name}」通关！${r.diff+1<DIFFS.length?'已解锁难度「'+DIFFS[r.diff+1]+'」。':''}${first&&nx?(nx.ready?' 新章节「'+nx.icon+' '+nx.name+'」已开放！':' 下一章「'+nx.name+'」敬请期待。'):''}</p>`;meta.run=null;btns='<button class="big" id="home">回到章节</button>'}
   else{queuePerk(r,false);btns='<button class="big" id="next">进入下一关</button>'}}
- else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=`<p style="color:var(--ink)">本局结束：你走到了第 ${r.level} 关「${lvName(r.level)}」。${r.endless?'无尽最高纪录 '+meta.bestEndless+' 关。':'失败也不白打：输局按本关进度给专利（本关 '+Math.floor(S.p)+'%，越接近终点越多），去「🔬 科技树」变强再来。'}</p>`;meta.run=null;btns='<button class="big" id="home">回主菜单</button>'
+ else{pg=patentGain({ch:r.mode==='ch'?r.ch:'surface',win:false,nodes,diff:r.diff,p:S.p});if(r.endless)meta.bestEndless=Math.max(meta.bestEndless,r.level-1);head=r.endless?`<p class="etip">无尽最高纪录 ${meta.bestEndless} 关</p>`:'';meta.run=null;btns='<button class="big" id="home">回主菜单</button>'
   // 第一次输掉时提示每日挑战（Gemini 12-22 试玩建议；专利数值不变，只给入口）：每天首次挑战 +10、首胜 +25，比输局专利多
-  const dk0=dailyKey();if(!meta.dailyTip&&!(meta.daily[dk0]&&meta.daily[dk0].r1)){meta.dailyTip=1;head+=`<p class="dtip">💡 想更快攒专利？试试<b>每日挑战</b>：每天第一次挑战 +10 专利，首次获胜再 +25。</p>`;btns+='<button class="ghost" id="dailyb">📅 每日挑战</button>'}}
+  const dk0=dailyKey();if(!meta.dailyTip&&!(meta.daily[dk0]&&meta.daily[dk0].r1)){meta.dailyTip=1;head+=`<p class="etip">💡 每日挑战首次 +10 专利，首胜 +25</p>`;btns+='<button class="ghost" id="dailyb">📅 每日挑战</button>'}}
  meta.patents+=pg;if(meta.run)meta.run.earned=(meta.run.earned||0)+pg;
- saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p style="color:#3dff9a;font-size:16px">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
- if(pg)head+=`<p class="pat">📜 专利 +${pg}（现有 ${meta.patents}）${canTech()?' · 有科技可以升级了':''}</p>`;
- dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><div class="endh ${win?'win':'lose'}">${pic(END_ART[o.key]||'k5')}<h2 class="end-t">${o.title}</h2></div><p style="color:var(--ink);font-size:17px">${esc(o.txt)}</p>${head}<p>你的进度 ${racePct(S.p)}%，最强对手 ${esc(lead(S).name)} ${racePct(lead(S).p)}%。本关发布模型 ${S.rels||0} 次，抢先节点 ${nodes}/3。</p><div class="row">${btns}<button class="ghost" id="copy">复制战报</button><button class="ghost" id="logb">📋 试玩日志</button></div>${collHtml()}`)}
+ saveMeta();const nu=UNLOCKS.filter(u=>u.test(metaStats())&&!ub.includes(u.id));if(nu.length)head+=`<p class="etip ok">🔓 新解锁：${nu.map(unlockWhat).join('、')}</p>`;
+
+ dlg(`<p>${r.mode==='ch'?chOf(r.ch).icon+' 第 '+chOf(r.ch).n+' 章 · ':''}第 ${S.level} 关 · ${S._lvn||lvName(S.level)} · ${o.year} 年 Q${o.q}</p><div class="endh ${win?'win':'lose'}">${pic(END_ART[o.key]||'k5')}<h2 class="end-t">${o.title}</h2></div><p class="eline">${esc(oneLine(o.txt))}</p>${endBar([['你的进度',racePct(S.p)+'%','hi'],['最强对手',racePct(lead(S).p)+'%'],['抢先节点',nodes+'/3'],['专利','+'+pg]])}${head}<div class="row cta">${btns}</div>${endMore(canTech()?'<p class="note">专利够升级科技了，回主菜单打开「科技树」。</p>':'')}`)}
 // ===== 排行榜接口（预留）：现在只存本机。接微信云开发或自建服务时，替换 submit / top 的实现即可 =====
 const LB={submit(key,score,info){try{const k=slotKey('rc3-agi-race-lb-')+key,a=JSON.parse(localStorage.getItem(k)||'[]');a.push({score,t:Date.now(),...info});a.sort((x,y)=>y.score-x.score);localStorage.setItem(k,JSON.stringify(a.slice(0,10)))}catch(e){}return Promise.resolve({rank:null})},
  top(key){try{return Promise.resolve(JSON.parse(localStorage.getItem(slotKey('rc3-agi-race-lb-')+key)||'[]'))}catch(e){return Promise.resolve([])}}};
@@ -5886,7 +5917,9 @@ function setSpd(v){if(deferredChoice)return;if(study&&v>1)v=1;speed=v;if(v)lastR
 $('sp0').addEventListener('click',()=>setSpd(speed?0:lastRun));['sp1','sp2'].forEach((id,i)=>$(id).addEventListener('click',()=>setSpd(i+1)));
 function doRelease(){if(!speed||!S||S.over||S.choice||!started)return;const g=release(S);if(!g)return;if(probe)probe.release();handleNews();(drainFx()||[]).forEach(comboToast);if(S.over){render();SFX.win();showEnd();lockDlg();return}relUI();render()}
 $('crunch').addEventListener('click',doRelease);
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('ov').classList.contains('on')&&!(e.target.closest&&e.target.closest('button,input'))){e.preventDefault();doRelease()}});
+let spaceLock=0;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&performance.now()<spaceLock){e.preventDefault();return}
+ if(e.code==='Space'&&!e.repeat&&!$('ov').classList.contains('on')&&!(e.target.closest&&e.target.closest('button,input'))){e.preventDefault();doRelease()}});
 $('mute').addEventListener('click',()=>{if(deferredChoice)return;skinPrev=started&&S&&!S.over&&!S.choice?(speed||1):null;if(skinPrev)setSpd(0);sndDlg()});setMute(muted);
 // V0.4.0：默认统一用原创「未来园区」，场景环境仍随选址变化；第三方模型皮肤改为可选，署名在「更多 → 关于与署名」
 if(meta.skinAutoV!==2){meta.skinAutoV=2;meta.skin='auto'}
